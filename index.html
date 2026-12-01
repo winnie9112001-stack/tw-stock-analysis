@@ -129,52 +129,56 @@
   <!-- 主內容區 -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col gap-6">
 
-    <!-- 快捷分類膠囊導航選單 (固定懸浮於頂部，隨時一鍵跳轉) -->
+    <!-- 快捷分類膠囊分頁選單 (點擊切換只顯示該分頁，免上下長距離滑動) -->
     <nav id="quick-section-nav" class="sticky top-2 z-40 bg-sky-50/95 backdrop-blur-md border border-sky-200/90 rounded-2xl p-2.5 shadow-md">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-        <button onclick="jumpToSection('sec-chart', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer">
+      <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
+        <button onclick="jumpToSection('sec-chart', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white">
           <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i>
           <span>即時走勢與預測</span>
         </button>
-        <button onclick="jumpToSection('sec-diagnosis', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-diagnosis', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer">
           <i data-lucide="target" class="w-4 h-4 shrink-0 text-rose-600"></i>
           <span>投資診斷與進口</span>
         </button>
-        <button onclick="jumpToSection('sec-supplychain', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-supplychain', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="workflow" class="w-4 h-4 shrink-0 text-blue-600"></i>
           <span>五環產業鏈透視</span>
         </button>
-        <button onclick="jumpToSection('sec-financials', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-financials', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="table-2" class="w-4 h-4 shrink-0 text-emerald-600"></i>
           <span>35 檔財務速查</span>
         </button>
-        <button onclick="jumpToSection('sec-peers', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-peers', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="radar" class="w-4 h-4 shrink-0 text-indigo-600"></i>
           <span>同業比較矩陣</span>
         </button>
-        <button onclick="jumpToSection('sec-dimensions', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-dimensions', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="scissors" class="w-4 h-4 shrink-0 text-amber-600"></i>
           <span>剪刀差與匯率 KPI</span>
         </button>
-        <button onclick="jumpToSection('sec-pillars', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-pillars', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-teal-600"></i>
           <span>三大護城河指標</span>
         </button>
-        <button onclick="jumpToSection('sec-factors', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-factors', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="cloud-lightning" class="w-4 h-4 shrink-0 text-orange-500"></i>
           <span>股價變動影響因子</span>
         </button>
-        <button onclick="jumpToSection('sec-eps', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-eps', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="calculator" class="w-4 h-4 shrink-0 text-violet-600"></i>
           <span>EPS 組成與對比</span>
         </button>
-        <button onclick="jumpToSection('sec-market-layout', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-market-layout', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="globe-2" class="w-4 h-4 shrink-0 text-cyan-600"></i>
           <span>內外銷與海外布局</span>
         </button>
-        <button onclick="jumpToSection('sec-news', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+        <button onclick="jumpToSection('sec-news', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="newspaper" class="w-4 h-4 shrink-0 text-slate-600"></i>
           <span>食品焦點新聞</span>
+        </button>
+        <button onclick="jumpToSection('ALL', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-600 bg-white/70 border border-slate-200 hover:bg-white transition-all cursor-pointer">
+          <i data-lucide="layout-grid" class="w-4 h-4 shrink-0 text-slate-500"></i>
+          <span>全部展開總覽</span>
         </button>
       </div>
     </nav>
@@ -10037,6 +10041,9 @@
       startRealtimeTicker();
 
       renderNews(NEWS_DATA);
+      // 預設只顯示「即時走勢與預測」分頁，避免畫面過長
+      const firstPill = document.querySelector('#quick-section-nav .nav-pill-btn');
+      jumpToSection('sec-chart', firstPill);
       setTimeout(() => {
         if (chartInstance) {
           chartInstance.resize();
@@ -11819,24 +11826,52 @@
       }
     }
 
+    const ALL_SECTION_IDS = [
+      'sec-chart', 'sec-diagnosis', 'sec-supplychain', 'sec-financials',
+      'sec-peers', 'sec-dimensions', 'sec-pillars', 'sec-factors',
+      'sec-eps', 'sec-market-layout', 'sec-news'
+    ];
+
     function jumpToSection(secId, btnEl) {
-      const target = document.getElementById(secId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      // 單頁分頁切換：只顯示選中的區塊（或全部展開）
+      ALL_SECTION_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (secId === 'ALL' || id === secId) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // 切換顯示後自動重繪該分頁的 Chart.js 圖表避免尺寸為 0
+      setTimeout(() => {
+        if ((secId === 'ALL' || secId === 'sec-chart') && chartInstance) { chartInstance.resize(); chartInstance.update('none'); }
+        if ((secId === 'ALL' || secId === 'sec-peers') && peerRadarChartInstance) { peerRadarChartInstance.resize(); peerRadarChartInstance.update('none'); }
+        if ((secId === 'ALL' || secId === 'sec-peers') && peerLineChartInstance) { peerLineChartInstance.resize(); peerLineChartInstance.update('none'); }
+        if ((secId === 'ALL' || secId === 'sec-peers') && peerScatterChartInstance) { peerScatterChartInstance.resize(); peerScatterChartInstance.update('none'); }
+        if ((secId === 'ALL' || secId === 'sec-eps') && epsBarChartInstance) { epsBarChartInstance.resize(); epsBarChartInstance.update('none'); }
+        if ((secId === 'ALL' || secId === 'sec-market-layout') && marketLayoutChartInstance) { marketLayoutChartInstance.resize(); marketLayoutChartInstance.update('none'); }
+      }, 30);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
       if (!btnEl) return;
       document.querySelectorAll('.nav-pill-btn').forEach(btn => {
         const isDiag = btn.getAttribute('onclick')?.includes("'sec-diagnosis'");
+        const isAll = btn.getAttribute('onclick')?.includes("'ALL'");
         if (isDiag) {
-          btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer';
+          btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer';
+        } else if (isAll) {
+          btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-600 bg-white/70 border border-slate-200 hover:bg-white transition-all cursor-pointer';
         } else {
-          btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer';
+          btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer';
         }
       });
       if (secId === 'sec-diagnosis') {
-        btnEl.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-bold bg-rose-600 text-white shadow-sm transition-all cursor-pointer';
+        btnEl.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-rose-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white';
       } else {
-        btnEl.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer';
+        btnEl.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white';
       }
     }
 
