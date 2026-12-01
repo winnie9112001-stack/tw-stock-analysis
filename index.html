@@ -168,6 +168,10 @@
           <i data-lucide="calculator" class="w-4 h-4 shrink-0 text-violet-600"></i>
           <span>EPS 組成與對比</span>
         </button>
+        <button onclick="jumpToSection('sec-market-layout', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+          <i data-lucide="globe-2" class="w-4 h-4 shrink-0 text-cyan-600"></i>
+          <span>內外銷與海外布局</span>
+        </button>
         <button onclick="jumpToSection('sec-news', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="newspaper" class="w-4 h-4 shrink-0 text-slate-600"></i>
           <span>食品焦點新聞</span>
@@ -1344,6 +1348,84 @@
           </div>
           <div class="relative h-64 w-full">
             <canvas id="epsCompareBarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.7 【新增模組】：個股內銷 vs. 外銷／海外市場布局（兩岸、東南亞與歐美版圖） -->
+    <section id="sec-market-layout" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-cyan-100 text-cyan-800 text-xs px-2.5 py-0.5 rounded-full font-bold">區域營收版圖</span>
+            <h3 class="font-bold text-slate-900 text-lg">個股內銷 vs. 外銷／海外布局 · 匯率、關稅與消費景氣診斷</h3>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">拆解 <strong id="layout-stock-name" class="text-cyan-700">統一 (1216)</strong> 的台灣內需與海外（大陸/東南亞/歐美）營收比重，看懂跨區風險與成長動能</p>
+        </div>
+        <span id="layout-strategy-badge" class="text-xs bg-cyan-50 text-cyan-700 px-3 py-1 rounded-lg font-bold border border-cyan-200">
+          兩岸 + 東南亞跨區布局
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch mb-5">
+        <!-- 左側：區域營收比重圓餅圖 + 比例條 -->
+        <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-800">銷售區域營收佔比拆解</span>
+              <span id="layout-region-tag" class="text-[11px] font-semibold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">跨國集團型</span>
+            </div>
+            <div class="relative h-48 w-full my-2">
+              <canvas id="marketLayoutChart"></canvas>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs pt-3 border-t border-slate-200/80">
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <span class="text-[10px] text-slate-400 block">🇹🇼 台灣內銷</span>
+              <strong id="layout-pct-tw" class="text-blue-600 font-mono text-sm">58%</strong>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <span class="text-[10px] text-slate-400 block">🇨🇳 大陸/港澳</span>
+              <strong id="layout-pct-cn" class="text-rose-600 font-mono text-sm">28%</strong>
+            </div>
+            <div class="bg-white p-2 rounded-lg border border-slate-200">
+              <span class="text-[10px] text-slate-400 block">🌏 東南亞/歐美</span>
+              <strong id="layout-pct-sea" class="text-emerald-600 font-mono text-sm">14%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：匯率、關稅與消費景氣三大跨區維度分析 -->
+        <div class="lg:col-span-7 flex flex-col gap-3 justify-between">
+          <div id="layout-summary-box" class="bg-gradient-to-r from-cyan-950 to-slate-900 text-white rounded-xl p-4 text-xs leading-relaxed">
+            <!-- JS 動態注入市場布局總評 -->
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between">
+              <div>
+                <div class="font-bold text-xs text-emerald-800 mb-1.5 flex items-center gap-1">
+                  <i data-lucide="coins" class="w-3.5 h-3.5 text-emerald-600"></i> 區域匯率風險
+                </div>
+                <p id="layout-fx-text" class="text-[11px] text-slate-600 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between">
+              <div>
+                <div class="font-bold text-xs text-blue-800 mb-1.5 flex items-center gap-1">
+                  <i data-lucide="shield" class="w-3.5 h-3.5 text-blue-600"></i> 關稅與貿易壁壘
+                </div>
+                <p id="layout-tariff-text" class="text-[11px] text-slate-600 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between">
+              <div>
+                <div class="font-bold text-xs text-amber-800 mb-1.5 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5 text-amber-600"></i> 消費景氣動能
+                </div>
+                <p id="layout-macro-text" class="text-[11px] text-slate-600 leading-relaxed"></p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -9949,6 +10031,7 @@
       renderFinancialTable(getNormalizedFinancialList());
       updateDimensions("1216");
       renderFactorsAndEps("1216");
+      renderMarketLayout("1216");
       initPeerComparisonModule();
       loadRealtimeMarketData();
       startRealtimeTicker();
@@ -10110,6 +10193,7 @@
       updateDimensions(code);
       renderFourDimensions(code);
       renderFactorsAndEps(code);
+      renderMarketLayout(code);
       renderCompanyProfile(code);
       renderDeepEvaluation(code);
       renderThreePillars(code);
@@ -11545,6 +11629,183 @@
               legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
               tooltip: {
                 callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.x}%` }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== 個股內銷 vs. 海外市場布局分析 ====================
+    let marketLayoutChartInstance = null;
+
+    const MARKET_LAYOUT_MAP = {
+      '1216': {
+        tw: 58, cn: 28, sea: 14,
+        badge: '兩岸 + 東南亞跨區集團',
+        tag: '跨國全通路',
+        summary: '<strong>【跨區布局總評】</strong>：統一以台灣 7-11 與食品本業為現金牛基石，同時透過「統一中控」深耕大陸即飲茶/泡麵，並積極擴張<strong>菲律賓 7-11（突破 4,000 店）與韓國熊津食品</strong>，屬於少數具備跨國成長曲線的台灣食品龍頭。',
+        fx: '同時面臨美元採購、人民幣換算與菲律賓披索波動，但海外當地收當地付形成部分自然避險。',
+        tariff: '各國就地設廠生產（台灣/大陸/越南/菲律賓），大幅避開成品跨國出口關稅壁壘。',
+        macro: '台灣內需穩健抗通膨；大陸市場競爭激烈考驗產品升級；東南亞享人口紅利高成長。'
+      },
+      '2912': {
+        tw: 78, cn: 4, sea: 18,
+        badge: '台灣內需為主 + 菲律賓高成長',
+        tag: '內需+東南亞',
+        summary: '<strong>【跨區布局總評】</strong>：統一超近 8 成營收來自台灣 7-ELEVEN 門市，海外亮點則集中於<strong>菲律賓 7-11 獨占龍頭地位</strong>，成為台灣超商市場飽和後最強的第二成長引擎。',
+        fx: '台灣門市收台幣現金幾乎無匯損；海外主要反映菲律賓披索對台幣之匯率折算。',
+        tariff: '屬純零售服務業，無成品出口關稅問題，僅少部分日韓進口零食受進口關稅影響。',
+        macro: '台灣鮮食與咖啡剛需強勁；菲律賓經濟成長率高，單店營收 (SSSG) 動能優異。'
+      },
+      '1210': {
+        tw: 62, cn: 32, sea: 6,
+        badge: '兩岸農畜雙引擎 + 東南亞飼料',
+        tag: '兩岸+越南',
+        summary: '<strong>【跨區布局總評】</strong>：大成以台灣白肉雞與嘉義馬稠後調理食品為核心，同時在中國大陸（東北/華北飼料與肉雞）及越南水產/畜禽飼料深耕多年，分散單一市場景氣風險。',
+        fx: '採購玉米黃豆高度依賴美元；大陸與越南廠營收受人民幣及越南盾匯率影響。',
+        tariff: '飼料與生鮮肉品皆於當地電宰加工銷售，免除跨境成品關稅，但受進口原糧關稅牽動。',
+        macro: '台灣調理雞胸肉需求旺；大陸肉雞養殖業週期性較強，波動度高於台灣本地。'
+      },
+      '1215': {
+        tw: 95, cn: 0, sea: 5,
+        badge: '純台灣內需肉品現金牛',
+        tag: '單一台灣市場',
+        summary: '<strong>【跨區布局總評】</strong>：卜蜂幾乎 95% 以上營收專注於<strong>台灣本地飼料、電宰禽肉與超商即食調理食品</strong>，不受中國大陸市場內捲影響，獲利透明度與配息穩定度極高。',
+        fx: '無海外子公司換算匯損，僅原料玉米豆粕採購受 USD/TWD 影響，並由泰國正大集團聯合避險。',
+        tariff: '純內銷市場，免受外銷關稅制裁，且受惠台灣對進口肉品之檢疫與關稅保護。',
+        macro: '完全貼合台灣內需餐飲與健身鮮食成長，景氣波動防禦力極佳。'
+      },
+      '1232': {
+        tw: 96, cn: 0, sea: 4,
+        badge: '極純台灣內需壓榨霸主',
+        tag: '單一台灣市場',
+        summary: '<strong>【跨區布局總評】</strong>：大統益 96% 營收來自台灣本地營業用沙拉油與大宗飼料豆粉，依托台中港專用碼頭服務全台餐飲與養殖業，是標準的「純內需民生護城河股」。',
+        fx: '營收全數為新台幣，但原料黃豆 100% 美元計價，屬於「台幣升值受惠、貶值成本升」代表。',
+        tariff: '純內銷為主，受惠政府大宗穀物進口免稅政策支持。',
+        macro: '台灣餐飲外食與畜牧飼料剛需穩定，幾乎不受全球地緣消費衰退影響。'
+      },
+      '1256': {
+        tw: 2, cn: 95, sea: 3,
+        badge: '高度聚焦中國大陸新茶飲市場',
+        tag: '大陸內需主導',
+        summary: '<strong>【跨區布局總評】</strong>：鮮活果汁-KY 超過 95% 營收來自中國大陸手搖茶飲連鎖（蜜雪冰城、喜茶等）濃縮果漿與晶球供應，業績高度與大陸消費景氣及展店潮連動。',
+        fx: '財報以人民幣營運為主，回台灣換算台幣受「人民幣/台幣」匯率影響顯著。',
+        tariff: '大陸境內多座工廠就近供貨，主要受進口熱帶水果原料關稅波動影響。',
+        macro: '高度敏感於大陸消費復甦力道與平價茶飲品牌競爭態勢，波動度高於台灣本地食品股。'
+      },
+      '1702': {
+        tw: 28, cn: 46, sea: 26,
+        badge: '兩岸烘焙油脂 + 泰國廠外銷歐美',
+        tag: '跨國三角布局',
+        summary: '<strong>【跨區布局總評】</strong>：南僑是台灣少數具備「台灣＋大陸＋泰國」三大基地的食品股！大陸主攻烘焙專用油脂、泰國廠則生產米果與急凍熟麵<strong>外銷歐美日澳</strong>，分散單一市場風險極佳。',
+        fx: '同時受新台幣、人民幣、泰銖及外銷歐美美元/歐元匯率影響，具備天然多幣別避險效果。',
+        tariff: '泰國享有東協與歐美部分貿易關稅優惠，是南僑外銷歐美日市場的核心戰略基地。',
+        macro: '台灣餐飲穩定、大陸烘焙考驗消費力、歐美外銷急凍熟麵與米果需求持續成長。'
+      },
+      '1264': {
+        tw: 52, cn: 42, sea: 6,
+        badge: '台灣龍頭 + 大陸烘焙通路擴張',
+        tag: '兩岸雙引擎',
+        summary: '<strong>【跨區布局總評】</strong>：德麥台灣本業佔約半數（毛利極高且穩健），另一半來自中國大陸烘焙原料經銷與東南亞（馬來西亞/香港）市場，屬於輕資產高毛利通路商。',
+        fx: '台灣自歐洲進口乳酪/奶油受歐元/美元影響；大陸事業受人民幣換算影響。',
+        tariff: '代理歐洲頂級乳品進口台灣與大陸，高度敏感於乳製品進口關稅與檢疫政策。',
+        macro: '台灣精緻烘焙消費穩定；大陸市場隨烘焙店洗牌與連鎖化而波動。'
+      }
+    };
+
+    function getMarketLayoutData(code) {
+      if (MARKET_LAYOUT_MAP[code]) return MARKET_LAYOUT_MAP[code];
+      const item = ALL_FOOD_STOCKS.find(s => s.code === code) || ALL_FOOD_STOCKS[0];
+      if (item.category === 'upstream') {
+        return {
+          tw: 90, cn: 5, sea: 5,
+          badge: '台灣內需為主 (純度 >85%)',
+          tag: '單一台灣市場',
+          summary: `<strong>【區域布局總評】</strong>：${item.name} 約 9 成營收聚焦台灣本地大宗物資加工與內銷市場，直接受惠國內剛性需求，不受海外地緣市場內捲干擾。`,
+          fx: '營收以台幣為主，主要風險來自美元計價進口穀物成本與遠期外匯避險表現。',
+          tariff: '內銷為主無出口關稅問題，受台灣進口黃小玉關稅減免政策影響大。',
+          macro: '台灣內需市場穩定，業績主要隨原料期貨週期而非消費景氣劇烈波動。'
+        };
+      } else if (item.category === 'midstream') {
+        return {
+          tw: 88, cn: 8, sea: 4,
+          badge: '台灣農畜內需為主',
+          tag: '單一台灣市場',
+          summary: `<strong>【區域布局總評】</strong>：${item.name} 近 9 成業績來自台灣本地飼料與畜禽肉品/蛋品銷售，受惠國內高蛋白鮮食與餐飲剛需。`,
+          fx: '內銷收台幣，僅進口玉米豆粕採購受 USD/TWD 匯率牽動。',
+          tariff: '受惠台灣生鮮肉品檢疫與關稅保護，海外廉價肉品不易傾銷。',
+          macro: '台灣內需消費穩定，獲利更取決於國內肉價與禽流感防疫成效。'
+        };
+      } else if (item.category === 'retail') {
+        return {
+          tw: 92, cn: 4, sea: 4,
+          badge: '純台灣內需通路與餐飲',
+          tag: '單一台灣市場',
+          summary: `<strong>【區域布局總評】</strong>：${item.name} 超過 9 成營收扎根台灣本地門市與餐飲據點，每天收取台幣現金流，免受海外市場景氣震盪衝擊。`,
+          fx: '直接收取台幣現金，匯率敏感度低（僅部分進口食材受匯率微幅影響）。',
+          tariff: '純內需零售/餐飲，無外銷關稅壁壘問題。',
+          macro: '高度連動台灣內需消費力、觀光人潮與門市展店密度。'
+        };
+      }
+      return {
+        tw: 78, cn: 12, sea: 10,
+        badge: '台灣內需為基石 + 海外外銷拓展',
+        tag: '內需為主·外銷輔助',
+        summary: `<strong>【區域布局總評】</strong>：${item.name} 以台灣民生內需市場為核心獲利基石（約佔 75%~85%），並搭配部分海外華人超市外銷或東南亞/大陸經銷拓展。`,
+        fx: '內銷台幣佔大宗，外銷部分受美元或目標市場幣別匯率微幅影響。',
+        tariff: '外銷食品需符合目標國 FDA/食安認證與當地進口關稅規範。',
+        macro: '台灣剛性內需提供下檔保護，海外華人通路與電商外銷提供額外成長彈性。'
+      };
+    }
+
+    function renderMarketLayout(code) {
+      const dbItem = FULL_FOOD_DATABASE[code] || FULL_FOOD_DATABASE['1216'];
+      const arrItem = ALL_FOOD_STOCKS.find(s => s.code === code) || ALL_FOOD_STOCKS[0];
+      const info = getMarketLayoutData(code);
+      const stockLabel = `${arrItem.name} (${code})`;
+
+      const setTxt = (id, txt, isHtml = false) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (isHtml) el.innerHTML = txt;
+        else el.innerText = txt;
+      };
+
+      setTxt('layout-stock-name', stockLabel);
+      setTxt('layout-strategy-badge', info.badge);
+      setTxt('layout-region-tag', info.tag);
+      setTxt('layout-pct-tw', info.tw + '%');
+      setTxt('layout-pct-cn', info.cn + '%');
+      setTxt('layout-pct-sea', info.sea + '%');
+      setTxt('layout-summary-box', info.summary, true);
+      setTxt('layout-fx-text', info.fx);
+      setTxt('layout-tariff-text', info.tariff);
+      setTxt('layout-macro-text', info.macro);
+
+      const ctx = document.getElementById('marketLayoutChart');
+      if (ctx && typeof Chart !== 'undefined') {
+        if (marketLayoutChartInstance) marketLayoutChartInstance.destroy();
+        marketLayoutChartInstance = new Chart(ctx.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: ['🇹🇼 台灣內銷', '🇨🇳 大陸/港澳', '🌏 東南亞/歐美外銷'],
+            datasets: [{
+              data: [info.tw, info.cn, info.sea],
+              backgroundColor: ['#2563eb', '#e11d48', '#10b981'],
+              borderWidth: 2,
+              borderColor: '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            cutout: '62%',
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
+              tooltip: {
+                callbacks: { label: (c) => `${c.label}: ${c.parsed}%` }
               }
             }
           }
