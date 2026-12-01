@@ -129,8 +129,8 @@
   <!-- 主內容區 -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col gap-6">
 
-    <!-- 快捷分類膠囊導航選單 (依本平台實際八大功能模組分類) -->
-    <nav id="quick-section-nav" class="bg-sky-50/90 border border-sky-200/80 rounded-2xl p-2.5 shadow-2xs">
+    <!-- 快捷分類膠囊導航選單 (固定懸浮於頂部，隨時一鍵跳轉) -->
+    <nav id="quick-section-nav" class="sticky top-2 z-40 bg-sky-50/95 backdrop-blur-md border border-sky-200/90 rounded-2xl p-2.5 shadow-md">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
         <button onclick="jumpToSection('sec-chart', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer">
           <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i>
@@ -168,7 +168,7 @@
     </nav>
 
     <!-- 0. 【Yahoo 股市同款走勢圖 + 未來預測分析】 -->
-    <section id="sec-chart" class="scroll-mt-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <section id="sec-chart" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
       
       <!-- 頂部股票資訊條 -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-slate-100 gap-4 mb-4">
@@ -412,7 +412,7 @@
     </section>
 
     <!-- 1. 【個股專屬投資診斷 + 國外進口來源國 + 當天國際情勢影響分析】 -->
-    <section id="sec-diagnosis" class="scroll-mt-4 bg-amber-50/70 border border-amber-300/80 rounded-2xl p-5 shadow-xs">
+    <section id="sec-diagnosis" class="scroll-mt-36 sm:scroll-mt-28 bg-amber-50/70 border border-amber-300/80 rounded-2xl p-5 shadow-xs">
       <div class="flex items-start gap-3">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
           <i data-lucide="target" class="w-5 h-5"></i>
@@ -498,7 +498,7 @@
 
 
     <!-- 2. 焦點個股透視看板（含五環上下游與運輸分析） -->
-    <section id="sec-supplychain" class="scroll-mt-4 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-950 rounded-2xl p-5 sm:p-6 text-white shadow-lg border border-slate-800">
+    <section id="sec-supplychain" class="scroll-mt-36 sm:scroll-mt-28 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-950 rounded-2xl p-5 sm:p-6 text-white shadow-lg border border-slate-800">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
           <div class="flex items-center gap-2 mb-1.5">
@@ -645,7 +645,7 @@
     </section>
 
     <!-- 3. 個股財務指標 & 殖利率速查面板（預設前10筆＋展開收合按鈕） -->
-    <section id="sec-financials" class="scroll-mt-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <section id="sec-financials" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
         <div>
           <div class="flex items-center gap-2">
@@ -698,7 +698,7 @@
     </section>
 
     <!-- 3.5 【新增模組】：同業橫向對決與估值位階分析（三大非重複比較視角） -->
-    <section id="sec-peers" class="scroll-mt-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <section id="sec-peers" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-slate-100 gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
@@ -884,7 +884,7 @@
     </section>
 
     <!-- ★【新增深度維度分析】：原物料剪刀差、匯率敏感度、次族群KPI與自由現金流檢視 -->
-    <section id="sec-dimensions" class="scroll-mt-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <section id="sec-dimensions" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-100 mb-4 gap-2">
         <div>
           <div class="flex items-center gap-2">
@@ -987,7 +987,7 @@
     </section>
 
     <!-- 4. 【已連動個股】：食品業 3 大核心驅動力（食安、氣候、定價暴利）隨選取股票即時更新！ -->
-    <section id="sec-pillars" class="scroll-mt-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <section id="sec-pillars" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
         <div>
           <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
@@ -1062,7 +1062,7 @@
     </section>
 
     <!-- 5. 產業與焦點個股近期新聞情報 -->
-    <section id="sec-news" class="scroll-mt-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+    <section id="sec-news" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2 mb-4">
         <div>
           <div class="flex items-center gap-2">
