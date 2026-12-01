@@ -29,6 +29,14 @@
     }
   </script>
   <style>
+    html {
+      font-size: 17.5px;
+    }
+    @media (max-width: 640px) {
+      html {
+        font-size: 16.5px;
+      }
+    }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -131,14 +139,10 @@
 
     <!-- 快捷分類膠囊分頁選單 (點擊切換只顯示該分頁，免上下長距離滑動) -->
     <nav id="quick-section-nav" class="sticky top-2 z-40 bg-sky-50/95 backdrop-blur-md border border-sky-200/90 rounded-2xl p-2.5 shadow-md">
-      <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-xs">
-        <button onclick="jumpToSection('sec-chart', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white">
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
+        <button onclick="jumpToSection('sec-chart', this)" class="nav-pill-btn col-span-2 sm:col-span-2 lg:col-span-2 flex items-center justify-center gap-2 px-3 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white">
           <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i>
-          <span>即時走勢與預測</span>
-        </button>
-        <button onclick="jumpToSection('sec-diagnosis', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer">
-          <i data-lucide="target" class="w-4 h-4 shrink-0 text-rose-600"></i>
-          <span>投資診斷與進口</span>
+          <span>即時走勢與投資診斷</span>
         </button>
         <button onclick="jumpToSection('sec-supplychain', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="workflow" class="w-4 h-4 shrink-0 text-blue-600"></i>
@@ -1214,8 +1218,8 @@
     </section>
 
     <!-- 4.6 【新增模組】：EPS 介紹、食品股 EPS 組成與個股資料對比 -->
-    <section id="sec-eps" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2 mb-5">
+    <section id="sec-eps" class="scroll-mt-36 sm:scroll-mt-28 bg-gradient-to-b from-violet-50/60 via-white to-fuchsia-50/40 rounded-2xl border border-violet-200 p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-violet-200/70 gap-2 mb-5">
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="bg-violet-100 text-violet-800 text-xs px-2.5 py-0.5 rounded-full font-bold">獲利拆解教學與對比</span>
@@ -1254,41 +1258,41 @@
         </div>
 
         <!-- 右側：食品股的 EPS 基本組成有哪些 -->
-        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-5">
+        <div class="lg:col-span-7 bg-gradient-to-br from-slate-50 via-indigo-50/50 to-violet-50/60 border border-indigo-200/80 rounded-xl p-5">
           <div class="flex items-center gap-2 text-slate-900 font-bold text-sm mb-3">
             <i data-lucide="layers" class="w-4 h-4 text-violet-600"></i>
             第二步：台灣食品股的 EPS 基本組成有哪些？
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <div class="font-bold text-blue-700 mb-1 flex items-center gap-1.5">
+            <div class="bg-blue-50/90 p-3.5 rounded-xl border border-blue-200 shadow-2xs">
+              <div class="font-bold text-blue-800 mb-1 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> 1. 本業營業利益（核心含金量）
               </div>
-              <p class="text-slate-600 leading-relaxed text-[11px]">
+              <p class="text-slate-700 leading-relaxed text-[11px]">
                 賣出食品、飼料、飲料、肉品或超商商品扣除原料與管銷後的常態利潤。佔比越高（如 &gt;75%）代表本業競爭力越扎實、配息越永續。
               </p>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <div class="font-bold text-indigo-700 mb-1 flex items-center gap-1.5">
+            <div class="bg-indigo-50/90 p-3.5 rounded-xl border border-indigo-200 shadow-2xs">
+              <div class="font-bold text-indigo-800 mb-1 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> 2. 業外轉投資收益（金雞母）
               </div>
-              <p class="text-slate-600 leading-relaxed text-[11px]">
+              <p class="text-slate-700 leading-relaxed text-[11px]">
                 食品集團常跨足通路、大陸/東南亞事業或科技業。如<strong>統一</strong>認列統一超/中控、<strong>聯華</strong>認列台積電氣體廠、<strong>黑松</strong>認列微風租金。
               </p>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <div class="font-bold text-emerald-700 mb-1 flex items-center gap-1.5">
+            <div class="bg-emerald-50/90 p-3.5 rounded-xl border border-emerald-200 shadow-2xs">
+              <div class="font-bold text-emerald-800 mb-1 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 3. 匯兌損益與金融避險評價
               </div>
-              <p class="text-slate-600 leading-relaxed text-[11px]">
+              <p class="text-slate-700 leading-relaxed text-[11px]">
                 因進口黃小玉需使用美元付款，加上遠期外匯避險與外幣資產換算，台幣劇烈升貶時會在業外產生正負匯兌損益。
               </p>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200">
-              <div class="font-bold text-amber-700 mb-1 flex items-center gap-1.5">
+            <div class="bg-amber-50/90 p-3.5 rounded-xl border border-amber-200 shadow-2xs">
+              <div class="font-bold text-amber-800 mb-1 flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> 4. 一次性處分損益（不可持續）
               </div>
-              <p class="text-slate-600 leading-relaxed text-[11px]">
+              <p class="text-slate-700 leading-relaxed text-[11px]">
                 如賣土地、賣廠房或處分轉投資股權（例：過去泰山處分全家股權）讓單季 EPS 暴衝，但隔年不會再發生，投資人必須剔除以免誤判低 PE。
               </p>
             </div>
@@ -11833,11 +11837,12 @@
     ];
 
     function jumpToSection(secId, btnEl) {
-      // 單頁分頁切換：只顯示選中的區塊（或全部展開）
+      // 單頁分頁切換：即時走勢與投資診斷合併顯示，其餘分頁單獨顯示
       ALL_SECTION_IDS.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (secId === 'ALL' || id === secId) {
+        const showCombinedHome = (secId === 'sec-chart' && (id === 'sec-chart' || id === 'sec-diagnosis'));
+        if (secId === 'ALL' || id === secId || showCombinedHome) {
           el.classList.remove('hidden');
         } else {
           el.classList.add('hidden');
@@ -11858,21 +11863,17 @@
 
       if (!btnEl) return;
       document.querySelectorAll('.nav-pill-btn').forEach(btn => {
-        const isDiag = btn.getAttribute('onclick')?.includes("'sec-diagnosis'");
+        const isHome = btn.getAttribute('onclick')?.includes("'sec-chart'");
         const isAll = btn.getAttribute('onclick')?.includes("'ALL'");
-        if (isDiag) {
-          btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer';
-        } else if (isAll) {
+        const spanCls = isHome ? 'col-span-2 sm:col-span-2 lg:col-span-2 ' : '';
+        if (isAll) {
           btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-600 bg-white/70 border border-slate-200 hover:bg-white transition-all cursor-pointer';
         } else {
-          btn.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer';
+          btn.className = `nav-pill-btn ${spanCls}flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer`;
         }
       });
-      if (secId === 'sec-diagnosis') {
-        btnEl.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-rose-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white';
-      } else {
-        btnEl.className = 'nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white';
-      }
+      const activeSpan = secId === 'sec-chart' ? 'col-span-2 sm:col-span-2 lg:col-span-2 ' : '';
+      btnEl.className = `nav-pill-btn ${activeSpan}flex items-center justify-center ${secId === 'sec-chart' ? '' : 'sm:justify-start '}gap-2 px-3 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white`;
     }
 
     // 雙重保險保證在網頁加載時即刻繪製，絕不等待手動觸發
