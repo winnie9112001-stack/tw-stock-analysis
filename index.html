@@ -176,6 +176,10 @@
           <i data-lucide="globe-2" class="w-4 h-4 shrink-0 text-cyan-600"></i>
           <span>內外銷與海外布局</span>
         </button>
+        <button onclick="jumpToSection('sec-papers', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+          <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0 text-fuchsia-600"></i>
+          <span>學術論文參考</span>
+        </button>
         <button onclick="jumpToSection('sec-news', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="newspaper" class="w-4 h-4 shrink-0 text-slate-600"></i>
           <span>食品焦點新聞</span>
@@ -1435,6 +1439,130 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.8 【新增模組】：權威學術論文與文獻參考（直連臺中科大圖書館 Primo 檢索系統） -->
+    <section id="sec-papers" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-fuchsia-200 p-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between pb-4 border-b border-fuchsia-100 gap-3 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-fuchsia-100 text-fuchsia-800 text-xs px-2.5 py-0.5 rounded-full font-bold">學術文獻庫</span>
+            <h3 class="font-bold text-slate-900 text-lg">食品產業、財務估值與供應鏈相關學術論文檢索</h3>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">整合國立臺中科技大學圖書館 Primo (WOS / 期刊論文) 檢索入口，一鍵查找本平台各分析維度之學術實證文獻</p>
+        </div>
+        <a href="https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=wos" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-fuchsia-600 hover:bg-fuchsia-700 text-white shadow-xs transition-colors shrink-0">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          開啟 NUTC Primo 論文首頁
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+      <!-- 自訂論文關鍵字檢索列 -->
+      <div class="bg-fuchsia-50/70 border border-fuchsia-200 rounded-xl p-3.5 mb-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <span class="text-xs font-bold text-fuchsia-900 shrink-0 flex items-center gap-1.5">
+          <i data-lucide="search" class="w-4 h-4 text-fuchsia-600"></i> 自訂 Primo 檢索：
+        </span>
+        <input type="text" id="primo-custom-query" placeholder="輸入中英文關鍵字 (如: 統一企業、food supply chain、EPS...)"
+               class="flex-1 bg-white border border-fuchsia-200 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
+        <button onclick="searchNutcPrimo()" class="px-4 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold transition-colors cursor-pointer shrink-0">
+          前往檢索論文 ➔
+        </button>
+      </div>
+
+      <!-- 6 大主題關聯論文卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-fuchsia-300 transition-colors">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">對應：原料剪刀差 / 進出口</span>
+            <h4 class="font-bold text-slate-900 text-sm mt-2 mb-1">大宗農產品價格傳導與食品毛利時滯研究</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+              探討國際穀物（黃豆、玉米、小麥）期貨價格波動如何經過海運與庫存週期，非對稱地傳導至中下游食品製造商毛利率（價格向上黏性）。
+            </p>
+          </div>
+          <a href="https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=food%20supply%20chain%20commodity%20price" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between text-xs font-bold text-fuchsia-700 hover:text-fuchsia-900 pt-2.5 border-t border-slate-200/80">
+            <span>檢索相關 WOS / 期刊論文</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-fuchsia-300 transition-colors">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">對應：USD/TWD 匯率敏感度</span>
+            <h4 class="font-bold text-slate-900 text-sm mt-2 mb-1">匯率風險暴露與進口食品企業遠期外匯避險</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+              實證分析新台幣兌美元匯率波動對高度依賴原物料進口企業之營業利益、業外匯兌損益及衍生性金融商品避險績效的影響。
+            </p>
+          </div>
+          <a href="https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=exchange%20rate%20hedging%20food%20industry" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between text-xs font-bold text-fuchsia-700 hover:text-fuchsia-900 pt-2.5 border-t border-slate-200/80">
+            <span>檢索相關 WOS / 期刊論文</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-fuchsia-300 transition-colors">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800">對應：食安護城河 / 黑天鵝</span>
+            <h4 class="font-bold text-slate-900 text-sm mt-2 mb-1">食品安全事件對台灣食品類股異常報酬之衝擊</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+              以事件研究法（Event Study）檢驗食安抽檢違規、塑化劑或原料污染爆發前後，食品上市櫃公司股價異常報酬與自主實驗室認證的防禦效果。
+            </p>
+          </div>
+          <a href="https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=food%20safety%20stock%20price%20Taiwan" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between text-xs font-bold text-fuchsia-700 hover:text-fuchsia-900 pt-2.5 border-t border-slate-200/80">
+            <span>檢索相關 WOS / 期刊論文</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-fuchsia-300 transition-colors">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-violet-100 text-violet-800">對應：EPS 組成 / 財務速查</span>
+            <h4 class="font-bold text-slate-900 text-sm mt-2 mb-1">每股盈餘（EPS）品質、股利政策與股票估值</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+              探討核心本業盈餘、業外轉投資收益與一次性損益對本益比（PE）評價之差異，以及高股息防禦股在市場震盪期的超額報酬。
+            </p>
+          </div>
+          <a href="https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=earnings%20per%20share%20dividend%20policy%20Taiwan%20stock" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between text-xs font-bold text-fuchsia-700 hover:text-fuchsia-900 pt-2.5 border-t border-slate-200/80">
+            <span>檢索相關 WOS / 期刊論文</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-fuchsia-300 transition-colors">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">對應：天災氣候 / 海運 BDI</span>
+            <h4 class="font-bold text-slate-900 text-sm mt-2 mb-1">極端氣候變遷對農糧期貨與海運供應鏈衝擊</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+              分析聖嬰/反聖嬰乾旱與航運瓶頸（運河限航、BDI 波動）如何引發全球糧食通膨，並透過供應鏈傳導至亞洲食品加工廠。
+            </p>
+          </div>
+          <a href="https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=climate%20change%20agricultural%20commodity%20futures" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between text-xs font-bold text-fuchsia-700 hover:text-fuchsia-900 pt-2.5 border-t border-slate-200/80">
+            <span>檢索相關 WOS / 期刊論文</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between hover:border-fuchsia-300 transition-colors">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-100 text-cyan-800">對應：內外銷與海外布局</span>
+            <h4 class="font-bold text-slate-900 text-sm mt-2 mb-1">跨國多角化經營對食品企業績效與風險分散</h4>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">
+              比較「單一台灣內需市場」與「跨足中國大陸、東南亞市場」之食品集團在面對區域消費景氣循環與關稅壁壘時的財務表現差異。
+            </p>
+          </div>
+          <a href="https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=international%20diversification%20firm%20performance%20food" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between text-xs font-bold text-fuchsia-700 hover:text-fuchsia-900 pt-2.5 border-t border-slate-200/80">
+            <span>檢索相關 WOS / 期刊論文</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
         </div>
       </div>
     </section>
@@ -11833,8 +11961,15 @@
     const ALL_SECTION_IDS = [
       'sec-chart', 'sec-diagnosis', 'sec-supplychain', 'sec-financials',
       'sec-peers', 'sec-dimensions', 'sec-pillars', 'sec-factors',
-      'sec-eps', 'sec-market-layout', 'sec-news'
+      'sec-eps', 'sec-market-layout', 'sec-papers', 'sec-news'
     ];
+
+    function searchNutcPrimo() {
+      const input = document.getElementById('primo-custom-query');
+      const q = (input && input.value.trim()) ? input.value.trim() : 'Taiwan food industry';
+      const url = `https://nutc.primo.exlibrisgroup.com/nde/search?vid=886NUTC_INST:NDE_2026_V1&tab=Everything&search_scope=MyInst_and_CI&lang=zh-tw&query=${encodeURIComponent(q)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
 
     function jumpToSection(secId, btnEl) {
       // 單頁分頁切換：即時走勢與投資診斷合併顯示，其餘分頁單獨顯示
