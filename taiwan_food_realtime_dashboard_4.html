@@ -131,7 +131,7 @@
 
     <!-- 快捷分類膠囊導航選單 (固定懸浮於頂部，隨時一鍵跳轉) -->
     <nav id="quick-section-nav" class="sticky top-2 z-40 bg-sky-50/95 backdrop-blur-md border border-sky-200/90 rounded-2xl p-2.5 shadow-md">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
         <button onclick="jumpToSection('sec-chart', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer">
           <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i>
           <span>即時走勢與預測</span>
@@ -159,6 +159,14 @@
         <button onclick="jumpToSection('sec-pillars', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-teal-600"></i>
           <span>三大護城河指標</span>
+        </button>
+        <button onclick="jumpToSection('sec-factors', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+          <i data-lucide="cloud-lightning" class="w-4 h-4 shrink-0 text-orange-500"></i>
+          <span>股價變動影響因子</span>
+        </button>
+        <button onclick="jumpToSection('sec-eps', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+          <i data-lucide="calculator" class="w-4 h-4 shrink-0 text-violet-600"></i>
+          <span>EPS 組成與對比</span>
         </button>
         <button onclick="jumpToSection('sec-news', this)" class="nav-pill-btn flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="newspaper" class="w-4 h-4 shrink-0 text-slate-600"></i>
@@ -1056,6 +1064,286 @@
           <div class="mt-3 pt-2.5 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-slate-400">
             <span id="pillar3-tag1">利潤特徵：原料跌 + 終端價格凍漲</span>
             <span id="pillar3-tag2" class="text-blue-600 font-semibold">超額毛利週期：爆發中</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.5 【新增模組】：食品股股價變動六大影響因子（天災、進出口價錢、運輸、匯率、疫病食安、政策電價） -->
+    <section id="sec-factors" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2 mb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-orange-100 text-orange-800 text-xs px-2.5 py-0.5 rounded-full font-bold">宏觀與突發因子</span>
+            <h3 class="font-bold text-slate-900 text-lg">還有什麼會影響食品股股價變動？六大關鍵驅動與風險因子</h3>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">除了財報數字外，天災氣候、進出口價差、海陸運輸與政策電價如何牽動 <strong id="factors-stock-name" class="text-orange-700">統一 (1216)</strong> 股價</p>
+        </div>
+        <span id="factors-highlight-badge" class="text-xs bg-orange-50 text-orange-700 px-3 py-1 rounded-lg font-semibold border border-orange-200">
+          核心敏感因子：進出口價差 · 海運物流
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="factors-cards-grid">
+        <!-- 1. 天災與極端氣候 -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded flex items-center gap-1">
+                <i data-lucide="cloud-lightning" class="w-3.5 h-3.5"></i> 1. 天災與極端氣候
+              </span>
+              <span id="factor-climate-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">高度影響</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>國外產區：</strong>聖嬰/反聖嬰現象引發美中西部或巴西乾旱暴雨，直接引爆黃豆、玉米、小麥減產預期。<br>
+              <strong>台灣本地：</strong>颱風豪雨推升蔬果肉品價格，寒流或極端高溫則劇烈改變飲料、冰品、火鍋料與超商外食來客數。
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/70 text-[11px] text-slate-400 flex justify-between">
+            <span>傳導速度：即時反應期貨</span>
+            <span class="text-amber-700 font-semibold">受影響：油脂/飼料/飲料</span>
+          </div>
+        </div>
+
+        <!-- 2. 進出口原物料價錢與關稅配額 -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded flex items-center gap-1">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i> 2. 進出口價錢與貿易管制
+              </span>
+              <span id="factor-import-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">核心成本</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>進口端：</strong>台灣黃小玉、奶粉、可可、咖啡豆高度仰賴進口，CBOT/ICE 期貨報價與政府「關鍵原物料免徵營業稅/關稅配額」直接決定毛利空間。<br>
+              <strong>出口端：</strong>部分廠商外銷歐美/東南亞（如南僑、德麥、鮮活），受目標國關稅與當地消費力牽動。
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/70 text-[11px] text-slate-400 flex justify-between">
+            <span>傳導速度：1～2 季認列毛利</span>
+            <span class="text-blue-700 font-semibold">關鍵：期貨價差 + 關稅</span>
+          </div>
+        </div>
+
+        <!-- 3. 國際海運與內陸冷鏈運輸 -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded flex items-center gap-1">
+                <i data-lucide="ship" class="w-3.5 h-3.5"></i> 3. 海陸運輸與冷鏈瓶頸
+              </span>
+              <span id="factor-transport-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">物流成本</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>海運：</strong>BDI 散裝運價飆漲、巴拿馬運河乾旱限航、紅海繞道或巴西港口罷工，皆會墊高到港成本並產生滯期費。<br>
+              <strong>內陸冷鏈：</strong>國內柴油價格、低溫冷鏈車隊折舊與夜間司機缺工人力成本，直接壓縮鮮食與冷凍食品淨利。
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/70 text-[11px] text-slate-400 flex justify-between">
+            <span>指標：BDI 指數 / 油價</span>
+            <span class="text-sky-700 font-semibold">受影響：散裝進口/冷鏈</span>
+          </div>
+        </div>
+
+        <!-- 4. 匯率波動 (USD/TWD 與海外幣別) -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded flex items-center gap-1">
+                <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i> 4. 匯率升貶與業外匯損
+              </span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">雙向影響</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              新台幣貶值時，純進口原料廠（大統益、福懋油）採購成本立即上升；反之新台幣升值有助減輕成本。具海外轉投資者（統一中控、南僑泰國廠）則額外受人民幣、泰銖換算財報影響。
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/70 text-[11px] text-slate-400 flex justify-between">
+            <span>避險工具：遠期外匯 DF</span>
+            <span class="text-emerald-700 font-semibold">直接牽動稅前匯兌損益</span>
+          </div>
+        </div>
+
+        <!-- 5. 疫病與食安黑天鵝 -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded flex items-center gap-1">
+                <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i> 5. 疫病撲殺與食安抽檢
+              </span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">突發黑天鵝</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>禽畜疫病：</strong>冬季禽流感 (H5N1) 或豬隻疫病造成大規模撲殺，短期推升雞肉/雞蛋/豬肉價格，但也考驗養殖場育成率。<br>
+              <strong>食安事件：</strong>蘇丹紅、農藥殘留、過期原料等突發抽驗違規，往往造成品牌商譽重創與單日股價急跌。
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/70 text-[11px] text-slate-400 flex justify-between">
+            <span>防禦關鍵：TAF 自主檢驗</span>
+            <span class="text-rose-700 font-semibold">影響：肉品/蛋/品牌廠</span>
+          </div>
+        </div>
+
+        <!-- 6. 政府政策、電價與基本工資 -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-purple-800 bg-purple-100 px-2 py-0.5 rounded flex items-center gap-1">
+                <i data-lucide="landmark" class="w-3.5 h-3.5"></i> 6. 電價、工資與民生政策
+              </span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200">營業費用</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              冷凍食品廠、電宰場與全台 7,000+ 間超商門市皆為「用電大戶」，工業與民生電價調漲直接拉高營業費用；此外基本工資調升影響餐飲/超商門市人事成本，以及公平會對民生用品聯合漲價的監管壓力。
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/70 text-[11px] text-slate-400 flex justify-between">
+            <span>影響項目：營業費用率</span>
+            <span class="text-purple-700 font-semibold">受影響：超商/餐飲/冷凍</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.6 【新增模組】：EPS 介紹、食品股 EPS 組成與個股資料對比 -->
+    <section id="sec-eps" class="scroll-mt-36 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-2 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-violet-100 text-violet-800 text-xs px-2.5 py-0.5 rounded-full font-bold">獲利拆解教學與對比</span>
+            <h3 class="font-bold text-slate-900 text-lg">個股 EPS（每股盈餘）組成結構與同業資料對比</h3>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">先搞懂什麼是 EPS、食品股 EPS 的四大基本來源，再深度拆解與對比 <strong id="eps-stock-name" class="text-violet-700">統一 (1216)</strong> 的獲利含金量</p>
+        </div>
+        <span id="eps-quality-badge" class="text-xs bg-violet-50 text-violet-700 px-3 py-1 rounded-lg font-bold border border-violet-200">
+          目前選取個股：獲利結構穩健
+        </span>
+      </div>
+
+      <!-- Part 1 & Part 2: EPS 介紹 + 食品股 EPS 四大基本組成 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+        <!-- 左側：白話介紹 EPS 是什麼 -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-violet-950 to-slate-900 text-white rounded-xl p-5 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center gap-2 text-violet-300 font-bold text-xs mb-2">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              第一步：什麼是 EPS（每股盈餘）？
+            </div>
+            <h4 class="text-base font-extrabold text-white mb-2">每一股股票幫股東賺進多少「稅後純益」</h4>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">
+              <strong>EPS（Earnings Per Share）</strong>是衡量公司賺錢效率最核心的指標。計算公式為：
+            </p>
+            <div class="bg-slate-800/80 border border-violet-500/40 rounded-lg p-3 text-center font-mono text-xs text-violet-200 mb-3">
+              EPS = (稅後淨利 - 特別股股利) ÷ 普通股流通股數
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              例如某公司一年賺 50 億元、股本 10 億股，EPS 就是 <strong>5.0 元</strong>。EPS 越高代表獲利能力越強，也是決定<strong>本益比（股價 ÷ EPS）</strong>與明年能發多少<strong>現金股利</strong>的基礎。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-violet-300 flex items-center justify-between">
+            <span>⚠️ 看 EPS 不能只看總數，還要看「組成純度」</span>
+          </div>
+        </div>
+
+        <!-- 右側：食品股的 EPS 基本組成有哪些 -->
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <div class="flex items-center gap-2 text-slate-900 font-bold text-sm mb-3">
+            <i data-lucide="layers" class="w-4 h-4 text-violet-600"></i>
+            第二步：台灣食品股的 EPS 基本組成有哪些？
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <div class="font-bold text-blue-700 mb-1 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> 1. 本業營業利益（核心含金量）
+              </div>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                賣出食品、飼料、飲料、肉品或超商商品扣除原料與管銷後的常態利潤。佔比越高（如 &gt;75%）代表本業競爭力越扎實、配息越永續。
+              </p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <div class="font-bold text-indigo-700 mb-1 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> 2. 業外轉投資收益（金雞母）
+              </div>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                食品集團常跨足通路、大陸/東南亞事業或科技業。如<strong>統一</strong>認列統一超/中控、<strong>聯華</strong>認列台積電氣體廠、<strong>黑松</strong>認列微風租金。
+              </p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <div class="font-bold text-emerald-700 mb-1 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 3. 匯兌損益與金融避險評價
+              </div>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                因進口黃小玉需使用美元付款，加上遠期外匯避險與外幣資產換算，台幣劇烈升貶時會在業外產生正負匯兌損益。
+              </p>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <div class="font-bold text-amber-700 mb-1 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> 4. 一次性處分損益（不可持續）
+              </div>
+              <p class="text-slate-600 leading-relaxed text-[11px]">
+                如賣土地、賣廠房或處分轉投資股權（例：過去泰山處分全家股權）讓單季 EPS 暴衝，但隔年不會再發生，投資人必須剔除以免誤判低 PE。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 3: 當前個股 EPS 組成拆解 + 同業指標股堆疊長條圖對比 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- 左側：當前選取個股的 EPS 深度拆解卡片 -->
+        <div class="lg:col-span-5 bg-violet-50/70 border border-violet-200 rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-violet-200/70 pb-2.5 mb-3">
+              <span class="font-bold text-violet-950 text-sm" id="eps-detail-title">統一 (1216) EPS 組成深度拆解</span>
+              <span class="font-mono font-extrabold text-violet-700 bg-white px-2.5 py-0.5 rounded-lg border border-violet-200 text-xs" id="eps-est-value">推估常態 EPS: ~4.35 元</span>
+            </div>
+            <div class="space-y-2.5 mb-3">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-blue-800">核心食品/通路本業貢獻</span>
+                  <span id="eps-pct-core" class="font-mono text-blue-700">68%</span>
+                </div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200">
+                  <div id="eps-bar-core" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 68%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-indigo-800">業外轉投資 / 權益法收益</span>
+                  <span id="eps-pct-invest" class="font-mono text-indigo-700">27%</span>
+                </div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200">
+                  <div id="eps-bar-invest" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 27%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span class="text-amber-800">匯兌避險 / 資產與其他</span>
+                  <span id="eps-pct-other" class="font-mono text-amber-700">5%</span>
+                </div>
+                <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-slate-200">
+                  <div id="eps-bar-other" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+              </div>
+            </div>
+            <p id="eps-detail-analysis" class="text-xs text-slate-700 leading-relaxed bg-white/90 p-3 rounded-lg border border-violet-200/70">
+              <!-- JS 動態注入 -->
+            </p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-violet-200/70 text-[11px] text-slate-500 flex justify-between">
+            <span>計算基礎：即時股價 ÷ 目前本益比 (PE)</span>
+            <span id="eps-pe-ref" class="font-bold text-violet-700">PE: 18.2 倍</span>
+          </div>
+        </div>
+
+        <!-- 右側：Chart.js 堆疊長條圖對比（當前個股 vs 指標同業） -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-800">第三步：食品股 EPS 結構橫向對比圖（本業 vs 轉投資 vs 其他）</span>
+            <span class="text-[11px] text-slate-400">一眼辨識「純本業穩健股」與「轉投資控股股」差異</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="epsCompareBarChart"></canvas>
           </div>
         </div>
       </div>
@@ -9660,6 +9948,7 @@
       // 自動構建全台股 35 檔食品業財務大表
       renderFinancialTable(getNormalizedFinancialList());
       updateDimensions("1216");
+      renderFactorsAndEps("1216");
       initPeerComparisonModule();
       loadRealtimeMarketData();
       startRealtimeTicker();
@@ -9820,6 +10109,7 @@
       currentStockCode = code;
       updateDimensions(code);
       renderFourDimensions(code);
+      renderFactorsAndEps(code);
       renderCompanyProfile(code);
       renderDeepEvaluation(code);
       renderThreePillars(code);
@@ -11138,6 +11428,129 @@
         dropdown.classList.add('hidden');
       }
     });
+
+    // ==================== 六大影響因子 & 個股 EPS 組成拆解與對比 ====================
+    let epsBarChartInstance = null;
+
+    const EPS_PROFILE_MAP = {
+      '1216': { core: 64, invest: 31, other: 5, badge: '集團雙引擎 (本業+通路/海外)', desc: '統一本業食品與飲料穩健，但最大亮點在於業外認列<strong>統一超 (7-11)、統一中控、統一實業</strong>等龐大轉投資收益，屬於典型「食品＋通路控股」型 EPS 結構。' },
+      '1210': { core: 85, invest: 11, other: 4, badge: '純度極高 (農畜深加工本業)', desc: '大成高達 85% 獲利來自台灣與大陸飼料、白肉雞電宰及嘉義馬稠後調理食品本業，業外佔比低，獲利直接受玉米/黃豆成本與國內肉價牽動。' },
+      '1215': { core: 88, invest: 8, other: 4, badge: '高純度肉品本業現金牛', desc: '卜蜂近 9 成 EPS 來自台灣飼料、電宰肉品與超商即食雞胸肉本業，受惠泰國正大集團聯合採購成本優勢，本業營業利益率長年居食品業前段班。' },
+      '1232': { core: 91, invest: 4, other: 5, badge: '極致純本業 (大豆壓榨獨占)', desc: '大統益超過 90% 獲利皆由台中港大豆壓榨、沙拉油與豆粉本業貢獻，幾乎無複雜業外干擾，是極為純粹的內需民生定存股。' },
+      '1229': { core: 36, invest: 59, other: 5, badge: '特殊結構：科技氣體業外主導', desc: '聯華雖是台灣最大麵粉廠（水手牌），但 <strong>EPS 超過一半來自轉投資「聯華氣體（聯華林德）」</strong>，供應台積電等半導體廠高純度工業氣體，兼具食品防禦與科技成長。' },
+      '2912': { core: 82, invest: 15, other: 3, badge: '高純度零售現金流霸主', desc: '統一超 8 成以上獲利來自台灣 7-ELEVEN 超過 7,000 間門市的鮮食、CITY CAFE 與代收手續費本業，另約 15% 來自菲律賓 7-11 與星巴克等轉投資。' },
+      '1234': { core: 55, invest: 38, other: 7, badge: '本業飲品 + 微風廣場資產收益', desc: '黑松除了本業沙士、茶花綠茶與金門高粱總經銷外，另擁有台北微風廣場土地租賃等豐厚資產與業外租金收益，下檔保護極強。' },
+      '5903': { core: 86, invest: 11, other: 3, badge: '純本業超商通路與鮮食', desc: '全家超過 85% EPS 源自台灣 4,200+ 家門市的鮮食、Let’s Café 與霜淇淋高毛利本業，電商取貨與會員經濟持續推升單店獲利。' }
+    };
+
+    function getEpsBreakdown(code) {
+      if (EPS_PROFILE_MAP[code]) return EPS_PROFILE_MAP[code];
+      const item = ALL_FOOD_STOCKS.find(s => s.code === code) || ALL_FOOD_STOCKS[0];
+      if (item.category === 'upstream') {
+        return { core: 86, invest: 8, other: 6, badge: '純度高 (上游原物料加工)', desc: `${item.name} 獲利高度集中於上游油脂、麵粉或澱粉本業，業外比重低，EPS 隨國際穀物報價與匯率避險表現而波動。` };
+      } else if (item.category === 'midstream') {
+        return { core: 85, invest: 10, other: 5, badge: '純度高 (農畜飼料本業)', desc: `${item.name} 超過 8 成獲利來自畜禽飼料與肉品/蛋品產銷本業，直接反應國內肉價與進口玉米黃豆成本剪刀差。` };
+      } else if (item.category === 'retail') {
+        return { core: 84, invest: 12, other: 4, badge: '純本業通路與餐飲現金流', desc: `${item.name} 主要依賴門市銷售、餐飲內需或烘焙原料通路本業貢獻 EPS，收現能力強、業外一次性雜訊少。` };
+      } else if (item.category === 'special') {
+        return { core: 87, invest: 8, other: 5, badge: '高毛利利基型本業', desc: `${item.name} 憑藉高毛利保健配方、專利滅菌技術或民生獨占本業賺取主要 EPS，本業含金量極高。` };
+      }
+      return { core: 78, invest: 16, other: 6, badge: '品牌食品本業為主', desc: `${item.name} 以食品飲料品牌銷售為核心 EPS 來源，輔以部分轉投資與資產/匯兌收益，獲利結構穩健。` };
+    }
+
+    function renderFactorsAndEps(code) {
+      const dbItem = FULL_FOOD_DATABASE[code] || FULL_FOOD_DATABASE['1216'];
+      const arrItem = ALL_FOOD_STOCKS.find(s => s.code === code) || ALL_FOOD_STOCKS[0];
+      const stockLabel = `${arrItem.name} (${code})`;
+
+      // 1. 更新影響因子標題與焦點標籤
+      const fName = document.getElementById('factors-stock-name');
+      const fBadge = document.getElementById('factors-highlight-badge');
+      if (fName) fName.innerText = stockLabel;
+      if (fBadge) {
+        const focusMap = {
+          upstream: '核心敏感因子：CBOT 穀物價差 · BDI 海運 · 美元匯率',
+          midstream: '核心敏感因子：禽畜疫病 · 進口玉米黃豆 · 國內肉價',
+          retail: '核心敏感因子：電價與基本工資 · 天氣來客數 · 食安',
+          special: '核心敏感因子：進口原料關稅 · 高溫/季節需求 · 食安認證',
+          brand: '核心敏感因子：進出口價差 · 冷鏈運輸 · 終端定價政策'
+        };
+        fBadge.innerText = focusMap[arrItem.category] || focusMap.brand;
+      }
+
+      // 2. 更新 EPS 拆解卡片
+      const epsInfo = getEpsBreakdown(code);
+      const priceNum = parseFloat(dbItem.price) || arrItem.price || 50;
+      const peNum = parseFloat(dbItem.pe) || arrItem.pe || 15;
+      const estEps = peNum > 0 ? (priceNum / peNum).toFixed(2) : '--';
+
+      const eName = document.getElementById('eps-stock-name');
+      const eTitle = document.getElementById('eps-detail-title');
+      const eVal = document.getElementById('eps-est-value');
+      const eQual = document.getElementById('eps-quality-badge');
+      const ePe = document.getElementById('eps-pe-ref');
+      const eDesc = document.getElementById('eps-detail-analysis');
+
+      if (eName) eName.innerText = stockLabel;
+      if (eTitle) eTitle.innerText = `${stockLabel} EPS 組成深度拆解`;
+      if (eVal) eVal.innerText = `推估常態 EPS: ~${estEps} 元`;
+      if (eQual) eQual.innerText = epsInfo.badge;
+      if (ePe) ePe.innerText = `即時股價 ${priceNum.toFixed(2)} ÷ PE ${peNum.toFixed(1)} 倍`;
+      if (eDesc) eDesc.innerHTML = epsInfo.desc;
+
+      const setBar = (pctId, barId, val) => {
+        const pEl = document.getElementById(pctId);
+        const bEl = document.getElementById(barId);
+        if (pEl) pEl.innerText = val + '%';
+        if (bEl) bEl.style.width = val + '%';
+      };
+      setBar('eps-pct-core', 'eps-bar-core', epsInfo.core);
+      setBar('eps-pct-invest', 'eps-bar-invest', epsInfo.invest);
+      setBar('eps-pct-other', 'eps-bar-other', epsInfo.other);
+
+      // 3. 繪製 EPS 結構橫向對比堆疊長條圖 (當前個股 + 6大指標股)
+      const ctx = document.getElementById('epsCompareBarChart');
+      if (ctx && typeof Chart !== 'undefined') {
+        const benchmarks = ['1216', '1210', '1215', '1232', '1229', '2912'];
+        const compareCodes = benchmarks.includes(code) ? benchmarks : [code, ...benchmarks.slice(0, 5)];
+        const labels = compareCodes.map(c => {
+          const it = ALL_FOOD_STOCKS.find(s => s.code === c);
+          return (c === code ? '★ ' : '') + `${c} ${it ? it.name : ''}`;
+        });
+        const coreData = compareCodes.map(c => getEpsBreakdown(c).core);
+        const investData = compareCodes.map(c => getEpsBreakdown(c).invest);
+        const otherData = compareCodes.map(c => getEpsBreakdown(c).other);
+
+        if (epsBarChartInstance) epsBarChartInstance.destroy();
+        epsBarChartInstance = new Chart(ctx.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: '核心本業 (%)', data: coreData, backgroundColor: '#2563eb', borderRadius: 3 },
+              { label: '業外轉投資 (%)', data: investData, backgroundColor: '#6366f1', borderRadius: 3 },
+              { label: '匯兌與其他 (%)', data: otherData, backgroundColor: '#f59e0b', borderRadius: 3 }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            scales: {
+              x: { stacked: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+              y: { stacked: true, ticks: { font: { size: 11, weight: 'bold' }, color: '#334155' }, grid: { display: false } }
+            },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
+              tooltip: {
+                callbacks: { label: (c) => `${c.dataset.label}: ${c.parsed.x}%` }
+              }
+            }
+          }
+        });
+      }
+    }
 
     function switchIndustry(val) {
       if (val !== 'food') {
