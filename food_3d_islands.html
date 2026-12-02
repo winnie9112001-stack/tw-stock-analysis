@@ -188,6 +188,8 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
     wrap.appendChild(renderer.domElement);
 
     const labelRenderer = new THREE.CSS2DRenderer();
@@ -382,6 +384,64 @@
       vGroup.visible = false;
       scene.add(vGroup);
       vehicles.push({ group: vGroup, a, b, from: r.from, to: r.to, idx, t: (idx * 0.23) % 1 });
+    });
+
+    // 3D 飄浮白雲
+    const clouds = [];
+    [[-12, 5.5, -8], [13, 6.2, -6], [-10, 5.0, 9], [11, 5.8, 8]].forEach(([cx, cy, cz]) => {
+      const cg = new THREE.Group();
+      const cMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
+      [[0,0,0,0.9], [0.8,0.15,0.1,0.7], [-0.75,0.1,0.1,0.65]].forEach(([x,y,z,r]) => {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), cMat);
+        m.position.set(x, y, z);
+        cg.add(m);
+      });
+      cg.position.set(cx, cy, cz);
+      scene.add(cg);
+      clouds.push({ group: cg, baseX: cx, speed: 0.25 + Math.random() * 0.15 });
+    });
+
+    // 可愛 3D 走路小人生成器 (Chibi Walker)
+    const walkers = [];
+    const WALKER_COLORS = [0xf97316, 0x38bdf8, 0xf43f5e, 0x10b981, 0xa855f7, 0xf59e0b, 0xec4899, 0x06b6d4];
+    function createChibiWalker(shirtColor, startPos, endPos, speed) {
+      const wg = new THREE.Group();
+      // 頭 + 帽子
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), new THREE.MeshStandardMaterial({ color: 0xffe4c4, roughness: 0.6 }));
+      head.position.y = 0.72;
+      head.castShadow = true;
+      wg.add(head);
+      const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 12), new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.7 }));
+      hat.position.y = 0.88;
+      wg.add(hat);
+      // 身體
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.19, 0.34, 10), new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.5 }));
+      body.position.y = 0.42;
+      body.castShadow = true;
+      wg.add(body);
+      // 雙手與雙腳
+      const limbMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 });
+      const legGeo = new THREE.BoxGeometry(0.09, 0.22, 0.09);
+      const leftLeg = new THREE.Mesh(legGeo, limbMat);
+      leftLeg.position.set(-0.08, 0.14, 0);
+      const rightLeg = new THREE.Mesh(legGeo, limbMat);
+      rightLeg.position.set(0.08, 0.14, 0);
+      const armGeo = new THREE.BoxGeometry(0.07, 0.22, 0.07);
+      const leftArm = new THREE.Mesh(armGeo, new THREE.MeshStandardMaterial({ color: shirtColor }));
+      leftArm.position.set(-0.22, 0.42, 0);
+      const rightArm = new THREE.Mesh(armGeo, new THREE.MeshStandardMaterial({ color: shirtColor }));
+      rightArm.position.set(0.22, 0.42, 0);
+      wg.add(leftLeg, rightLeg, leftArm, rightArm);
+      scene.add(wg);
+      walkers.push({ group: wg, leftLeg, rightLeg, leftArm, rightArm, a: startPos, b: endPos, t: Math.random(), dir: 1, speed });
+    }
+
+    // 在部分橋樑上派出 8 位走路小人巡邏
+    [0, 2, 5, 7, 10, 13, 18, 20].forEach((rIdx, i) => {
+      const r = ROUTES[rIdx];
+      if (r && islMap[r.from] && islMap[r.to]) {
+        createChibiWalker(WALKER_COLORS[i % WALKER_COLORS.length], islMap[r.from].pos, islMap[r.to].pos, 0.14 + (i % 3) * 0.03);
+      }
     });
 
     // 4. 互動控制：相機飛行、點擊島嶼、光影切換
@@ -593,6 +653,28 @@
         v.group.position.lerpVectors(v.a, v.b, v.t);
         v.group.position.y = 0.44;
         v.group.lookAt(v.b.x, 0.44, v.b.z);
+      });
+
+      // 3D 走路小人動畫 (擺動手腳 + 往返行走)
+      const elapsed = clock.elapsedTime;
+      walkers.forEach((w, idx) => {
+        w.t += dt * w.speed * w.dir;
+        if (w.t >= 1) { w.t = 1; w.dir = -1; }
+        if (w.t <= 0) { w.t = 0; w.dir = 1; }
+        w.group.position.lerpVectors(w.a, w.b, w.t);
+        const swing = Math.sin(elapsed * 8 + idx) * 0.55;
+        w.leftLeg.rotation.x = swing;
+        w.rightLeg.rotation.x = -swing;
+        w.leftArm.rotation.x = -swing * 0.8;
+        w.rightArm.rotation.x = swing * 0.8;
+        w.group.position.y = 0.42 + Math.abs(Math.sin(elapsed * 8 + idx)) * 0.05;
+        const target = w.dir === 1 ? w.b : w.a;
+        w.group.lookAt(target.x, w.group.position.y, target.z);
+      });
+
+      // 3D 雲朵緩慢飄動
+      clouds.forEach((c, idx) => {
+        c.group.position.x = c.baseX + Math.sin(elapsed * c.speed + idx) * 1.2;
       });
 
       controls.update();
