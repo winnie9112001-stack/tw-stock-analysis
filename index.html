@@ -749,6 +749,11 @@
               <!-- JS 動態繪製等角 3D 六角浮島群與雲朵橋樑 -->
             </svg>
           </div>
+
+          <!-- 點擊浮島後的個股詳細介紹卡片 -->
+          <div id="puma-stock-detail-card" class="relative z-10 mt-2 bg-white/95 backdrop-blur-xs rounded-xl border border-orange-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- JS 動態填入個股介紹 -->
+          </div>
         </div>
 
         <!-- 右側：米白清單面板 (分類膠囊 + 浮島總覽/動線切換 + 編號清單) -->
@@ -12609,7 +12614,17 @@
         const op = isRouteActive ? 1 : 0.65;
         out += `<line x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}" />`;
         if (isRouteActive) {
-          out += `<line x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}" stroke="#fff7ed" stroke-width="2" stroke-dasharray="6 6" class="hex-route-active" />`;
+          const pathId = `puma-route-path-${idx}`;
+          const vehicle = (r.from === '01' || r.from === '02') ? '🚢' : '🚚';
+          out += `<path id="${pathId}" d="M ${a.cx} ${a.cy} L ${b.cx} ${b.cy}" fill="none" stroke="#fff7ed" stroke-width="2" stroke-dasharray="6 6" class="hex-route-active" />`;
+          out += `
+            <text font-size="16" text-anchor="middle" dominant-baseline="central">
+              <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#${pathId}" />
+              </animateMotion>
+              ${vehicle}
+            </text>
+          `;
         }
       });
 
@@ -12653,7 +12668,56 @@
       });
 
       svg.innerHTML = out;
+      renderPumaStockDetailCard();
       renderPumaSidebar();
+    }
+
+    function renderPumaStockDetailCard() {
+      const card = document.getElementById('puma-stock-detail-card');
+      if (!card) return;
+      let targetIsl = PUMA_ISLANDS.find(i => i.no === pumaSelectedId);
+      if (pumaSelectedRouteIdx >= 0 && PUMA_ROUTES[pumaSelectedRouteIdx]) {
+        const r = PUMA_ROUTES[pumaSelectedRouteIdx];
+        const toIsl = PUMA_ISLANDS.find(i => i.no === r.to);
+        const fromIsl = PUMA_ISLANDS.find(i => i.no === r.from);
+        targetIsl = (toIsl && toIsl.code) ? toIsl : (fromIsl || targetIsl);
+      }
+      if (!targetIsl) targetIsl = PUMA_ISLANDS[5];
+
+      if (targetIsl.code && FULL_FOOD_DATABASE[targetIsl.code]) {
+        const db = FULL_FOOD_DATABASE[targetIsl.code];
+        const live = REALTIME_MARKET_DATA[targetIsl.code];
+        const price = live && live.currentPrice ? Number(live.currentPrice).toFixed(2) : Number(db.price).toFixed(2);
+        const chg = live && live.change !== undefined ? Number(live.change) : (db.change || 0);
+        const chgPct = live && live.changePct !== undefined ? Number(live.changePct) : (db.changePct || 0);
+        const isUp = chg > 0, isDown = chg < 0;
+        const chgCls = isUp ? 'text-red-600' : (isDown ? 'text-emerald-600' : 'text-slate-500');
+        const summary = (db.profiles && db.profiles.summary) ? db.profiles.summary : db.tag;
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-xs font-extrabold text-slate-900">${targetIsl.icon} ${targetIsl.name}</span>
+              <span class="font-mono font-bold text-xs text-blue-700">${price} 元</span>
+              <span class="font-mono font-bold text-[11px] ${chgCls}">${isUp ? '▲ +' : (isDown ? '▼ ' : '')}${chg.toFixed(2)} (${chgPct >= 0 ? '+' : ''}${chgPct.toFixed(2)}%)</span>
+              <span class="text-[10px] bg-orange-100 text-orange-800 px-2 py-0.5 rounded font-semibold">PE ${db.pe}倍 · 殖利率 ${db.yield}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed line-clamp-2">${summary}</p>
+          </div>
+          <button onclick="changeCompany('${targetIsl.code}')" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shrink-0 cursor-pointer transition-colors">
+            切換全站焦點至此股 ➔
+          </button>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-extrabold text-slate-900">${targetIsl.icon} ${targetIsl.name}</span>
+              <span class="text-[10px] bg-sky-100 text-sky-800 px-2 py-0.5 rounded font-semibold">${targetIsl.sub}</span>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">此節點為台灣食品產業鏈關鍵基礎設施，負責串連上游國際原料進口與中下游冷鏈配送運輸。</p>
+          </div>
+        `;
+      }
     }
 
     function switchIndustry(val) {
