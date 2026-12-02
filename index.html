@@ -12619,20 +12619,28 @@
         if (isRouteActive) {
           const pathId = `puma-route-path-${idx}`;
           const isShip = (r.from === '01' || r.from === '02');
-          const vehicle = isShip ? '🚢' : '🚚';
-          const badgeFill = isShip ? '#0284c7' : '#059669';
-          // 🚚 預設朝左，若路線由左往右開 (b.cx >= a.cx) 則水平翻轉 (-1, 1) 讓車頭正向朝右，且不使用 rotate="auto" 避免倒立
-          const flipX = (!isShip && b.cx >= a.cx) ? -1 : 1;
+          const flipX = (b.cx < a.cx) ? -1 : 1;
+          const vehicleSvg = isShip
+            ? `<g transform="scale(${flipX}, 1) translate(-14, -12)">
+                 <path d="M2,16 L26,16 L22,23 L5,23 Z" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+                 <rect x="6" y="10" width="7" height="6" rx="1" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>
+                 <rect x="14" y="11" width="6" height="5" rx="1" fill="#10b981" stroke="#ffffff" stroke-width="1"/>
+                 <rect x="19" y="7" width="4" height="9" rx="1" fill="#ffffff" stroke="#0369a1" stroke-width="1"/>
+               </g>`
+            : `<g transform="scale(${flipX}, 1) translate(-15, -12)">
+                 <rect x="2" y="6" width="16" height="11" rx="2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+                 <path d="M18,9 L24,9 L27,13 L27,17 L18,17 Z" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+                 <rect x="20" y="10.5" width="4.5" height="3" rx="0.5" fill="#e0f2fe"/>
+                 <circle cx="7" cy="18.5" r="2.8" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+                 <circle cx="22.5" cy="18.5" r="2.8" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+               </g>`;
           out += `<path id="${pathId}" d="M ${a.cx} ${a.cy} L ${b.cx} ${b.cy}" fill="none" stroke="#fff7ed" stroke-width="2" stroke-dasharray="6 6" class="hex-route-active" />`;
           out += `
             <g>
               <animateMotion dur="2.6s" repeatCount="indefinite">
                 <mpath href="#${pathId}" />
               </animateMotion>
-              <circle cx="0" cy="0" r="15" fill="${badgeFill}" stroke="#ffffff" stroke-width="2.5" />
-              <g transform="scale(${flipX}, 1)">
-                <text x="0" y="1" font-size="20" text-anchor="middle" dominant-baseline="central">${vehicle}</text>
-              </g>
+              ${vehicleSvg}
             </g>
           `;
         }
