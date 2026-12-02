@@ -47,6 +47,20 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    @keyframes hexFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .hex-route-active {
+      stroke-dasharray: 7 5;
+      animation: hexFlow 1s linear infinite;
+    }
+    .hex-island-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+    .hex-island-node:hover {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75));
+    }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -607,6 +621,35 @@
               <option value="5903" >5903 全家 (Let’s Café)</option>
             </optgroup>
           </select>
+        </div>
+      </div>
+
+      <!-- 六角浮島上中下游連結關係圖 (靈感源自 puma-island-skill 六角浮島架構) -->
+      <div id="hex-island-wrapper" class="mt-5 rounded-2xl border border-slate-700/80 bg-slate-950/90 p-4 transition-colors duration-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 px-2.5 py-0.5 rounded-full">🏝️ 六角浮島供應鏈地圖</span>
+            <span class="text-xs text-slate-300">點擊任一六角浮島，立即點亮它的「上游供應商 ➔ 下游出海口」連結光束</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleHexTheme()" id="hex-theme-btn" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-600 px-2.5 py-1 rounded-lg font-semibold cursor-pointer">
+              🌙 夜間霓虹 / ☀️ 日間切換
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto custom-scrollbar">
+          <svg id="hex-supply-svg" viewBox="0 0 980 340" class="w-full min-w-[720px] h-auto select-none">
+            <!-- JS 動態繪製六角浮島與光束連線 -->
+          </svg>
+        </div>
+
+        <div id="hex-island-detail" class="mt-3 bg-slate-900/90 border border-cyan-500/30 rounded-xl p-3 text-xs text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-cyan-300" id="hex-detail-title">🏝️ 統一 (1216) 浮島連結：</span>
+            <span id="hex-detail-desc">上游由「國際穀物 / 大統益 (1232)」供料 ➔ 經「統一速達冷鏈」➔ 直供下游「統一超 (2912) 7-11」</span>
+          </div>
+          <span class="text-[11px] text-slate-400 shrink-0">上游 ➔ 中游 ➔ 冷鏈 ➔ 下游</span>
         </div>
       </div>
 
@@ -10315,6 +10358,7 @@
       renderFactorsAndEps("1216");
       renderMarketLayout("1216");
       renderQualityMetrics("1216");
+      renderHexSupplyMap("1216");
       initPeerComparisonModule();
       loadRealtimeMarketData();
       startRealtimeTicker();
@@ -10481,6 +10525,7 @@
       renderFactorsAndEps(code);
       renderMarketLayout(code);
       renderQualityMetrics(code);
+      renderHexSupplyMap(code);
       renderCompanyProfile(code);
       renderDeepEvaluation(code);
       renderThreePillars(code);
@@ -12178,6 +12223,160 @@
           `;
         }).join('');
       }
+    }
+
+    // ==================== 六角浮島上中下游連結關係圖 (Puma-Island 風格) ====================
+    let hexNightMode = true;
+    let selectedHexNodeId = '1216';
+
+    const HEX_ISLANDS = [
+      // 第 1 層：國際原料 & 港口 (x: 95)
+      { id: 'cbot', label: '國際穀物', sub: '美/巴黃小玉', x: 95, y: 85, color: '#d97706', tier: '上游原料' },
+      { id: 'port', label: '台中/高雄港', sub: '專用吸糧碼頭', x: 95, y: 235, color: '#0284c7', tier: '港口卸貨' },
+
+      // 第 2 層：上游壓榨 / 麵粉 (x: 295)
+      { id: '1232', label: '1232 大統益', sub: '大豆壓榨/沙拉油', x: 295, y: 75, color: '#f59e0b', tier: '上游油脂', code: '1232' },
+      { id: '1229', label: '1229 聯華', sub: '水手牌麵粉', x: 295, y: 175, color: '#14b8a6', tier: '上游麵粉', code: '1229' },
+      { id: '1225', label: '1225 福懋油', sub: '飼料與油脂', x: 295, y: 275, color: '#eab308', tier: '上游油脂', code: '1225' },
+
+      // 第 3 層：中游食品加工 / 肉品 (x: 505)
+      { id: '1216', label: '1216 統一', sub: '飲料/泡麵/烘焙', x: 505, y: 70, color: '#2563eb', tier: '中游龍頭', code: '1216' },
+      { id: '1210', label: '1210 大成', sub: '白肉雞/調理食品', x: 505, y: 160, color: '#3b82f6', tier: '中游肉品', code: '1210' },
+      { id: '1215', label: '1215 卜蜂', sub: '雞胸肉/電宰', x: 505, y: 250, color: '#6366f1', tier: '中游肉品', code: '1215' },
+      { id: '1231', label: '1231 聯華食', sub: '休閒零食/鮮食', x: 505, y: 315, color: '#8b5cf6', tier: '中游鮮食', code: '1231' },
+
+      // 第 4 層：冷鏈與幹線物流 (x: 705)
+      { id: 'cold', label: '低溫冷鏈車隊', sub: '黑貓/捷盛/日配', x: 705, y: 120, color: '#4f46e5', tier: '冷鏈物流' },
+      { id: 'b2b', label: '1264 德麥', sub: '烘焙乳品通路', x: 705, y: 245, color: '#0ea5e9', tier: '中下游通路', code: '1264' },
+
+      // 第 5 層：下游零售出海口 (x: 890)
+      { id: '2912', label: '2912 統一超', sub: '7-11 (7000+店)', x: 890, y: 75, color: '#e11d48', tier: '下游超商', code: '2912' },
+      { id: '5903', label: '5903 全家', sub: 'Let’s Café/鮮食', x: 890, y: 175, color: '#10b981', tier: '下游超商', code: '5903' },
+      { id: '1259', label: '1259 安心/漢來', sub: '速食與餐飲外食', x: 890, y: 275, color: '#f43f5e', tier: '下游餐飲', code: '1259' }
+    ];
+
+    const HEX_EDGES = [
+      ['cbot', 'port'], ['cbot', '1232'], ['cbot', '1229'], ['cbot', '1225'],
+      ['port', '1232'], ['port', '1229'], ['port', '1225'],
+      ['1232', '1216'], ['1232', '1210'], ['1232', '1215'],
+      ['1229', '1216'], ['1229', '1231'], ['1229', 'b2b'],
+      ['1225', '1210'], ['1225', '1215'],
+      ['1216', 'cold'], ['1210', 'cold'], ['1215', 'cold'], ['1231', 'cold'],
+      ['1210', '1259'], ['b2b', '1259'], ['b2b', '5903'],
+      ['cold', '2912'], ['cold', '5903'], ['cold', '1259']
+    ];
+
+    function toggleHexTheme() {
+      hexNightMode = !hexNightMode;
+      const wrap = document.getElementById('hex-island-wrapper');
+      const detail = document.getElementById('hex-island-detail');
+      if (wrap) {
+        wrap.className = hexNightMode
+          ? 'mt-5 rounded-2xl border border-slate-700/80 bg-slate-950/90 p-4 transition-colors duration-300'
+          : 'mt-5 rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50 via-white to-emerald-50 p-4 transition-colors duration-300';
+      }
+      if (detail) {
+        detail.className = hexNightMode
+          ? 'mt-3 bg-slate-900/90 border border-cyan-500/30 rounded-xl p-3 text-xs text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2'
+          : 'mt-3 bg-white border border-sky-200 rounded-xl p-3 text-xs text-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs';
+      }
+      renderHexSupplyMap(selectedHexNodeId);
+    }
+
+    function clickHexIsland(nodeId) {
+      selectedHexNodeId = nodeId;
+      const node = HEX_ISLANDS.find(n => n.id === nodeId);
+      if (node && node.code && node.code !== currentStockCode) {
+        changeCompany(node.code);
+      } else {
+        renderHexSupplyMap(nodeId);
+      }
+    }
+
+    function renderHexSupplyMap(focusId) {
+      const svg = document.getElementById('hex-supply-svg');
+      if (!svg) return;
+      const targetId = HEX_ISLANDS.some(n => n.id === focusId) ? focusId : '1216';
+      selectedHexNodeId = targetId;
+
+      const nodeMap = {};
+      HEX_ISLANDS.forEach(n => { nodeMap[n.id] = n; });
+
+      // 找出與目標節點直接相連的上下游邊與節點
+      const connectedNodes = new Set([targetId]);
+      const upNames = [], downNames = [];
+      HEX_EDGES.forEach(([u, v]) => {
+        if (u === targetId) { connectedNodes.add(v); downNames.push(nodeMap[v]?.label || v); }
+        if (v === targetId) { connectedNodes.add(u); upNames.push(nodeMap[u]?.label || u); }
+      });
+
+      const titleEl = document.getElementById('hex-detail-title');
+      const descEl = document.getElementById('hex-detail-desc');
+      const focusNode = nodeMap[targetId];
+      if (titleEl && focusNode) titleEl.innerText = `🏝️ ${focusNode.label} (${focusNode.tier}) 浮島連結：`;
+      if (descEl) {
+        const upStr = upNames.length ? upNames.join('、') : '源頭產區';
+        const downStr = downNames.length ? downNames.join('、') : '終端消費市場';
+        descEl.innerText = `上游來自「${upStr}」 ➔ 傳導至下游「${downStr}」`;
+      }
+
+      const hexPoints = (cx, cy, r) => {
+        const pts = [];
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI / 180) * (60 * i - 30);
+          pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+        }
+        return pts.join(' ');
+      };
+
+      const tierLabels = [
+        { x: 95, text: '1. 國際原料/港口' },
+        { x: 295, text: '2. 上游油脂/麵粉' },
+        { x: 505, text: '3. 中游加工/肉品' },
+        { x: 705, text: '4. 冷鏈/原料通路' },
+        { x: 890, text: '5. 下游超商/餐飲' }
+      ];
+
+      let html = '';
+      tierLabels.forEach(t => {
+        html += `<text x="${t.x}" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="${hexNightMode ? '#94a3b8' : '#475569'}">${t.text}</text>`;
+      });
+
+      // 畫連線
+      HEX_EDGES.forEach(([u, v]) => {
+        const n1 = nodeMap[u], n2 = nodeMap[v];
+        if (!n1 || !n2) return;
+        const isActive = (u === targetId || v === targetId);
+        const mx = (n1.x + n2.x) / 2;
+        const d = `M ${n1.x} ${n1.y} C ${mx} ${n1.y}, ${mx} ${n2.y}, ${n2.x} ${n2.y}`;
+        const stroke = isActive ? '#38bdf8' : (hexNightMode ? 'rgba(148,163,184,0.18)' : 'rgba(100,116,139,0.22)');
+        const sw = isActive ? '2.8' : '1.4';
+        html += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" class="${isActive ? 'hex-route-active' : ''}" />`;
+      });
+
+      // 畫六角浮島
+      HEX_ISLANDS.forEach(n => {
+        const isFocus = n.id === targetId;
+        const isRelated = connectedNodes.has(n.id);
+        const opacity = isRelated ? '1' : '0.38';
+        const r = isFocus ? 36 : 30;
+        const fill = hexNightMode ? '#0f172a' : '#ffffff';
+        const stroke = isFocus ? '#38bdf8' : n.color;
+        const strokeW = isFocus ? '3.2' : '2';
+        const textFill = hexNightMode ? '#f8fafc' : '#0f172a';
+        const subFill = hexNightMode ? '#94a3b8' : '#64748b';
+
+        html += `
+          <g class="hex-island-node" opacity="${opacity}" onclick="clickHexIsland('${n.id}')">
+            <polygon points="${hexPoints(n.x, n.y + 4, r)}" fill="${n.color}" opacity="0.28" />
+            <polygon points="${hexPoints(n.x, n.y, r)}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" />
+            <text x="${n.x}" y="${n.y - 2}" text-anchor="middle" font-size="11" font-weight="800" fill="${textFill}">${n.label}</text>
+            <text x="${n.x}" y="${n.y + 13}" text-anchor="middle" font-size="9" fill="${subFill}">${n.sub}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
     }
 
     function switchIndustry(val) {
