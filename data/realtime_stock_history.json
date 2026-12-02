@@ -491,7 +491,7 @@
       11.25,
       11.15,
       11.1,
-      11
+      11.1
     ],
     "volumes": [
       348,
@@ -736,14 +736,14 @@
       666,
       572,
       977,
-      234
+      404
     ],
-    "currentPrice": 11,
+    "currentPrice": 11.1,
     "prevClose": 11.1,
-    "change": -0.1,
-    "changePct": -0.9,
-    "volume": 234,
-    "updateTime": "2026-12-02T03:26:16.989Z"
+    "change": 0,
+    "changePct": 0,
+    "volume": 404,
+    "updateTime": "2026-12-02T04:50:15.260Z"
   },
   "1203": {
     "code": "1203",
@@ -1482,14 +1482,14 @@
       26,
       24,
       3,
-      12
+      15
     ],
     "currentPrice": 42.9,
     "prevClose": 42.9,
     "change": 0,
     "changePct": 0,
-    "volume": 12,
-    "updateTime": "2026-12-02T03:26:17.147Z"
+    "volume": 15,
+    "updateTime": "2026-12-02T04:50:15.318Z"
   },
   "1210": {
     "code": "1210",
@@ -2228,14 +2228,14 @@
       909,
       1244,
       1386,
-      366
+      542
     ],
     "currentPrice": 51.4,
     "prevClose": 51.4,
     "change": 0,
     "changePct": 0,
-    "volume": 366,
-    "updateTime": "2026-12-02T03:26:16.256Z"
+    "volume": 542,
+    "updateTime": "2026-12-02T04:50:14.985Z"
   },
   "1213": {
     "code": "1213",
@@ -2974,14 +2974,14 @@
       5,
       1,
       27,
-      2
+      7
     ],
     "currentPrice": 6.8,
     "prevClose": 6.8,
     "change": 0,
     "changePct": 0,
-    "volume": 2,
-    "updateTime": "2026-12-02T03:26:17.352Z"
+    "volume": 7,
+    "updateTime": "2026-12-02T04:50:15.364Z"
   },
   "1215": {
     "code": "1215",
@@ -3475,7 +3475,7 @@
       102.5,
       101,
       102,
-      101.5
+      102
     ],
     "volumes": [
       1240,
@@ -3720,14 +3720,14 @@
       399,
       424,
       285,
-      146
+      193
     ],
-    "currentPrice": 101.5,
+    "currentPrice": 102,
     "prevClose": 102,
-    "change": -0.5,
-    "changePct": -0.49,
-    "volume": 146,
-    "updateTime": "2026-12-02T03:26:16.408Z"
+    "change": 0,
+    "changePct": 0,
+    "volume": 193,
+    "updateTime": "2026-12-02T04:50:15.048Z"
   },
   "1216": {
     "code": "1216",
@@ -4221,7 +4221,7 @@
       77.9,
       77.6,
       77.7,
-      76.2
+      77.7
     ],
     "volumes": [
       7699,
@@ -4466,14 +4466,14 @@
       19862,
       31869,
       14724,
-      5755
+      7823
     ],
-    "currentPrice": 76.2,
+    "currentPrice": 77.7,
     "prevClose": 77.7,
-    "change": -1.5,
-    "changePct": -1.93,
-    "volume": 5755,
-    "updateTime": "2026-12-02T03:26:16.144Z"
+    "change": 0,
+    "changePct": 0,
+    "volume": 7823,
+    "updateTime": "2026-12-02T04:50:14.915Z"
   },
   "1217": {
     "code": "1217",
@@ -5212,14 +5212,14 @@
       344,
       779,
       874,
-      566
+      678
     ],
     "currentPrice": 9.08,
     "prevClose": 9.08,
     "change": 0,
     "changePct": 0,
-    "volume": 566,
-    "updateTime": "2026-12-02T03:26:17.493Z"
+    "volume": 678,
+    "updateTime": "2026-12-02T04:50:15.428Z"
   },
   "1218": {
     "code": "1218",
@@ -5958,14 +5958,14 @@
       480,
       671,
       678,
-      367
+      547
     ],
     "currentPrice": 11.35,
     "prevClose": 11.35,
     "change": 0,
     "changePct": 0,
-    "volume": 367,
-    "updateTime": "2026-12-02T03:26:17.617Z"
+    "volume": 547,
+    "updateTime": "2026-12-02T04:50:15.510Z"
   },
   "1219": {
     "code": "1219",
@@ -6704,14 +6704,14 @@
       367,
       329,
       244,
-      88
+      140
     ],
     "currentPrice": 10.65,
     "prevClose": 10.65,
     "change": 0,
     "changePct": 0,
-    "volume": 88,
-    "updateTime": "2026-12-02T03:26:17.752Z"
+    "volume": 140,
+    "updateTime": "2026-12-02T04:50:15.570Z"
   },
   "1220": {
     "code": "1220",
@@ -7205,7 +7205,7 @@
       9.1,
       9.16,
       9.14,
-      9.14
+      9.16
     ],
     "volumes": [
       54,
@@ -7450,14 +7450,14 @@
       98,
       34,
       13,
-      44
+      61
     ],
-    "currentPrice": 9.14,
+    "currentPrice": 9.16,
     "prevClose": 9.14,
-    "change": 0,
-    "changePct": 0,
-    "volume": 44,
-    "updateTime": "2026-12-02T03:26:17.892Z"
+    "change": 0.02,
+    "changePct": 0.22,
+    "volume": 61,
+    "updateTime": "2026-12-02T04:50:15.624Z"
   },
   "1225": {
     "code": "1225",
@@ -8196,14 +8196,14 @@
       68,
       30,
       32,
-      10
+      25
     ],
     "currentPrice": 23.15,
     "prevClose": 23.15,
     "change": 0,
     "changePct": 0,
-    "volume": 10,
-    "updateTime": "2026-12-02T03:26:18.007Z"
+    "volume": 25,
+    "updateTime": "2026-12-02T04:50:15.672Z"
   },
   "1227": {
     "code": "1227",
@@ -8942,14 +8942,14 @@
       507,
       611,
       901,
-      359
+      617
     ],
     "currentPrice": 23.35,
     "prevClose": 23.35,
     "change": 0,
     "changePct": 0,
-    "volume": 359,
-    "updateTime": "2026-12-02T03:26:18.127Z"
+    "volume": 617,
+    "updateTime": "2026-12-02T04:50:15.727Z"
   },
   "1229": {
     "code": "1229",
@@ -9443,7 +9443,7 @@
       40.15,
       40.15,
       40.2,
-      39.95
+      40.2
     ],
     "volumes": [
       724,
@@ -9688,14 +9688,14 @@
       1779,
       1319,
       1767,
-      609
+      821
     ],
-    "currentPrice": 39.95,
+    "currentPrice": 40.2,
     "prevClose": 40.2,
-    "change": -0.25,
-    "changePct": -0.62,
-    "volume": 609,
-    "updateTime": "2026-12-02T03:26:16.855Z"
+    "change": 0,
+    "changePct": 0,
+    "volume": 821,
+    "updateTime": "2026-12-02T04:50:15.207Z"
   },
   "1231": {
     "code": "1231",
@@ -10434,14 +10434,14 @@
       157,
       299,
       294,
-      54
+      70
     ],
     "currentPrice": 69.7,
     "prevClose": 69.7,
     "change": 0,
     "changePct": 0,
-    "volume": 54,
-    "updateTime": "2026-12-02T03:26:18.251Z"
+    "volume": 70,
+    "updateTime": "2026-12-02T04:50:15.787Z"
   },
   "1232": {
     "code": "1232",
@@ -11180,14 +11180,14 @@
       84,
       105,
       124,
-      74
+      91
     ],
     "currentPrice": 161.5,
     "prevClose": 161.5,
     "change": 0,
     "changePct": 0,
-    "volume": 74,
-    "updateTime": "2026-12-02T03:26:16.520Z"
+    "volume": 91,
+    "updateTime": "2026-12-02T04:50:15.102Z"
   },
   "1233": {
     "code": "1233",
@@ -11926,14 +11926,14 @@
       8,
       2,
       8,
-      8
+      9
     ],
     "currentPrice": 28,
     "prevClose": 28,
     "change": 0,
     "changePct": 0,
-    "volume": 8,
-    "updateTime": "2026-12-02T03:26:18.487Z"
+    "volume": 9,
+    "updateTime": "2026-12-02T04:50:15.847Z"
   },
   "1234": {
     "code": "1234",
@@ -12672,14 +12672,14 @@
       87,
       96,
       135,
-      43
+      62
     ],
     "currentPrice": 31.05,
     "prevClose": 31.05,
     "change": 0,
     "changePct": 0,
-    "volume": 43,
-    "updateTime": "2026-12-02T03:26:18.615Z"
+    "volume": 62,
+    "updateTime": "2026-12-02T04:50:15.908Z"
   },
   "1235": {
     "code": "1235",
@@ -13418,14 +13418,14 @@
       23,
       9,
       9,
-      33
+      34
     ],
     "currentPrice": 31.9,
     "prevClose": 31.9,
     "change": 0,
     "changePct": 0,
-    "volume": 33,
-    "updateTime": "2026-12-02T03:26:18.739Z"
+    "volume": 34,
+    "updateTime": "2026-12-02T04:50:15.964Z"
   },
   "1236": {
     "code": "1236",
@@ -14164,14 +14164,14 @@
       44,
       27,
       18,
-      33
+      35
     ],
     "currentPrice": 26.3,
     "prevClose": 26.3,
     "change": 0,
     "changePct": 0,
-    "volume": 33,
-    "updateTime": "2026-12-02T03:26:18.893Z"
+    "volume": 35,
+    "updateTime": "2026-12-02T04:50:16.029Z"
   },
   "1240": {
     "code": "1240",
@@ -14665,7 +14665,7 @@
       51.5,
       52,
       52.2,
-      52.2
+      51.6
     ],
     "volumes": [
       38,
@@ -14910,14 +14910,14 @@
       4,
       8,
       7,
-      15
+      22
     ],
-    "currentPrice": 52.2,
+    "currentPrice": 51.6,
     "prevClose": 52.2,
-    "change": 0,
-    "changePct": 0,
-    "volume": 15,
-    "updateTime": "2026-12-02T03:26:19.013Z"
+    "change": -0.6,
+    "changePct": -1.15,
+    "volume": 22,
+    "updateTime": "2026-12-02T04:50:16.073Z"
   },
   "1256": {
     "code": "1256",
@@ -15656,14 +15656,14 @@
       16,
       6,
       21,
-      13
+      16
     ],
     "currentPrice": 155,
     "prevClose": 155,
     "change": 0,
     "changePct": 0,
-    "volume": 13,
-    "updateTime": "2026-12-02T03:26:19.136Z"
+    "volume": 16,
+    "updateTime": "2026-12-02T04:50:16.121Z"
   },
   "1259": {
     "code": "1259",
@@ -16409,7 +16409,7 @@
     "change": 0,
     "changePct": 0,
     "volume": 4,
-    "updateTime": "2026-12-02T03:26:19.265Z"
+    "updateTime": "2026-12-02T04:50:16.165Z"
   },
   "1264": {
     "code": "1264",
@@ -17148,14 +17148,14 @@
       8,
       16,
       24,
-      13
+      14
     ],
     "currentPrice": 248,
     "prevClose": 248,
     "change": 0,
     "changePct": 0,
-    "volume": 13,
-    "updateTime": "2026-12-02T03:26:19.374Z"
+    "volume": 14,
+    "updateTime": "2026-12-02T04:50:16.208Z"
   },
   "1268": {
     "code": "1268",
@@ -17901,7 +17901,7 @@
     "change": 0,
     "changePct": 0,
     "volume": 6,
-    "updateTime": "2026-12-02T03:26:19.487Z"
+    "updateTime": "2026-12-02T04:50:16.254Z"
   },
   "1294": {
     "code": "1294",
@@ -18647,7 +18647,7 @@
     "change": 0,
     "changePct": 0,
     "volume": 11,
-    "updateTime": "2026-12-02T03:26:19.591Z"
+    "updateTime": "2026-12-02T04:50:16.293Z"
   },
   "1295": {
     "code": "1295",
@@ -19141,7 +19141,7 @@
       38.9,
       39.35,
       39.5,
-      39.5
+      39
     ],
     "volumes": [
       80,
@@ -19386,14 +19386,14 @@
       21,
       10,
       9,
-      2
+      7
     ],
-    "currentPrice": 39.5,
+    "currentPrice": 39,
     "prevClose": 39.5,
-    "change": 0,
-    "changePct": 0,
-    "volume": 2,
-    "updateTime": "2026-12-02T03:26:19.696Z"
+    "change": -0.5,
+    "changePct": -1.27,
+    "volume": 7,
+    "updateTime": "2026-12-02T04:50:16.340Z"
   },
   "1702": {
     "code": "1702",
@@ -20132,14 +20132,14 @@
       223,
       230,
       269,
-      238
+      290
     ],
     "currentPrice": 26.7,
     "prevClose": 26.7,
     "change": 0,
     "changePct": 0,
-    "volume": 238,
-    "updateTime": "2026-12-02T03:26:19.809Z"
+    "volume": 290,
+    "updateTime": "2026-12-02T04:50:16.388Z"
   },
   "1737": {
     "code": "1737",
@@ -20878,14 +20878,14 @@
       60,
       78,
       83,
-      53
+      96
     ],
     "currentPrice": 29.7,
     "prevClose": 29.7,
     "change": 0,
     "changePct": 0,
-    "volume": 53,
-    "updateTime": "2026-12-02T03:26:19.932Z"
+    "volume": 96,
+    "updateTime": "2026-12-02T04:50:16.441Z"
   },
   "2912": {
     "code": "2912",
@@ -21624,14 +21624,14 @@
       3288,
       5022,
       3128,
-      1701
+      2669
     ],
     "currentPrice": 203.5,
     "prevClose": 203.5,
     "change": 0,
     "changePct": 0,
-    "volume": 1701,
-    "updateTime": "2026-12-02T03:26:16.726Z"
+    "volume": 2669,
+    "updateTime": "2026-12-02T04:50:15.154Z"
   },
   "4205": {
     "code": "4205",
@@ -22377,7 +22377,7 @@
     "change": 0,
     "changePct": 0,
     "volume": 6,
-    "updateTime": "2026-12-02T03:26:20.048Z"
+    "updateTime": "2026-12-02T04:50:16.497Z"
   },
   "4419": {
     "code": "4419",
@@ -23123,7 +23123,7 @@
     "change": 0,
     "changePct": 0,
     "volume": 1,
-    "updateTime": "2026-12-02T03:26:20.189Z"
+    "updateTime": "2026-12-02T04:50:16.538Z"
   },
   "5903": {
     "code": "5903",
@@ -23862,14 +23862,14 @@
       43,
       36,
       116,
-      23
+      48
     ],
     "currentPrice": 190,
     "prevClose": 190,
     "change": 0,
     "changePct": 0,
-    "volume": 23,
-    "updateTime": "2026-12-02T03:26:20.319Z"
+    "volume": 48,
+    "updateTime": "2026-12-02T04:50:16.592Z"
   },
   "7743": {
     "code": "7743",
@@ -24608,14 +24608,14 @@
       3,
       1,
       0,
-      16
+      24
     ],
     "currentPrice": 20.3,
     "prevClose": 20.3,
     "change": 0,
     "changePct": 0,
-    "volume": 16,
-    "updateTime": "2026-12-02T03:26:20.523Z"
+    "volume": 24,
+    "updateTime": "2026-12-02T04:50:16.632Z"
   },
   "7780": {
     "code": "7780",
@@ -25354,14 +25354,14 @@
       404,
       476,
       376,
-      433
+      538
     ],
     "currentPrice": 14.15,
     "prevClose": 14.15,
     "change": 0,
     "changePct": 0,
-    "volume": 433,
-    "updateTime": "2026-12-02T03:26:20.645Z"
+    "volume": 538,
+    "updateTime": "2026-12-02T04:50:16.676Z"
   },
   "7791": {
     "code": "7791",
@@ -25855,7 +25855,7 @@
       44.45,
       44.2,
       43.25,
-      43.15
+      43.25
     ],
     "volumes": [
       40,
@@ -26100,13 +26100,13 @@
       29,
       26,
       73,
-      25
+      28
     ],
-    "currentPrice": 43.15,
+    "currentPrice": 43.25,
     "prevClose": 43.25,
-    "change": -0.1,
-    "changePct": -0.23,
-    "volume": 25,
-    "updateTime": "2026-12-02T03:26:20.746Z"
+    "change": 0,
+    "changePct": 0,
+    "volume": 28,
+    "updateTime": "2026-12-02T04:50:16.724Z"
   }
 }
