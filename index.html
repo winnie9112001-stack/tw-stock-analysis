@@ -12474,6 +12474,7 @@
       { from: '03', to: '06', label: '沙拉油/豆粉供統一' },
       { from: '03', to: '07', label: '飼料豆粕供大成' },
       { from: '03', to: '08', label: '飼料豆粕供卜蜂' },
+      { from: '03', to: '14', label: '非基改黃豆供中華豆腐' },
       { from: '04', to: '06', label: '麵粉供統一麵包/泡麵' },
       { from: '04', to: '09', label: '麵粉供聯華食零食' },
       { from: '04', to: '11', label: '烘焙麵粉供德麥' },
@@ -12482,8 +12483,10 @@
       { from: '07', to: '10', label: '舒肥雞肉進入冷鏈' },
       { from: '08', to: '10', label: '即食雞胸肉進入冷鏈' },
       { from: '09', to: '10', label: '超商代工鮮食冷鏈' },
+      { from: '14', to: '10', label: '中華豆腐冷藏冷鏈配送' },
       { from: '10', to: '12', label: '日配直達全台 7-11' },
       { from: '10', to: '13', label: '日配直達全台全家' },
+      { from: '10', to: '14', label: '冷藏直送中華食通路' },
       { from: '11', to: '15', label: '烘焙食材供餐飲門市' },
       { from: '11', to: '16', label: '頂級乳品供星級餐廳' }
     ];
@@ -12615,15 +12618,22 @@
         out += `<line x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}" />`;
         if (isRouteActive) {
           const pathId = `puma-route-path-${idx}`;
-          const vehicle = (r.from === '01' || r.from === '02') ? '🚢' : '🚚';
+          const isShip = (r.from === '01' || r.from === '02');
+          const vehicle = isShip ? '🚢' : '🚚';
+          const badgeFill = isShip ? '#0284c7' : '#059669';
+          // 🚚 預設朝左，若路線由左往右開 (b.cx >= a.cx) 則水平翻轉 (-1, 1) 讓車頭正向朝右，且不使用 rotate="auto" 避免倒立
+          const flipX = (!isShip && b.cx >= a.cx) ? -1 : 1;
           out += `<path id="${pathId}" d="M ${a.cx} ${a.cy} L ${b.cx} ${b.cy}" fill="none" stroke="#fff7ed" stroke-width="2" stroke-dasharray="6 6" class="hex-route-active" />`;
           out += `
-            <text font-size="16" text-anchor="middle" dominant-baseline="central">
-              <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto">
+            <g>
+              <animateMotion dur="2.6s" repeatCount="indefinite">
                 <mpath href="#${pathId}" />
               </animateMotion>
-              ${vehicle}
-            </text>
+              <circle cx="0" cy="0" r="15" fill="${badgeFill}" stroke="#ffffff" stroke-width="2.5" />
+              <g transform="scale(${flipX}, 1)">
+                <text x="0" y="1" font-size="20" text-anchor="middle" dominant-baseline="central">${vehicle}</text>
+              </g>
+            </g>
           `;
         }
       });
