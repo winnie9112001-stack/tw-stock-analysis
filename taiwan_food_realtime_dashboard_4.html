@@ -172,6 +172,10 @@
           <i data-lucide="workflow" class="w-4 h-4 shrink-0 text-blue-600"></i>
           <span>五環產業鏈透視</span>
         </button>
+        <button onclick="jumpToSection('sec-island-map', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
+          <i data-lucide="hexagon" class="w-4 h-4 shrink-0 text-orange-500"></i>
+          <span>3D 浮島供應鏈</span>
+        </button>
         <button onclick="jumpToSection('sec-financials', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
           <i data-lucide="table-2" class="w-4 h-4 shrink-0 text-emerald-600"></i>
           <span>35 檔財務速查</span>
@@ -721,6 +725,57 @@
             運輸過程中的關鍵營運風險與股價連動機制
           </div>
           <div id="comp-transport-analysis" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300 leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 【新增分頁】：Puma-Island 同款等角 3D 六角浮島供應鏈地圖 -->
+    <section id="sec-island-map" class="scroll-mt-20 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- 左側：薄荷藍綠海洋 + 等角 3D 六角浮島群 + 橘色橋樑 + 白色膠囊地標 -->
+        <div class="lg:col-span-8 relative bg-gradient-to-b from-[#9ad9d9] via-[#88cece] to-[#74c0c0] p-3 sm:p-5 flex flex-col justify-between min-h-[420px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 relative z-10 mb-2">
+            <div class="bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-xl shadow-xs border border-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+              <span class="text-xs font-extrabold text-slate-800">台灣食品產業鏈 · 3D 六角浮島地圖</span>
+            </div>
+            <div id="puma-active-banner" class="bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-xl shadow-xs border border-orange-200 text-xs text-slate-700 font-semibold">
+              點擊任一浮島或右側清單，查看上中下游橋樑連結
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto custom-scrollbar relative z-10">
+            <svg id="puma-hex-svg" viewBox="0 0 920 480" class="w-full min-w-[680px] h-auto select-none">
+              <!-- JS 動態繪製等角 3D 六角浮島群與雲朵橋樑 -->
+            </svg>
+          </div>
+        </div>
+
+        <!-- 右側：米白清單面板 (分類膠囊 + 浮島總覽/動線切換 + 編號清單) -->
+        <div class="lg:col-span-4 bg-[#fffdf9] border-t lg:border-t-0 lg:border-l border-slate-200 p-4 flex flex-col h-[520px]">
+          <!-- 分類篩選膠囊 -->
+          <div class="flex flex-wrap items-center gap-1.5 mb-3">
+            <button onclick="filterPumaCategory('all')" id="puma-cat-all" class="puma-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500 text-white cursor-pointer">全部</button>
+            <button onclick="filterPumaCategory('upstream')" id="puma-cat-upstream" class="puma-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-orange-50 cursor-pointer">上游</button>
+            <button onclick="filterPumaCategory('midstream')" id="puma-cat-midstream" class="puma-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-orange-50 cursor-pointer">中游</button>
+            <button onclick="filterPumaCategory('logistics')" id="puma-cat-logistics" class="puma-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-orange-50 cursor-pointer">冷鏈</button>
+            <button onclick="filterPumaCategory('downstream')" id="puma-cat-downstream" class="puma-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-orange-50 cursor-pointer">下游</button>
+          </div>
+
+          <!-- 雙頁籤：浮島總覽 vs 供應鏈動線 -->
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mb-3 text-xs">
+            <button onclick="switchPumaTab('islands')" id="puma-tab-islands" class="px-3 py-1.5 rounded-lg font-bold bg-slate-900 text-white shadow-2xs cursor-pointer">
+              浮島總覽 <span class="opacity-75 text-[10px]">16</span>
+            </button>
+            <button onclick="switchPumaTab('routes')" id="puma-tab-routes" class="px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+              供應鏈動線 <span class="opacity-75 text-[10px]">20</span>
+            </button>
+          </div>
+
+          <!-- 編號清單 -->
+          <div id="puma-sidebar-list" class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-slate-100 pr-1">
+            <!-- JS 動態填入 01..16 或 動線清單 -->
+          </div>
         </div>
       </div>
     </section>
@@ -10359,6 +10414,7 @@
       renderMarketLayout("1216");
       renderQualityMetrics("1216");
       renderHexSupplyMap("1216");
+      renderPumaIslandMap();
       initPeerComparisonModule();
       loadRealtimeMarketData();
       startRealtimeTicker();
@@ -12379,6 +12435,227 @@
       svg.innerHTML = html;
     }
 
+    // ==================== Puma-Island 等角 3D 六角浮島地圖引擎 ====================
+    let pumaCategory = 'all';
+    let pumaTab = 'islands';
+    let pumaSelectedId = '06';
+    let pumaSelectedRouteIdx = -1;
+
+    const PUMA_ISLANDS = [
+      { no: '01', name: '國際穀物產區', sub: '美/巴黃小玉 · 上游源頭', cat: 'upstream', cx: 150, cy: 130, icon: '🌾' },
+      { no: '02', name: '台中/高雄港', sub: '專用吸糧碼頭 · 海運', cat: 'upstream', cx: 150, cy: 255, icon: '⚓' },
+      { no: '03', name: '1232 大統益', sub: '上游油脂 · 沙拉油壓榨', cat: 'upstream', cx: 295, cy: 105, icon: '🛢️', code: '1232' },
+      { no: '04', name: '1229 聯華', sub: '上游麵粉 · 水手牌/氣體', cat: 'upstream', cx: 295, cy: 215, icon: '🥖', code: '1229' },
+      { no: '05', name: '1225 福懋油', sub: '上游油脂 · 大宗飼料', cat: 'upstream', cx: 295, cy: 325, icon: '🌻', code: '1225' },
+      { no: '06', name: '1216 統一', sub: '中游龍頭 · 食品/飲料', cat: 'midstream', cx: 445, cy: 95, icon: '🏭', code: '1216' },
+      { no: '07', name: '1210 大成', sub: '中游肉品 · 白肉雞/調理', cat: 'midstream', cx: 445, cy: 200, icon: '🍗', code: '1210' },
+      { no: '08', name: '1215 卜蜂', sub: '中游肉品 · 雞胸肉/電宰', cat: 'midstream', cx: 445, cy: 305, icon: '🥩', code: '1215' },
+      { no: '09', name: '1231 聯華食', sub: '中游加工 · 零食/鮮食', cat: 'midstream', cx: 445, cy: 405, icon: '🍿', code: '1231' },
+      { no: '10', name: '低溫冷鏈車隊', sub: '黑貓/捷盛 · -18°C日配', cat: 'logistics', cx: 600, cy: 145, icon: '🚚' },
+      { no: '11', name: '1264 德麥', sub: '烘焙乳品 · 冷鏈通路', cat: 'logistics', cx: 600, cy: 270, icon: '🧁', code: '1264' },
+      { no: '12', name: '2912 統一超', sub: '下游超商 · 7-11 (7000+店)', cat: 'downstream', cx: 760, cy: 95, icon: '🏪', code: '2912' },
+      { no: '13', name: '5903 全家', sub: '下游超商 · Let’s Café', cat: 'downstream', cx: 760, cy: 195, icon: '🏬', code: '5903' },
+      { no: '14', name: '4205 中華食', sub: '下游民生 · 中華豆腐', cat: 'downstream', cx: 760, cy: 295, icon: '🍲', code: '4205' },
+      { no: '15', name: '1259 安心', sub: '下游餐飲 · 摩斯漢堡', cat: 'downstream', cx: 600, cy: 385, icon: '🍔', code: '1259' },
+      { no: '16', name: '1268 漢來美食', sub: '下游餐飲 · 海港百匯', cat: 'downstream', cx: 760, cy: 395, icon: '🍽️', code: '1268' }
+    ];
+
+    const PUMA_ROUTES = [
+      { from: '01', to: '02', label: '散裝穀物船運抵港' },
+      { from: '01', to: '03', label: '黃豆期貨直供壓榨' },
+      { from: '02', to: '03', label: '台中港專用碼頭卸糧' },
+      { from: '02', to: '04', label: '美國硬紅春麥卸貨' },
+      { from: '02', to: '05', label: '大宗飼料穀物轉運' },
+      { from: '03', to: '06', label: '沙拉油/豆粉供統一' },
+      { from: '03', to: '07', label: '飼料豆粕供大成' },
+      { from: '03', to: '08', label: '飼料豆粕供卜蜂' },
+      { from: '04', to: '06', label: '麵粉供統一麵包/泡麵' },
+      { from: '04', to: '09', label: '麵粉供聯華食零食' },
+      { from: '04', to: '11', label: '烘焙麵粉供德麥' },
+      { from: '05', to: '07', label: '油脂原料供大成' },
+      { from: '06', to: '10', label: '統一鮮食進入冷鏈' },
+      { from: '07', to: '10', label: '舒肥雞肉進入冷鏈' },
+      { from: '08', to: '10', label: '即食雞胸肉進入冷鏈' },
+      { from: '09', to: '10', label: '超商代工鮮食冷鏈' },
+      { from: '10', to: '12', label: '日配直達全台 7-11' },
+      { from: '10', to: '13', label: '日配直達全台全家' },
+      { from: '11', to: '15', label: '烘焙食材供餐飲門市' },
+      { from: '11', to: '16', label: '頂級乳品供星級餐廳' }
+    ];
+
+    function filterPumaCategory(cat) {
+      pumaCategory = cat;
+      document.querySelectorAll('.puma-cat-btn').forEach(b => {
+        b.className = 'puma-cat-btn px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-orange-50 cursor-pointer';
+      });
+      const active = document.getElementById('puma-cat-' + cat);
+      if (active) active.className = 'puma-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-orange-500 text-white cursor-pointer';
+      renderPumaIslandMap();
+    }
+
+    function switchPumaTab(tab) {
+      pumaTab = tab;
+      const tIsl = document.getElementById('puma-tab-islands');
+      const tRte = document.getElementById('puma-tab-routes');
+      if (tIsl && tRte) {
+        tIsl.className = tab === 'islands' ? 'px-3 py-1.5 rounded-lg font-bold bg-slate-900 text-white shadow-2xs cursor-pointer' : 'px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+        tRte.className = tab === 'routes' ? 'px-3 py-1.5 rounded-lg font-bold bg-slate-900 text-white shadow-2xs cursor-pointer' : 'px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+      renderPumaSidebar();
+    }
+
+    function selectPumaIsland(no) {
+      pumaSelectedId = no;
+      pumaSelectedRouteIdx = -1;
+      const isl = PUMA_ISLANDS.find(i => i.no === no);
+      const banner = document.getElementById('puma-active-banner');
+      if (banner && isl) {
+        banner.innerHTML = `<span class="text-orange-600 font-bold">${isl.no} ${isl.name}</span>：${isl.sub}`;
+      }
+      renderPumaIslandMap();
+    }
+
+    function selectPumaRoute(idx) {
+      pumaSelectedRouteIdx = idx;
+      const r = PUMA_ROUTES[idx];
+      const banner = document.getElementById('puma-active-banner');
+      if (banner && r) {
+        const f = PUMA_ISLANDS.find(i => i.no === r.from);
+        const t = PUMA_ISLANDS.find(i => i.no === r.to);
+        banner.innerHTML = `<span class="text-orange-600 font-bold">${f?.name} ➔ ${t?.name}</span>：${r.label}`;
+      }
+      renderPumaIslandMap();
+    }
+
+    function renderPumaSidebar() {
+      const box = document.getElementById('puma-sidebar-list');
+      if (!box) return;
+
+      if (pumaTab === 'islands') {
+        const list = PUMA_ISLANDS.filter(i => pumaCategory === 'all' || i.cat === pumaCategory);
+        box.innerHTML = list.map(i => {
+          const isSel = i.no === pumaSelectedId;
+          return `
+            <div onclick="selectPumaIsland('${i.no}')" class="py-2.5 px-2.5 flex items-center justify-between cursor-pointer rounded-lg transition-colors ${isSel ? 'bg-orange-50/90' : 'hover:bg-slate-50'}">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs font-extrabold ${isSel ? 'text-orange-600' : 'text-orange-400'}">${i.no}</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-900">${i.name}</div>
+                  <div class="text-[11px] text-slate-400">${i.sub}</div>
+                </div>
+              </div>
+              <span class="text-xs text-slate-400 font-bold">↗</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        box.innerHTML = PUMA_ROUTES.map((r, idx) => {
+          const f = PUMA_ISLANDS.find(i => i.no === r.from);
+          const t = PUMA_ISLANDS.find(i => i.no === r.to);
+          const isSel = idx === pumaSelectedRouteIdx;
+          return `
+            <div onclick="selectPumaRoute(${idx})" class="py-2.5 px-2.5 flex items-center justify-between cursor-pointer rounded-lg transition-colors ${isSel ? 'bg-orange-50/90' : 'hover:bg-slate-50'}">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-[11px] font-bold text-orange-500">${String(idx + 1).padStart(2, '0')}</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-800">${f?.name} ➔ ${t?.name}</div>
+                  <div class="text-[11px] text-slate-400">${r.label}</div>
+                </div>
+              </div>
+              <span class="text-xs text-orange-400 font-bold">➔</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderPumaIslandMap() {
+      const svg = document.getElementById('puma-hex-svg');
+      if (!svg) return;
+
+      // 等角壓扁六角形座標 (rx=62, ry=38) + 3D 底座厚度 (depth=14)
+      const isoHex = (cx, cy, rx, ry) => {
+        const pts = [];
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI / 180) * (60 * i);
+          pts.push([cx + rx * Math.cos(ang), cy + ry * Math.sin(ang)]);
+        }
+        return pts;
+      };
+      const ptsToStr = (pts) => pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+      const islMap = {};
+      PUMA_ISLANDS.forEach(i => { islMap[i.no] = i; });
+
+      let out = '';
+      // 1. 裝飾雲朵 + 高架橋背景（呼應 puma-island-skill）
+      out += `
+        <path d="M 80 42 Q 460 15 840 42" fill="none" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round" opacity="0.85" />
+        <path d="M 80 42 Q 460 15 840 42" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 8" opacity="0.6" />
+        <g fill="#ffffff" opacity="0.88">
+          <circle cx="85" cy="395" r="22" /><circle cx="110" cy="388" r="28" /><circle cx="138" cy="398" r="20" />
+          <circle cx="820" cy="430" r="20" /><circle cx="848" cy="422" r="26" /><circle cx="875" cy="432" r="18" />
+          <circle cx="670" cy="58" r="16" /><circle cx="692" cy="52" r="20" /><circle cx="715" cy="58" r="14" />
+        </g>
+      `;
+
+      // 2. 3D 橘色木橋動線
+      PUMA_ROUTES.forEach((r, idx) => {
+        const a = islMap[r.from], b = islMap[r.to];
+        if (!a || !b) return;
+        const isRouteActive = (pumaSelectedRouteIdx === idx) || (pumaSelectedRouteIdx === -1 && (r.from === pumaSelectedId || r.to === pumaSelectedId));
+        const color = isRouteActive ? '#f97316' : '#fdba74';
+        const sw = isRouteActive ? 7 : 4.5;
+        const op = isRouteActive ? 1 : 0.65;
+        out += `<line x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}" />`;
+        if (isRouteActive) {
+          out += `<line x1="${a.cx}" y1="${a.cy}" x2="${b.cx}" y2="${b.cy}" stroke="#fff7ed" stroke-width="2" stroke-dasharray="6 6" class="hex-route-active" />`;
+        }
+      });
+
+      // 3. 等角 3D 六角浮島 + 白色編號地標牌
+      PUMA_ISLANDS.forEach(i => {
+        const catMatch = (pumaCategory === 'all' || i.cat === pumaCategory);
+        const isSel = i.no === pumaSelectedId;
+        const rx = isSel ? 64 : 58;
+        const ry = isSel ? 39 : 35;
+        const depth = 13;
+        const op = catMatch ? 1 : 0.32;
+
+        const topPts = isoHex(i.cx, i.cy, rx, ry);
+        const botPts = isoHex(i.cx, i.cy + depth, rx, ry);
+
+        // 3D 側面厚度 (連接下半緣 0->1->2->3)
+        const side1 = `${topPts[0][0]},${topPts[0][1]} ${topPts[1][0]},${topPts[1][1]} ${botPts[1][0]},${botPts[1][1]} ${botPts[0][0]},${botPts[0][1]}`;
+        const side2 = `${topPts[1][0]},${topPts[1][1]} ${topPts[2][0]},${topPts[2][1]} ${botPts[2][0]},${botPts[2][1]} ${botPts[1][0]},${botPts[1][1]}`;
+        const side3 = `${topPts[2][0]},${topPts[2][1]} ${topPts[3][0]},${topPts[3][1]} ${botPts[3][0]},${botPts[3][1]} ${botPts[2][0]},${botPts[2][1]}`;
+
+        const pillW = i.name.length * 10 + 34;
+        const pillX = i.cx - pillW / 2;
+        const pillY = i.cy - ry - 26;
+
+        out += `
+          <g class="hex-island-node" opacity="${op}" onclick="selectPumaIsland('${i.no}')">
+            <polygon points="${ptsToStr(botPts)}" fill="rgba(15,23,42,0.16)" transform="translate(0, 5)" />
+            <polygon points="${side1}" fill="#ea580c" />
+            <polygon points="${side2}" fill="#fb923c" />
+            <polygon points="${side3}" fill="#fdba74" />
+            <polygon points="${ptsToStr(topPts)}" fill="${isSel ? '#fff7ed' : '#fffbf2'}" stroke="${isSel ? '#ea580c' : '#fb923c'}" stroke-width="${isSel ? '3.5' : '2.2'}" />
+            <text x="${i.cx}" y="${i.cy + 7}" text-anchor="middle" font-size="22">${i.icon}</text>
+
+            <!-- 白色懸浮地標膠囊 -->
+            <rect x="${pillX}" y="${pillY}" width="${pillW}" height="22" rx="11" fill="#ffffff" stroke="${isSel ? '#f97316' : '#e2e8f0'}" stroke-width="${isSel ? '2' : '1'}" />
+            <circle cx="${pillX + 12}" cy="${pillY + 11}" r="8" fill="${isSel ? '#f97316' : '#fed7aa'}" />
+            <text x="${pillX + 12}" y="${pillY + 14.5}" text-anchor="middle" font-size="9" font-weight="800" fill="${isSel ? '#ffffff' : '#c2410c'}">${i.no}</text>
+            <text x="${pillX + 24}" y="${pillY + 14.5}" font-size="10.5" font-weight="800" fill="#1e293b">${i.name}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = out;
+      renderPumaSidebar();
+    }
+
     function switchIndustry(val) {
       if (val !== 'food') {
         alert("目前正專注完善「食品產業鏈」，更多產業即將加入！");
@@ -12386,7 +12663,7 @@
     }
 
     const ALL_SECTION_IDS = [
-      'sec-chart', 'sec-diagnosis', 'sec-supplychain', 'sec-financials',
+      'sec-chart', 'sec-diagnosis', 'sec-supplychain', 'sec-island-map', 'sec-financials',
       'sec-peers', 'sec-dimensions', 'sec-pillars', 'sec-factors',
       'sec-eps', 'sec-market-layout', 'sec-quality', 'sec-papers', 'sec-news'
     ];
