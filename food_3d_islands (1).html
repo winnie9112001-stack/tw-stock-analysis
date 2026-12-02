@@ -1,0 +1,2864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TW FOOD ISLANDS · 台灣食品產業 35 檔價值鏈群島</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #EDE7DC;
+      --panel-bg: rgba(252, 249, 243, 0.92);
+      --panel-solid: #FCF9F3;
+      --card-bg: #FFFFFF;
+      --card-hover: #FFF6EE;
+      --border: rgba(44, 34, 26, 0.10);
+      --border-strong: rgba(44, 34, 26, 0.18);
+      --text-main: #241C15;
+      --text-sub: #6E6257;
+      --text-muted: #9A8E82;
+      --accent: #E86F2C;
+      --accent-soft: rgba(232, 111, 44, 0.12);
+      --accent-dark: #C85618;
+      --up: #D9383A;
+      --down: #1E8E5A;
+      --shadow-sm: 0 4px 14px rgba(36, 28, 21, 0.06);
+      --shadow-lg: 0 16px 40px rgba(36, 28, 21, 0.13);
+      --pill-bg: rgba(255, 252, 247, 0.94);
+      --pill-text: #241C15;
+      --pill-border: rgba(44, 34, 26, 0.14);
+    }
+
+    [data-theme="night"] {
+      --bg-canvas: #0E1525;
+      --panel-bg: rgba(19, 27, 46, 0.90);
+      --panel-solid: #131B2E;
+      --card-bg: #1A243B;
+      --card-hover: #222F4D;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --text-main: #F4EFE6;
+      --text-sub: #B3BAC9;
+      --text-muted: #7B8499;
+      --accent: #F28544;
+      --accent-soft: rgba(242, 133, 68, 0.18);
+      --accent-dark: #FF9D63;
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.30);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.50);
+      --pill-bg: rgba(22, 31, 52, 0.92);
+      --pill-text: #F4EFE6;
+      --pill-border: rgba(255, 255, 255, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #canvas-container {
+      position: fixed; inset: 0; right: 332px;
+      transition: right 0.25s ease;
+    }
+    #labels {
+      position: fixed; inset: 0; right: 332px;
+      pointer-events: none; overflow: hidden;
+    }
+
+    /* 3D Floating CSS2D Pill Labels */
+    .island-pill {
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3.5px 9px 3.5px 5px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1.5px solid var(--pill-border);
+      box-shadow: 0 4px 12px rgba(24, 18, 12, 0.14);
+      font-size: 11px; font-weight: 700;
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+      backdrop-filter: blur(6px);
+    }
+    .island-pill:hover, .island-pill.active {
+      background: #241C15;
+      color: #FFFDF9;
+      border-color: var(--accent);
+      transform: translate(-50%, -108%) scale(1.08);
+      z-index: 25;
+    }
+    [data-theme="night"] .island-pill:hover,
+    [data-theme="night"] .island-pill.active {
+      background: var(--accent);
+      color: #14100C;
+    }
+    .island-pill .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px; font-weight: 800;
+    }
+    .island-pill.active .num { background: #fff; color: #241C15; }
+    .island-pill .ticker {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px; font-weight: 700;
+      opacity: 0.72;
+    }
+    .island-pill .chg {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px; font-weight: 800;
+      padding: 1px 4px; border-radius: 5px;
+    }
+    .chg-up { color: #D9383A; background: rgba(217, 56, 58, 0.13); }
+    .chg-down { color: #1E8E5A; background: rgba(30, 142, 90, 0.13); }
+    .chg-flat { color: #7E7368; background: rgba(126, 115, 104, 0.13); }
+    .island-pill.active .chg-up { color: #FF9496; background: rgba(255,255,255,0.14); }
+    .island-pill.active .chg-down { color: #7EE2B0; background: rgba(255,255,255,0.14); }
+
+    /* Top-Left Brand + HUD Controls */
+    .hud-top-left {
+      position: fixed; top: 16px; left: 16px; z-index: 30;
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: calc(100vw - 365px);
+    }
+    .brand-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .brand-card {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 10px 16px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 12px; line-height: 1.15;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .brand-divider {
+      width: 1px; height: 26px; background: var(--border-strong);
+    }
+    .brand-zh-title {
+      font-size: 14px; font-weight: 900; letter-spacing: 0.02em;
+    }
+    .brand-zh-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px; font-weight: 700; color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 11px; font-weight: 700; color: var(--text-sub);
+      box-shadow: var(--shadow-sm);
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #1E8E5A;
+      box-shadow: 0 0 0 3px rgba(30, 142, 90, 0.2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+
+    .toolbar-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pill-group {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 4px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tool-btn {
+      border: none; background: transparent;
+      color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px;
+      cursor: pointer; transition: all 0.16s ease;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .tool-btn:hover { color: var(--text-main); background: var(--accent-soft); }
+    .tool-btn.active {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 2px 8px rgba(232, 111, 44, 0.35);
+    }
+    .tool-btn.dark-active {
+      background: #241C15; color: #FFFDF9;
+    }
+    [data-theme="night"] .tool-btn.dark-active {
+      background: #F4EFE6; color: #131B2E;
+    }
+
+    /* Top-Right of Canvas: Reset Camera Button */
+    .canvas-top-right {
+      position: fixed; top: 16px; right: 348px; z-index: 30;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    }
+    .reset-cam-btn {
+      padding: 7px 13px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-main);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+    }
+    .reset-cam-btn:hover {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+
+    /* Bottom-Left Floating Detail Drawer */
+    .detail-drawer {
+      position: fixed; left: 16px; bottom: 16px; z-index: 35;
+      width: 350px; max-height: calc(100vh - 135px);
+      background: var(--panel-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .detail-drawer.hidden {
+      transform: translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .drawer-header {
+      padding: 15px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .drawer-kicker {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      font-size: 10.5px; font-weight: 800;
+      color: var(--accent); letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .drawer-title-row {
+      display: flex; align-items: center; gap: 8px;
+      padding-right: 26px;
+    }
+    .drawer-title {
+      font-size: 19px; font-weight: 900; line-height: 1.25;
+    }
+    .drawer-product-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 5px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11px; font-weight: 800;
+    }
+    .drawer-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text-sub);
+      font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .drawer-close:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .drawer-body {
+      padding: 14px 18px 18px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .drawer-body::-webkit-scrollbar { width: 5px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    /* Live Stock Metric Strip */
+    .quote-strip {
+      display: grid; grid-template-columns: 1.15fr 1.15fr 0.9fr; gap: 8px;
+      padding: 10px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+    .q-label { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+    .q-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px; font-weight: 800; margin-top: 2px;
+    }
+    .q-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px; font-weight: 700; margin-top: 1px;
+    }
+
+    .drawer-summary {
+      font-size: 12.5px; line-height: 1.65; color: var(--text-sub);
+    }
+
+    .supply-callout {
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(232, 111, 44, 0.22);
+      font-size: 11.5px; line-height: 1.55;
+      color: var(--text-main);
+    }
+    .supply-callout strong { color: var(--accent-dark); }
+
+    .section-caption {
+      font-size: 10.5px; font-weight: 800; color: var(--text-muted);
+      letter-spacing: 0.04em; margin-top: 2px;
+    }
+
+    .moat-card {
+      padding: 9px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .moat-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 3px;
+    }
+    .moat-title { font-size: 12px; font-weight: 800; }
+    .moat-tag {
+      font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      white-space: nowrap;
+    }
+    .moat-desc { font-size: 11.5px; line-height: 1.5; color: var(--text-sub); }
+
+    .flow-chip-btn {
+      width: 100%; text-align: left;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .flow-chip-btn:hover {
+      border-color: var(--accent); background: var(--card-hover);
+    }
+
+    /* Bottom-Center Collapsible Market Feed Log */
+    .market-log {
+      position: fixed; left: 382px; bottom: 16px; z-index: 28;
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      max-width: calc(100vw - 734px);
+      box-shadow: var(--shadow-sm);
+      font-size: 11.5px; color: var(--text-sub);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .market-log .log-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px;
+      background: #241C15; color: #FFFDF9;
+      flex-shrink: 0;
+    }
+    [data-theme="night"] .market-log .log-tag {
+      background: var(--accent); color: #131B2E;
+    }
+    .market-log .log-text {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Right Editorial Sidebar */
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 332px; z-index: 40;
+      background: var(--panel-solid);
+      border-left: 1px solid var(--border-strong);
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 28px rgba(36, 28, 21, 0.06);
+    }
+    .sidebar-head {
+      padding: 16px 16px 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--accent); text-transform: uppercase;
+    }
+    .sidebar-headline {
+      font-size: 18px; font-weight: 900; margin-top: 2px; line-height: 1.25;
+    }
+    .sidebar-desc {
+      font-size: 11px; line-height: 1.5; color: var(--text-sub);
+      margin-top: 5px;
+    }
+    .search-box {
+      margin-top: 9px; position: relative;
+    }
+    .search-input {
+      width: 100%; padding: 7.5px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-family: inherit; font-size: 12px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .cat-pills {
+      display: flex; gap: 4px; flex-wrap: wrap;
+      margin-top: 9px;
+    }
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-sub);
+      font-family: inherit; font-size: 10.5px; font-weight: 700;
+      padding: 3.5px 8px; border-radius: 999px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .cat-pill:hover { border-color: var(--accent); color: var(--text-main); }
+    .cat-pill.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+
+    .tab-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      margin-top: 9px;
+    }
+    .tab-btn {
+      padding: 6.5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--text-sub);
+      font-family: inherit; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: #241C15; color: #FFFDF9; border-color: #241C15;
+    }
+    [data-theme="night"] .tab-btn.active {
+      background: var(--accent); color: #131B2E; border-color: var(--accent);
+    }
+
+    .sidebar-list {
+      flex: 1; overflow-y: auto;
+      padding: 9px 13px 18px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sidebar-list::-webkit-scrollbar { width: 5px; }
+    .sidebar-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    .list-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .list-item:hover {
+      border-color: var(--accent); background: var(--card-hover);
+      transform: translateX(-2px);
+    }
+    .list-item.active {
+      background: #FFF2E6;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(232, 111, 44, 0.14);
+    }
+    [data-theme="night"] .list-item.active {
+      background: rgba(242, 133, 68, 0.18);
+    }
+    .item-left {
+      display: flex; align-items: center; gap: 9px; min-width: 0;
+    }
+    .item-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px; font-weight: 800; color: var(--accent);
+      width: 20px; text-align: center; flex-shrink: 0;
+    }
+    .item-name {
+      font-size: 12.5px; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .item-meta {
+      font-size: 10.5px; color: var(--text-muted); margin-top: 1px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .item-right {
+      text-align: right; flex-shrink: 0;
+    }
+    .item-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px; font-weight: 800;
+    }
+    .item-chg {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px; font-weight: 800; margin-top: 1px;
+    }
+
+    @media (max-width: 960px) {
+      #canvas-container, #labels { right: 0; }
+      .sidebar {
+        top: auto; width: 100%; height: 42vh;
+        border-left: none; border-top: 1px solid var(--border-strong);
+      }
+      .canvas-top-right { right: 16px; }
+      .hud-top-left { max-width: calc(100vw - 110px); }
+      .detail-drawer { width: calc(100vw - 32px); bottom: calc(42vh + 10px); max-height: 45vh; }
+      .market-log { display: none; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels"></div>
+
+  <!-- Top-Left Brand & Environment HUD -->
+  <div class="hud-top-left">
+    <div class="brand-row">
+      <div class="brand-card">
+        <div class="brand-en">TW FOOD<br>35 ISLANDS.</div>
+        <div class="brand-divider"></div>
+        <div>
+          <div class="brand-zh-title">台股食品產業 × 35 檔招牌地標群島</div>
+          <div class="brand-zh-sub">SIGNATURE PRODUCT 3D VALUE CHAIN</div>
+        </div>
+      </div>
+      <div class="live-badge" id="live-status" title="每 20 秒自動向鉅亨網同步 35 檔即時行情">
+        <span class="live-dot"></span>
+        <span id="live-status-text">鉅亨網 35 檔連線中…</span>
+      </div>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="pill-group" id="time-controls">
+        <button class="tool-btn" data-time="dawn">🌅 清晨</button>
+        <button class="tool-btn active" data-time="day">☀️ 白天</button>
+        <button class="tool-btn" data-time="dusk">🌇 黃昏</button>
+        <button class="tool-btn" data-time="night">🌙 夜晚</button>
+      </div>
+      <div class="pill-group">
+        <button class="tool-btn dark-active" id="toggle-labels">🏷️ 股價地標</button>
+        <button class="tool-btn dark-active" id="toggle-flows">🌉 供應鏈弧線</button>
+        <button class="tool-btn dark-active" id="toggle-walkers">🚶 物流小人</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right Overview Reset -->
+  <div class="canvas-top-right">
+    <button class="reset-cam-btn" id="btn-reset-cam">↗ 全景鳥瞰 (Esc)</button>
+  </div>
+
+  <!-- Bottom-Left Stock & Value-Chain Detail Drawer -->
+  <aside class="detail-drawer" id="detail-drawer">
+    <div class="drawer-header">
+      <div class="drawer-kicker" id="drawer-kicker">NO. 06 · 飲料乳品加工</div>
+      <div class="drawer-title-row">
+        <h2 class="drawer-title" id="drawer-title">統一 (1216)</h2>
+      </div>
+      <div class="drawer-product-badge" id="drawer-product">🏪 招牌地標：麥香紅茶・瑞穗鮮乳・7-ELEVEN</div>
+      <button class="drawer-close" id="drawer-close" title="關閉詳情">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="quote-strip">
+        <div>
+          <div class="q-label">即時成交價</div>
+          <div class="q-val" id="q-price">--</div>
+          <div class="q-sub" id="q-change">--</div>
+        </div>
+        <div>
+          <div class="q-label">今日高低區間</div>
+          <div class="q-val" id="q-range" style="font-size:12px; margin-top:4px;">--</div>
+          <div class="q-sub" id="q-vol" style="color:var(--text-muted);">量 --</div>
+        </div>
+        <div>
+          <div class="q-label">3D 建築地標</div>
+          <div class="q-val" id="q-icon-name" style="font-size:12.5px; color:var(--accent); margin-top:4px;">--</div>
+          <div class="q-sub" id="q-cat-short" style="color:var(--text-muted);">--</div>
+        </div>
+      </div>
+
+      <p class="drawer-summary" id="drawer-summary"></p>
+
+      <div class="supply-callout" id="drawer-supply"></div>
+
+      <div class="section-caption">核心品牌產品與產業定位</div>
+      <div id="drawer-moats" style="display:flex; flex-direction:column; gap:7px;"></div>
+
+      <div class="section-caption">上下游價值鏈連動</div>
+      <div id="drawer-flows" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </aside>
+
+  <!-- Bottom-Center Live Market Ticker Log -->
+  <div class="market-log">
+    <span class="log-tag">FOOD CHAIN LOG</span>
+    <span class="log-text" id="log-text">初始化 35 檔台股食品企業 3D 招牌商品浮島與鉅亨網即時報價串接…</span>
+  </div>
+
+  <!-- Right Editorial Index Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-eyebrow">TW FOOD 35 ISLANDS INDEX</div>
+      <h1 class="sidebar-headline">把 35 檔食品招牌，連起來。</h1>
+      <p class="sidebar-desc">完整收錄 35 檔台股食品與通路標的，每座島嶼皆依該品牌最知名商品打造專屬 3D 微縮地標。</p>
+
+      <div class="search-box">
+        <input type="text" class="search-input" id="search-input" placeholder="搜尋代號、公司名、或招牌商品（如沙士、豆漿、科學麵）…" />
+      </div>
+
+      <div class="cat-pills" id="cat-pills">
+        <button class="cat-pill active" data-cat="all">全部 35</button>
+        <button class="cat-pill" data-cat="上游油脂飼料">油脂飼料</button>
+        <button class="cat-pill" data-cat="飲料乳品加工">飲料乳品</button>
+        <button class="cat-pill" data-cat="醬料罐頭烘焙">醬料烘焙</button>
+        <button class="cat-pill" data-cat="通路餐飲生技">通路餐飲</button>
+      </div>
+
+      <div class="tab-switch">
+        <button class="tab-btn active" id="tab-islands">35 檔企業浮島</button>
+        <button class="tab-btn" id="tab-flows">價值鏈動線 12</button>
+      </div>
+    </div>
+
+    <div class="sidebar-list" id="sidebar-list"></div>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+    // =========================================================
+    // 1. 35 TAIWAN FOOD STOCKS (EXACT MATCH WITH FOOD_CODES)
+    //    Each island gets a signature 3D landmark icon!
+    // =========================================================
+    const HEX_R = 1.96;
+    const HEX_SPACING = 2.28;
+
+    const ISLANDS = [
+      // --- CENTER HUB & BEVERAGE / DAIRY (中游飲料乳品加工) ---
+      {
+        id: 's1216', num: '01', code: '1216', name: '統一',
+        category: '飲料乳品加工', signature: '麥香紅茶・瑞穗鮮乳・7-ELEVEN',
+        iconType: 'seven_eleven', iconLabel: '7-11 旗艦門市',
+        q: 0, r: 0, accentColor: '#E86F2C', deckColor: '#F6EFE4', fallbackPrice: 82.4,
+        summary: '台灣食品與零售通路絕對龍頭，旗下擁有麥香系列、瑞穗鮮乳、統一麵與 7-ELEVEN 便利商店體系。',
+        supplyNote: '上游採購大宗穀物與乳源，中游自有工廠生產飲料鮮食，下游透過超商貨架直達消費者。',
+        moats: [
+          { title: '國民飲料與乳品霸主', tag: '麥香/瑞穗', desc: '鋁箔包茶飲與鮮乳市占率居冠，提供高度穩定的現金流。' },
+          { title: '全通路垂直整合', tag: '7-ELEVEN', desc: '結合超商與量販通路，具備最強大的新品上架與定價能力。' }
+        ]
+      },
+      {
+        id: 's1201', num: '02', code: '1201', name: '味全',
+        category: '飲料乳品加工', signature: '林鳳營鮮乳・每日C果汁・貝納頌',
+        iconType: 'milk_carton', iconLabel: '林鳳營鮮乳盒',
+        q: 1, r: -1, accentColor: '#D9383A', deckColor: '#F8ECEC', fallbackPrice: 18.2,
+        summary: '台灣冷藏乳品、果汁與咖啡大廠，以林鳳營鮮乳、每日C純果汁與貝納頌咖啡為核心代表作。',
+        supplyNote: '向台灣酪農契作收購生乳，經低溫殺菌與冷鏈物流配送至各大超商與超市冷藏櫃。',
+        moats: [
+          { title: '冷藏飲品與鮮乳技術', tag: '林鳳營/每日C', desc: '深耕台灣冷藏乳飲市場，品牌辨識度高且冷藏冷鏈門檻高。' },
+          { title: '兩岸冷藏果汁布局', tag: '中國冷藏飲', desc: '中國市場主打每日C冷藏果汁與乳酸菌飲品，隨餐飲復甦回溫。' }
+        ]
+      },
+      {
+        id: 's1234', num: '03', code: '1234', name: '黑松',
+        category: '飲料乳品加工', signature: '黑松沙士・茶花綠茶・韋恩咖啡',
+        iconType: 'soda_can', iconLabel: '巨型黑松沙士罐',
+        q: 1, r: 0, accentColor: '#8B4513', deckColor: '#F5EFE7', fallbackPrice: 41.2,
+        summary: '台灣碳酸飲料與茶飲經典品牌，黑松沙士為國民記憶，並代理金門高粱酒經銷與自動販賣機通路。',
+        supplyNote: '中壢自動化飲料廠生產碳酸與無糖茶飲，直供超商、量販與全台自販機據點。',
+        moats: [
+          { title: '國民碳酸與無糖茶雙主軸', tag: '黑松沙士/茶花', desc: '夏季高溫帶動碳酸與茶飲銷量，兼具高毛利金門高粱代理收益。' },
+          { title: '微風廣場土地資產', tag: '資產防禦', desc: '持有台北市中心商業地產租金收益，長期股利發放穩健。' }
+        ]
+      },
+      {
+        id: 's1217', num: '04', code: '1217', name: '愛之味',
+        category: '飲料乳品加工', signature: '牛奶花生・純濃燕麥・油切綠茶',
+        iconType: 'oat_bottle', iconLabel: '純濃燕麥瓶罐',
+        q: 0, r: 1, accentColor: '#2A9D8F', deckColor: '#EAF4F1', fallbackPrice: 12.1,
+        summary: '以甜品罐頭（牛奶花生、八寶粥）起家，成功轉型健康機能飲品（純濃燕麥、分解茶），並布局植物基燕麥奶。',
+        supplyNote: '採購花生、紅豆與燕麥穀物，透過無菌冷充填技術生產機能茶飲與燕麥奶。',
+        moats: [
+          { title: '植物基與燕麥飲先行者', tag: '純濃燕麥', desc: '燕麥奶與機能茶飲切中健康與乳糖不耐族群需求，毛利優於傳統罐頭。' },
+          { title: '無菌充填代工產能', tag: '技術護城河', desc: '具備高規格無菌飲料產線，同時承接國際品牌飲料代工訂單。' }
+        ]
+      },
+      {
+        id: 's1218', num: '05', code: '1218', name: '泰山',
+        category: '飲料乳品加工', signature: '八寶粥・仙草蜜・純水',
+        iconType: 'dessert_can', iconLabel: '泰山八寶粥罐',
+        q: -1, r: 1, accentColor: '#E63946', deckColor: '#F8ECEC', fallbackPrice: 21.5,
+        summary: '台灣點心罐頭與包裝水領導廠，泰山八寶粥、仙草蜜與純水為家喻戶曉的國民級產品。',
+        supplyNote: '結合大宗油脂採購與點心罐頭、包裝水產線，透過量販與超商全通路銷售。',
+        moats: [
+          { title: '點心罐頭第一品牌', tag: '八寶粥/仙草蜜', desc: '中元普渡與節慶剛性需求強勁，常溫點心罐頭市占率穩居領先。' },
+          { title: '包裝水與大宗油脂雙支撐', tag: '民生必需', desc: '泰山純水具備高通路鋪貨率，大宗食用油供應餐飲與家庭市場。' }
+        ]
+      },
+      {
+        id: 's1233', num: '06', code: '1233', name: '天仁',
+        category: '飲料乳品加工', signature: '天仁茗茶・喫茶趣 913茶王',
+        iconType: 'teapot', iconLabel: '紫砂茶壺＋913手搖杯',
+        q: 2, r: -1, accentColor: '#4A7C59', deckColor: '#ECF3EE', fallbackPrice: 33.8,
+        summary: '台灣唯一茶葉上市櫃公司，橫跨專業茶葉零售、喫茶趣茶膳餐廳與 CHAFFEE 現萃手搖茶飲。',
+        supplyNote: '從台灣與海外茶園契作採購茶菁，經烘焙製茶後供應自營門市、餐飲與手搖茶飲。',
+        moats: [
+          { title: '913 茶王品牌高溢價', tag: '茶葉＋手搖', desc: '百年製茶工藝結合現萃茶飲，成功吸引年輕手搖飲消費客群。' },
+          { title: '海內外百貨專櫃網點', tag: '伴手禮首選', desc: '觀光客與節慶茶葉禮盒需求穩定，具備高品牌忠誠度。' }
+        ]
+      },
+      {
+        id: 's1256', num: '07', code: '1256', name: '鮮活果汁-KY',
+        category: '飲料乳品加工', signature: '新茶飲濃縮果汁・晶球果粒',
+        iconType: 'boba_cup', iconLabel: '珍珠果粒手搖飲杯',
+        q: 2, r: 0, accentColor: '#FF7B54', deckColor: '#F8EFEA', fallbackPrice: 152.5,
+        summary: '亞洲連鎖新茶飲品牌核心原料供應商，專攻濃縮果汁、果粒與口感晶球配料。',
+        supplyNote: '連接上游水果產地冷鏈與下游手搖飲連鎖品牌，客製化配方研發能力強。',
+        moats: [
+          { title: '連鎖茶飲軍火商', tag: 'B2B 客製研發', desc: '為各大連鎖茶飲打造爆款水果茶原料，轉換成本高。' },
+          { title: '四大冷鏈廠區覆蓋', tag: '旺季彈性大', desc: 'Q2-Q3 夏季高溫帶動稼動率攀升，口感配料毛利率表現亮眼。' }
+        ]
+      },
+      {
+        id: 's1213', num: '08', code: '1213', name: '大飲',
+        category: '飲料乳品加工', signature: '蘋果西打・國民汽水經典',
+        iconType: 'apple_soda', iconLabel: '蘋果西打＋紅蘋果',
+        q: 1, r: 1, accentColor: '#D62828', deckColor: '#F8ECEC', fallbackPrice: 11.4,
+        summary: '專注碳酸飲料生產，旗下「蘋果西打」為台灣餐桌與宴席極具代表性的經典蘋果風味汽水。',
+        supplyNote: '桃園平鎮廠專注蘋果西打與碳酸飲品灌裝，供應餐廳、辦桌與量販通路。',
+        moats: [
+          { title: '無可取代的經典口味', tag: '蘋果西打', desc: '獨特發酵蘋果風味深植台灣飲食文化，餐飲聚會通路辨識度極高。' },
+          { title: '專注單一品類規模化', tag: '產線重整', desc: '隨產線食安升級與通路重啟鋪貨，營運逐步回歸常軌。' }
+        ]
+      },
+      {
+        id: 's1264', num: '09', code: '1264', name: '德麥',
+        category: '醬料罐頭烘焙', signature: '烘焙原料王・愛樂薇奶油・日本麵粉',
+        iconType: 'croissant', iconLabel: '金黃可頌麵包坊',
+        q: -1, r: 2, accentColor: '#D9822B', deckColor: '#F7EFE4', fallbackPrice: 318.0,
+        summary: '台灣最大烘焙原料進口與代理商，供應全台麵包店、飯店與咖啡廳頂級奶油、麵粉與巧克力原料。',
+        supplyNote: '代理歐洲發酵奶油與日本麵粉，並搭配自家烘焙技師團隊提供配方教學，直供全台烘焙坊。',
+        moats: [
+          { title: '烘焙技師顧問式銷售', tag: '高黏著度', desc: '不只是賣原料，更提供新品配方與技術支援，客戶留存率極高。' },
+          { title: '高ROE與穩定高配息', tag: '烘焙軍火商', desc: '兩岸與東南亞烘焙市場持續擴張，獲利與現金股利長年維持高水準。' }
+        ]
+      },
+
+      // --- UPSTREAM GRAINS, FEED, OILS & MEATS (上游油脂飼料肉品) ---
+      {
+        id: 's1210', num: '10', code: '1210', name: '大成',
+        category: '上游油脂飼料', signature: '大成安心雞・飼料與肉品一條龍',
+        iconType: 'roast_chicken', iconLabel: '安心雞＋黃金穀倉',
+        q: -1, r: -1, accentColor: '#E09F3E', deckColor: '#F6EEDF', fallbackPrice: 54.8,
+        summary: '台灣最大飼料與白肉雞垂直整合龍頭，從大宗穀物採購、契約養殖到安心雞肉品與調理食品一條龍布局。',
+        supplyNote: '進口黃豆玉米製成飼料，供應契約牧場與電宰廠，再配送至餐飲集團與量販通路。',
+        moats: [
+          { title: '從農場到餐桌垂直整合', tag: '白肉雞龍頭', desc: '掌握種雞、飼料、電宰與加工食品，有效抵禦單一原物料波動。' },
+          { title: '高毛利調理食品擴產', tag: '嘉義馬稠後', desc: '積極發展即食雞肉與植物肉產品，提升整體獲利結構穩定度。' }
+        ]
+      },
+      {
+        id: 's1215', num: '11', code: '1215', name: '卜蜂',
+        category: '上游油脂飼料', signature: '舒肥即食雞胸肉・飼料電宰',
+        iconType: 'chicken_breast', iconLabel: '舒肥雞胸餐盒＋飼料倉',
+        q: 0, r: -2, accentColor: '#D47A2A', deckColor: '#F5ECE0', fallbackPrice: 98.5,
+        summary: '台灣飼料、白肉雞與豬肉電宰大廠，近年以超商「即食雞胸肉」與冷凍調理食品打響終端消費知名度。',
+        supplyNote: '雲林智能飼料廠降低生產成本，生鮮肉品與即食雞胸肉直供超商與餐飲連鎖。',
+        moats: [
+          { title: '健身即食肉品滲透率高', tag: '超商雞胸肉', desc: '受惠健康飲食風潮，高毛利即食調理肉品比重持續攀升。' },
+          { title: '無人工廠成本優勢', tag: '高股息防禦', desc: '自動化飼料產線擴大市占，歷年配息穩定具備防禦屬性。' }
+        ]
+      },
+      {
+        id: 's1232', num: '12', code: '1232', name: '大統益',
+        category: '上游油脂飼料', signature: '美食家沙拉油・黃豆壓榨龍頭',
+        iconType: 'oil_drum', iconLabel: '金黃沙拉油桶與油滴',
+        q: -2, r: 0, accentColor: '#E9C46A', deckColor: '#F7F2E3', fallbackPrice: 148.0,
+        summary: '統一集團旗下大宗黃豆壓榨與精煉油脂龍頭，市占率穩居全台第一，供應全台餐飲與食品加工廠。',
+        supplyNote: '進口黃豆壓榨產出豆粉（供飼料廠）與精煉沙拉油（供餐飲與食品廠），規模經濟顯著。',
+        moats: [
+          { title: '全台最大黃豆壓榨規模', tag: '市占第一', desc: '單位壓榨加工成本同業最低，結合大股東採購出海口，產能利用率高。' },
+          { title: '高ROE現金牛體質', tag: '高配息率', desc: '資本支出低、自由現金流充沛，長年維持高現金股利配發。' }
+        ]
+      },
+      {
+        id: 's1225', num: '13', code: '1225', name: '福懋油',
+        category: '上游油脂飼料', signature: '福懋沙拉油・麵粉與飼料',
+        iconType: 'wheat_sheaf', iconLabel: '金黃麥穗與食用油瓶',
+        q: -2, r: -1, accentColor: '#DDA15E', deckColor: '#F6EFE4', fallbackPrice: 64.5,
+        summary: '台灣老牌油脂、麵粉與飼料綜合廠，產品涵蓋家庭與商用沙拉油、烘焙麵粉及禽畜飼料。',
+        supplyNote: '進口黃豆與小麥精煉加工，同時供應烘焙坊麵粉、餐飲用油與養殖場飼料。',
+        moats: [
+          { title: '油脂＋麵粉雙原料供應', tag: 'B2B 基礎設施', desc: '同時掌握台灣烘焙與餐飲業兩大基礎原物料，客戶群穩定。' },
+          { title: '中台灣加工基地優勢', tag: '台中港鄰近', desc: '廠區鄰近台中港穀物碼頭，有效節省大宗散裝穀物內陸運費。' }
+        ]
+      },
+      {
+        id: 's1219', num: '14', code: '1219', name: '福壽',
+        category: '上游油脂飼料', signature: '福壽芝麻油・寵物食品葛蕾特',
+        iconType: 'pet_bowl', iconLabel: '麻油瓶＋寵物飼料碗',
+        q: -1, r: -2, accentColor: '#BC6C25', deckColor: '#F5EDE3', fallbackPrice: 17.8,
+        summary: '百年穀物油脂大廠，除傳統芝麻油、沙拉油與飼料外，更積極耕耘台灣本土寵物食品（葛蕾特）與有機肥。',
+        supplyNote: '從大宗穀物與芝麻壓榨延伸至高毛利寵物乾糧與生態循環農業，打造綠色食品鏈。',
+        moats: [
+          { title: '百年芝麻油與穀物工藝', tag: '傳統＋寵物', desc: '麻油與食用油口碑深厚，近年寵物食品營收比重穩步提升。' },
+          { title: '循環經濟綠能布局', tag: 'ESG 領先', desc: '將食品副產物轉化為有機質肥料，符合低碳永續農業趨勢。' }
+        ]
+      },
+      {
+        id: 's1220', num: '15', code: '1220', name: '台榮',
+        category: '上游油脂飼料', signature: '果糖糖漿・玉米澱粉與水產飼料',
+        iconType: 'honey_jar', iconLabel: '金黃果糖漿罐',
+        q: 1, r: -2, accentColor: '#F4A261', deckColor: '#F7EFE5', fallbackPrice: 15.1,
+        summary: '台灣玉米澱粉與高果糖糖漿主要供應商，供應飲料廠甜味劑、造紙工業澱粉及水產配合飼料。',
+        supplyNote: '進口玉米濕磨加工產出果糖與澱粉，直供手搖飲原料商、包裝飲料廠與養殖漁業。',
+        moats: [
+          { title: '飲料與食品廠果糖供應商', tag: '甜味劑核心', desc: '受惠夏季飲料與手搖飲旺季，高果糖糖漿出貨量同步增溫。' },
+          { title: '玉米副產物全利用', tag: '成本控管', desc: '玉米胚芽油、玉米蛋白粉同步銷售，最大化每噸玉米加工價值。' }
+        ]
+      },
+      {
+        id: 's1229', num: '16', code: '1229', name: '聯華',
+        category: '上游油脂飼料', signature: '水手牌麵粉・聯華氣體工業',
+        iconType: 'flour_sack', iconLabel: '水手牌麵粉袋＋風車',
+        q: -2, r: 1, accentColor: '#457B9D', deckColor: '#ECF1F5', fallbackPrice: 68.5,
+        summary: '台灣麵粉業龍頭（水手牌、駱駝牌麵粉），同時轉投資聯華氣體（供應半導體工業氣體）與神通資科。',
+        supplyNote: '進口小麥研磨為高筋/低筋專用麵粉供應全台烘焙業，並透過工業氣體貢獻穩定業外收益。',
+        moats: [
+          { title: '台灣麵粉市占第一', tag: '水手牌麵粉', desc: '烘焙職人指定專用麵粉品牌，具備強大定價權與高市占率。' },
+          { title: '半導體氣體轉投資金雞', tag: '雙引擎控投', desc: '轉投資聯華氣體受惠台灣半導體擴廠，為集團提供豐厚獲利支撐。' }
+        ]
+      },
+      {
+        id: 's1235', num: '17', code: '1235', name: '興泰',
+        category: '上游油脂飼料', signature: '興泰畜產飼料・大宗穀物',
+        iconType: 'barn_silo', iconLabel: '紅頂農牧飼料倉',
+        q: -2, r: -2, accentColor: '#A47148', deckColor: '#F4EDE6', fallbackPrice: 48.5,
+        summary: '台灣專業畜產與水產配合飼料製造廠，深耕南部養殖戶通路，並具備穩健資產投資組合。',
+        supplyNote: '採購玉米、豆粉與魚粉配方製成禽畜與水產飼料，供應中南部養豬與養雞場。',
+        moats: [
+          { title: '南部養殖戶高忠誠度', tag: '區域深耕', desc: '長期服務南部畜牧養殖戶，配合客製化飼料配方維持穩定客源。' },
+          { title: '財務結構穩健', tag: '資產支撐', desc: '負債比低且具備金融與不動產投資部位，抗景氣波動能力佳。' }
+        ]
+      },
+      {
+        id: 's1236', num: '18', code: '1236', name: '宏亞',
+        category: '醬料罐頭烘焙', signature: '77乳加巧克力・禮坊喜餅',
+        iconType: 'chocolate_bar', iconLabel: '77乳加巧克力磚',
+        q: 0, r: 2, accentColor: '#6F4E37', deckColor: '#F4EDE8', fallbackPrice: 22.8,
+        summary: '台灣巧克力與喜餅指標廠，旗下「77乳加」為國民零嘴，「禮坊 Rivon」則深耕婚慶喜餅與節慶禮盒。',
+        supplyNote: '採購可可、花生與烘焙原料，製成巧克力休閒零食與西式喜餅，銷售至超商與直營門市。',
+        moats: [
+          { title: '77乳加國民零食IP', tag: '巧克力龍頭', desc: '台灣本土巧克力市占領先，持續推出大人味黑巧與聯名新品。' },
+          { title: '禮坊婚慶與伴手禮', tag: '節慶商機', desc: '搶攻婚宴喜餅與中秋、春節企業送禮市場，毛利率表現穩健。' }
+        ]
+      },
+      {
+        id: 's1240', num: '19', code: '1240', name: '茂生農經',
+        category: '上游油脂飼料', signature: '洗選機能蛋・禽畜配合飼料',
+        iconType: 'golden_egg', iconLabel: '巨型洗選機能金蛋',
+        q: -1, r: -3, accentColor: '#F2A900', deckColor: '#F7F1E3', fallbackPrice: 52.4,
+        summary: '台灣飼料與蛋品整合廠，積極擴展自動化洗選蛋與高單價機能蛋品牌，直接供應超市與連鎖餐飲。',
+        supplyNote: '自有飼料配方餵養蛋雞，透過洗選分級廠直接供貨全聯、超商與烘焙餐飲業者。',
+        moats: [
+          { title: '洗選蛋與機能蛋升級', tag: '食安剛性需求', desc: '台灣散裝蛋轉洗選蛋政策趨勢明確，品牌機能蛋毛利顯著高於飼料。' },
+          { title: '飼料＋蛋雞垂直整合', tag: '成本可控', desc: '自產蛋雞飼料有效控制養殖成本，提升蛋品事業獲利穩定性。' }
+        ]
+      },
+
+      // --- SAUCES, SNACKS, BAKERY & SEASONINGS (醬料罐頭烘焙加工) ---
+      {
+        id: 's1203', num: '20', code: '1203', name: '味王',
+        category: '醬料罐頭烘焙', signature: '王子麵・味王味精・紅燒牛肉調理包',
+        iconType: 'noodle_pack', iconLabel: '王子麵造型屋＋味精罐',
+        q: -1, r: 0, accentColor: '#E85D04', deckColor: '#F7EDE6', fallbackPrice: 43.5,
+        summary: '台灣調味品與速食麵老牌大廠，旗下「王子麵」為滷味攤與零食界不敗經典，並於東南亞（越南、泰國）擁有龐大味精產能。',
+        supplyNote: '台灣廠生產速食麵與醬油調理包，東南亞廠生產味精與調味品行銷東協市場。',
+        moats: [
+          { title: '東南亞味精市場金雞', tag: '越南/泰國廠', desc: '越南與泰國味精市占率名列前茅，貢獻穩定海外營收與獲利。' },
+          { title: '王子麵國民品牌力', tag: '滷味＋零食', desc: '橫跨乾吃零食與餐飲滷味配料雙市場，終端需求歷久不衰。' }
+        ]
+      },
+      {
+        id: 's1227', num: '21', code: '1227', name: '佳格',
+        category: '醬料罐頭烘焙', signature: '桂格燕麥・得意的一天・天地合補',
+        iconType: 'oat_bowl', iconLabel: '桂格燕麥碗＋人蔘飲',
+        q: -2, r: 2, accentColor: '#E76F51', deckColor: '#F7ECE8', fallbackPrice: 36.8,
+        summary: '台灣穀物營養品、健康食用油與成人保健飲品龍頭，旗下桂格、得意的一天與天地合補市占率遙遙領先。',
+        supplyNote: '進口澳洲燕麥與基礎植物油，加工為沖泡穀物、小包裝健康油與機能保健飲品。',
+        moats: [
+          { title: '高齡化保健飲品霸主', tag: '天地合補/桂格', desc: '人蔘飲、葉黃素與燕麥片在熟齡與送禮市場具備極高信任度。' },
+          { title: '小包裝健康油品牌溢價', tag: '得意的一天', desc: '葵花油與橄欖油主打健康訴求，毛利率遠高於大宗桶裝沙拉油。' }
+        ]
+      },
+      {
+        id: 's1231', num: '22', code: '1231', name: '聯華食',
+        category: '醬料罐頭烘焙', signature: '可樂果・萬歲牌堅果・超商鮮食',
+        iconType: 'snack_bag', iconLabel: '可樂果＋萬歲牌堅果罐',
+        q: 0, r: -1, accentColor: '#F4A261', deckColor: '#F8F0E5', fallbackPrice: 124.0,
+        summary: '休閒零食霸主（可樂果、卡迪那、萬歲牌）結合 7-ELEVEN 鮮食代工雙引擎，營收與獲利連續多年穩健創高。',
+        supplyNote: '鮮食工廠每日冷鏈配送飯糰、便當至全台統一超商；休閒零食透過全通路鋪貨。',
+        moats: [
+          { title: '超商鮮食核心代工廠', tag: '鮮食長約', desc: '受惠外食族對超商鮮食依賴度提升，新廠產能開出持續挹注動能。' },
+          { title: '堅果與螺旋餅市占第一', tag: '萬歲牌/可樂果', desc: '國民零食品牌力極強，具備規格調整與新品定價權。' }
+        ]
+      },
+      {
+        id: 's1702', num: '23', code: '1702', name: '南僑',
+        category: '醬料罐頭烘焙', signature: '杜老爺冰淇淋・烘焙油脂・急凍熟麵',
+        iconType: 'ice_cream', iconLabel: '巨型杜老爺甜筒冰淇淋',
+        q: 1, r: 2, accentColor: '#C86D51', deckColor: '#F5ECE8', fallbackPrice: 51.6,
+        summary: '亞洲烘焙油脂與冷凍麵糰領導廠，終端消費擁有「杜老爺冰淇淋」與讚岐急凍熟麵，並外銷泰國米果至歐美。',
+        supplyNote: '精煉棕櫚油供應兩岸烘焙坊，同時生產杜老爺冰品與急凍熟麵供應超商與餐飲業。',
+        moats: [
+          { title: '兩岸烘焙油脂技術龍頭', tag: 'B2B 配方服務', desc: '提供連鎖麵包店與飯店油脂與冷凍麵糰解決方案，客戶黏著度高。' },
+          { title: '泰國米果外銷歐美成長', tag: '海外新引擎', desc: '泰國廠嬰兒米果與調理飯打入歐美主流超市，帶動營收多元化。' }
+        ]
+      },
+      {
+        id: 's1737', num: '24', code: '1737', name: '臺鹽',
+        category: '醬料罐頭烘焙', signature: '台鹽海洋鹼性離子水・精鹽',
+        iconType: 'water_bottle', iconLabel: '海洋鹼性離子水瓶',
+        q: 2, r: 1, accentColor: '#0096C7', deckColor: '#E9F3F8', fallbackPrice: 32.5,
+        summary: '台灣民生食鹽與包裝機能水龍頭，「台鹽海洋鹼性離子水」市占率第一，並延伸至生技清潔保養品。',
+        supplyNote: '通霄精鹽廠利用離子交換膜電透析製鹽並產出海洋鹼性離子水，供應全台食品廠與通路。',
+        moats: [
+          { title: '機能包裝水第一品牌', tag: '海洋鹼性水', desc: '通路鋪貨率極高，夏季飲水旺季帶動高毛利機能水出貨放量。' },
+          { title: '民生食鹽獨占基礎', tag: '食品工業必需', desc: '供應全台食品加工廠與家庭民生用鹽，營收基礎極度穩固。' }
+        ]
+      },
+      {
+        id: 's4205', num: '25', code: '4205', name: '中華食',
+        category: '醬料罐頭烘焙', signature: '中華豆腐・中華豆花・火鍋料',
+        iconType: 'tofu_box', iconLabel: '中華豆腐盒＋豆花碗',
+        q: -1, r: 3, accentColor: '#4EA8DE', deckColor: '#ECF4F9', fallbackPrice: 92.8,
+        summary: '台灣盒裝豆腐與甜品豆花絕對龍頭，市占率超過六成，產品具備高周轉、高ROE 與民生剛性需求特質。',
+        supplyNote: '採購非基改黃豆製成盒裝豆腐與豆花，透過每日低溫冷鏈配送至全台超市與傳統市場。',
+        moats: [
+          { title: '盒裝豆腐逾六成市占', tag: '定價權強', desc: '規模經濟與冷鏈配送門檻高，面對黃豆波動具備調漲轉嫁能力。' },
+          { title: '超高ROE民生防禦股', tag: '冬季火鍋旺季', desc: '冬季火鍋需求帶動豆腐與火鍋料銷量，長年維持高股息配發。' }
+        ]
+      },
+      {
+        id: 's1294', num: '26', code: '1294', name: '漢田生技',
+        category: '通路餐飲生技', signature: '軟袋保健飲品代工・機能果凍',
+        iconType: 'pouch_drink', iconLabel: '機能軟袋飲品＋膠原凍',
+        q: 1, r: -3, accentColor: '#7209B7', deckColor: '#F2ECF7', fallbackPrice: 118.0,
+        summary: '台灣液態軟袋保健食品 CDMO 代工龍頭，為各大微商、電商與生技品牌開發膠原蛋白飲、葉黃素飲等機能軟袋產品。',
+        supplyNote: '整合機能原料配方研發與無菌軟袋充填產線，協助品牌客戶快速推出即飲保健品。',
+        moats: [
+          { title: '軟袋保健飲品代工龍頭', tag: '高毛利 CDMO', desc: '軟袋包裝輕便好攜帶且單價親民，取代傳統玻璃瓶成為保健飲主流。' },
+          { title: '配方庫與快速打樣能力', tag: '客戶黏著度', desc: '累積數百種成熟機能配方，縮短品牌客戶新品上市週期。' }
+        ]
+      },
+      {
+        id: 's1295', num: '27', code: '1295', name: '生合',
+        category: '通路餐飲生技', signature: 'TWK10 運動益生菌・發酵菌粉',
+        iconType: 'probiotic_capsule', iconLabel: '益生菌發酵槽與雙螺旋',
+        q: 2, r: -3, accentColor: '#4361EE', deckColor: '#ECEFF9', fallbackPrice: 96.5,
+        summary: '台灣功能性益生菌原料與發酵菌粉大廠，明星菌株 TWK10 獲國際運動營養大獎，供應保健食品與優酪乳廠。',
+        supplyNote: '自主篩選機能菌株並進行高密度發酵凍乾，供應乳品廠發酵劑與保健品牌益生菌原料。',
+        moats: [
+          { title: '專利臨床實證菌株', tag: 'TWK10 運動菌', desc: '具備人體臨床實驗數據支撐，成功打入歐美與亞洲運動營養市場。' },
+          { title: '食品發酵＋保健雙引擎', tag: '高研發壁壘', desc: '同時供應乳品飲料廠商用菌粉與高毛利保健原料，成長性佳。' }
+        ]
+      },
+
+      // --- RETAIL, CHAIN RESTAURANTS & COFFEE (下游通路餐飲品牌) ---
+      {
+        id: 's2912', num: '28', code: '2912', name: '統一超',
+        category: '通路餐飲生技', signature: '7-ELEVEN 門市・CITY CAFE',
+        iconType: 'city_cafe', iconLabel: 'CITY CAFE 咖啡杯＋超商',
+        q: 1, r: 1, accentColor: '#F77F00', deckColor: '#F8EFE6', fallbackPrice: 268.0,
+        summary: '台灣便利商店龍頭（超過 7,000 家門市），並轉投資菲律賓 7-11、星巴克、康是美與黑貓宅急便，現金流極度強勁。',
+        supplyNote: '作為台灣食品價值鏈最終端出海口，將統一、聯華食、卜蜂等產品高效率送達消費者手中。',
+        moats: [
+          { title: '全台最密集零售服務網', tag: '7,000+ 門市', desc: 'CITY CAFE、鮮食與 i珍食生態圈提升單店日均營收（PSD）。' },
+          { title: '菲律賓超商海外成長', tag: '東南亞擴張', desc: '菲律賓 7-11 隨當地人口紅利與消費升級快速展店，挹注長期動能。' }
+        ]
+      },
+      {
+        id: 's5903', num: '29', code: '5903', name: '全家',
+        category: '通路餐飲生技', signature: 'FamilyMart・Fami!ce 霜淇淋・Let’s Café',
+        iconType: 'soft_serve', iconLabel: 'Fami!ce 雙色霜淇淋',
+        q: 2, r: 2, accentColor: '#00A896', deckColor: '#E9F5F3', fallbackPrice: 196.5,
+        summary: '台灣第二大連鎖便利商店（逾 4,200 店），以「Fami!ce 霜淇淋」、聯名鮮食與會員 App 寄杯生態圈創造高話題與黏著度。',
+        supplyNote: '透過自有鮮食廠與冷鏈物流體系，打造高毛利鮮食、現煮咖啡與跨界聯名爆品。',
+        moats: [
+          { title: '霜淇淋與鮮食爆品製造機', tag: 'Fami!ce 話題', desc: '每月聯名口味霜淇淋與烘焙麵包成功帶動來客數與併買率。' },
+          { title: '全盈+PAY 會員生態', tag: '數位粘著度', desc: '破千萬會員隨買跨店取功能強大，鎖定高頻次通勤消費客群。' }
+        ]
+      },
+      {
+        id: 's1259', num: '30', code: '1259', name: '安心',
+        category: '通路餐飲生技', signature: '摩斯漢堡 MOS BURGER・米漢堡',
+        iconType: 'rice_burger', iconLabel: '經典海洋珍珠米漢堡',
+        q: 3, r: 0, accentColor: '#E63946', deckColor: '#F8ECEC', fallbackPrice: 68.2,
+        summary: '東元集團旗下速食品牌「摩斯漢堡」台灣營運商，以現點現做米漢堡與紅茶聞名，並積極導入智慧點餐與屏東農科食品廠。',
+        supplyNote: '結合契作台灣好米與屏東農科中央工廠，打造差異化日式精緻速食供應鏈。',
+        moats: [
+          { title: '米漢堡差異化定位', tag: '現點現做', desc: '區隔美式速食，以健康米食與招牌紅茶建立高忠誠家庭與上班族客群。' },
+          { title: '屏東農科食品廠啟用', tag: '產能升級', desc: '整合食材前處理與烘焙點心產線，提升集團餐飲供應鏈自主率。' }
+        ]
+      },
+      {
+        id: 's1268', num: '31', code: '1268', name: '漢來美食',
+        category: '通路餐飲生技', signature: '漢來海港自助餐・島語・名人坊',
+        iconType: 'buffet_crown', iconLabel: '海港海鮮皇冠＋雙層宴會廳',
+        q: 3, r: -1, accentColor: '#D4AF37', deckColor: '#F7F3E6', fallbackPrice: 158.5,
+        summary: '台灣高端自助餐與宴會餐飲標竿，旗下「漢來海港」與頂級 buffet「島語」一位難求，並積極進駐北中南大型百貨商場。',
+        supplyNote: '集中採購高檔生鮮水產與肉品，透過標準化廚藝管理與百貨商場聚客效應創造高客單價。',
+        moats: [
+          { title: '島語與海港自助餐霸主', tag: '高客單價', desc: '頂級自助餐品牌一位難求，隨台北南港與台中新據點開出持續推升營收。' },
+          { title: '年菜與宅美食伴手禮', tag: '零售延伸', desc: '五星主廚監製年菜、拌麵與糕餅禮盒熱銷，放大品牌變現能力。' }
+        ]
+      },
+      {
+        id: 's4419', num: '32', code: '4419', name: '皇家美食',
+        category: '通路餐飲生技', signature: '漢堡王 Burger King・華納威秀餐飲',
+        iconType: 'whopper_burger', iconLabel: '火烤華堡漢堡塔',
+        q: 3, r: 1, accentColor: '#F77F00', deckColor: '#F8EFE6', fallbackPrice: 46.8,
+        summary: '取得台灣「漢堡王 Burger King」經營權，主打火烤牛肉華堡，近年加速全台展店與數位點餐轉型。',
+        supplyNote: '整合進口火烤牛肉排與冷鏈配送體系，聚焦高人流商圈與交通樞紐門市擴張。',
+        moats: [
+          { title: '火烤牛肉華堡鮮明定位', tag: '漢堡王展店', desc: '獨特火烤香氣具備高回購率，隨門市數突破百家規模經濟逐步顯現。' },
+          { title: '多品牌餐飲平台整合', tag: '營運轉型', desc: '導入自動化點餐與中央採購，持續優化單店營業利益率。' }
+        ]
+      },
+      {
+        id: 's7743', num: '33', code: '7743', name: '金山電通',
+        category: '通路餐飲生技', signature: '食品冷鏈智慧監控・數位電子標籤',
+        iconType: 'smart_sensor', iconLabel: '冷鏈智慧監控塔',
+        q: 0, r: 3, accentColor: '#3A86FF', deckColor: '#EDF2F8', fallbackPrice: 42.0,
+        summary: '跨足智慧零售與食品冷鏈數位化應用，提供連鎖通路電子貨架標籤與冷鏈溫控感測解決方案。',
+        supplyNote: '協助超市、量販與冷鏈物流業者即時監控生鮮溫濕度並動態更新貨架標價。',
+        moats: [
+          { title: '智慧零售數位轉型需求', tag: '節省人力', desc: '解決零售與餐飲業缺工痛點，提升門市變價與冷鏈食安管理效率。' },
+          { title: '軟硬體整合方案', tag: 'B2B 導入', desc: '結合物聯網感測器與雲端管理平台，切入連鎖通路升級商機。' }
+        ]
+      },
+      {
+        id: 's7780', num: '34', code: '7780', name: '大研生醫',
+        category: '通路餐飲生技', signature: '德國頂級魚油・視易適葉黃素',
+        iconType: 'fish_oil', iconLabel: '金黃魚油膠囊＋能量瓶',
+        q: 2, r: -2, accentColor: '#FFB703', deckColor: '#F8F2E4', fallbackPrice: 135.0,
+        summary: '台灣線上保健食品領導品牌，以高濃度「德國頂級魚油」與葉黃素聞名，具備強大數位行銷與高回購訂閱制。',
+        supplyNote: '嚴選德國 KD Pharma 高純度魚油原料，透過電商官網、藥妝與日本海外市場直面消費者（D2C）。',
+        moats: [
+          { title: '高濃度魚油品類第一心佔', tag: 'D2C 訂閱制', desc: '高純度臨床實證訴求搭配定期購訂閱機制，會員終身價值（LTV）高。' },
+          { title: '日本與海外跨境電商擴張', tag: '海外成長', desc: '成功複製台灣數位行銷經驗至日本保健市場，開啟第二成長曲線。' }
+        ]
+      },
+      {
+        id: 's7791', num: '35', code: '7791', name: '皇家可口',
+        category: '醬料罐頭烘焙', signature: '杜老爺甜筒・曠世奇派・急凍熟麵',
+        iconType: 'choco_bar_ice', iconLabel: '曠世奇派雪糕＋甜筒',
+        q: 1, r: 3, accentColor: '#E63946', deckColor: '#F8ECEC', fallbackPrice: 88.5,
+        summary: '南僑集團旗下冰品與急凍熟麵核心子公司，擁有「曠世奇派」、「杜老爺甜筒」兩大台灣冰品界不敗神話。',
+        supplyNote: '桃園廠自動化產線生產冰品與讚岐急凍熟麵，直供全台四大超商、量販店與連鎖餐飲通路。',
+        moats: [
+          { title: '曠世奇派與甜筒冰品霸主', tag: '超商冰櫃王者', desc: '台灣超商冰櫃市占率居冠，夏季高溫與聯名新品持續推升毛利率。' },
+          { title: '急凍熟麵B2B餐飲剛需', tag: '省人力神器', desc: '急凍熟麵無需專業煮麵師傅即可還原現煮口感，廣獲連鎖餐飲採用。' }
+        ]
+      }
+    ];
+
+    const FLOWS = [
+      { id: 'F1', title: '全台超商與食品製造總動脈', from: 's1216', to: 's2912', color: '#E86F2C', resource: '飲料乳品・鮮食貨架', desc: '統一集團食品本業結合 7-ELEVEN 逾 7,000 家門市，打造全台最強食品出海口。' },
+      { id: 'F2', title: '超商鮮食代工與零食補給線', from: 's1231', to: 's2912', color: '#F4A261', resource: '鮮食便當・可樂果堅果', desc: '聯華食每日冷鏈配送鮮食至統一超商，並透過全通路銷售休閒零食。' },
+      { id: 'F3', title: '大宗沙拉油供應餐飲與加工', from: 's1232', to: 's1216', color: '#E9C46A', resource: '精煉沙拉油・豆粉', desc: '大統益全台最大黃豆壓榨產能，穩定供應食品大廠與餐飲體系用油。' },
+      { id: 'F4', title: '白肉雞與安心雞餐飲直供鏈', from: 's1210', to: 's1268', color: '#E09F3E', resource: '安心雞肉品・調理食材', desc: '大成一條龍電宰與肉品加工廠直供大型餐飲集團與宴會廚房。' },
+      { id: 'F5', title: '超商即食雞胸肉冷鏈供應線', from: 's1215', to: 's5903', color: '#D47A2A', resource: '舒肥雞胸・生鮮肉品', desc: '卜蜂高毛利即食雞胸肉與調理肉品直供便利商店冷藏鮮食櫃。' },
+      { id: 'F6', title: '烘焙油脂與冰品雙翼連動線', from: 's1702', to: 's7791', color: '#C86D51', resource: '烘焙油脂・曠世奇派', desc: '南僑與旗下皇家可口分工，橫跨商用烘焙油脂與超商冰品、急凍熟麵。' },
+      { id: 'F7', title: '頂級烘焙原料直供麵包坊線', from: 's1264', to: 's1236', color: '#D9822B', resource: '進口奶油・可可原料', desc: '德麥提供頂級烘焙原料與配方技術，支援糕餅與喜餅品牌研發。' },
+      { id: 'F8', title: '水手牌麵粉供應連鎖烘焙線', from: 's1229', to: 's1264', color: '#457B9D', resource: '專用烘焙麵粉', desc: '聯華水手牌麵粉結合烘焙原料通路，支撐全台烘焙產業基礎原料。' },
+      { id: 'F9', title: '新茶飲濃縮果汁與配料補給', from: 's1256', to: 's1233', color: '#2A9D8F', resource: '濃縮果汁・晶球配料', desc: '鮮活果汁-KY 研發水果茶原料與口感配料，帶動現調茶飲品類創新。' },
+      { id: 'F10', title: '玉米果糖漿供應飲料灌裝線', from: 's1220', to: 's1234', color: '#F4A261', resource: '高果糖糖漿・甜味劑', desc: '台榮供應液態果糖原料至碳酸飲料與包裝茶飲大廠灌裝生產。' },
+      { id: 'F11', title: '專利運動益生菌保健研發鏈', from: 's1295', to: 's7780', color: '#4361EE', resource: '機能益生菌・保健原料', desc: '生合機能菌株研發結合大研生醫 D2C 線上保健通路，搶攻精準健康商機。' },
+      { id: 'F12', title: '經典飲料與機能水超商鋪貨線', from: 's1737', to: 's5903', color: '#0096C7', resource: '海洋鹼性離子水', desc: '臺鹽海洋鹼性離子水透過全家等便利商店密集網點觸達即時飲水客群。' }
+    ];
+
+    // =========================================================
+    // 2. THREE.JS SCENE, CAMERA & RENDERERS
+    // =========================================================
+    const container = document.getElementById('canvas-container');
+    const labelContainer = document.getElementById('labels');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 200);
+    const defaultCamPos = new THREE.Vector3(0.5, 17.5, 19.5);
+    const defaultTarget = new THREE.Vector3(0.5, 0.2, 0.2);
+    camera.position.copy(defaultCamPos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    container.appendChild(renderer.domElement);
+
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.setSize(container.clientWidth, container.clientHeight);
+    labelContainer.appendChild(labelRenderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(defaultTarget);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 5.0;
+    controls.maxDistance = 36;
+    controls.maxPolarAngle = Math.PI * 0.44;
+    controls.minPolarAngle = 0.22;
+
+    // =========================================================
+    // 3. ENVIRONMENT: SKY DOME, WATER & 4-TIME LIGHTING PRESETS
+    // =========================================================
+    const skyUniforms = {
+      uZenith: { value: new THREE.Color('#DCE8F2') },
+      uHorizon: { value: new THREE.Color('#F5EFE4') },
+      uGround: { value: new THREE.Color('#B5DCE0') }
+    };
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: skyUniforms,
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uZenith;
+        uniform vec3 uHorizon;
+        uniform vec3 uGround;
+        varying vec3 vWorldPos;
+        void main() {
+          float h = normalize(vWorldPos).y;
+          vec3 col = h >= 0.0
+            ? mix(uHorizon, uZenith, pow(clamp(h, 0.0, 1.0), 0.65))
+            : mix(uHorizon, uGround, clamp(-h * 4.0, 0.0, 1.0));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(95, 32, 20), skyMat));
+
+    const waterMat = new THREE.MeshStandardMaterial({
+      color: '#A7D8DE',
+      roughness: 0.28,
+      metalness: 0.08
+    });
+    const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), waterMat);
+    waterMesh.rotation.x = -Math.PI / 2;
+    waterMesh.position.y = -0.22;
+    waterMesh.receiveShadow = true;
+    scene.add(waterMesh);
+
+    const rippleGroup = new THREE.Group();
+    scene.add(rippleGroup);
+
+    const hemiLight = new THREE.HemisphereLight('#FFFDF8', '#9EC5C9', 0.94);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight('#FFF6E5', 1.45);
+    sunLight.position.set(14, 22, 13);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 65;
+    const d = 20;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.0006;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight('#D6E8FF', 0.38);
+    fillLight.position.set(-12, 10, -11);
+    scene.add(fillLight);
+
+    const winWarmMat = new THREE.MeshStandardMaterial({
+      color: '#FFF3D1', emissive: '#FFAE42', emissiveIntensity: 0.0, roughness: 0.3
+    });
+    const winCoolMat = new THREE.MeshStandardMaterial({
+      color: '#E3F4FF', emissive: '#58B4FF', emissiveIntensity: 0.0, roughness: 0.3
+    });
+    const lampGlowMat = new THREE.MeshStandardMaterial({
+      color: '#FFF8E7', emissive: '#FFD166', emissiveIntensity: 0.15, roughness: 0.2
+    });
+
+    const TIME_PRESETS = {
+      dawn: {
+        zenith: '#B9CCE4', horizon: '#FAD7C3', ground: '#9BC7CE',
+        water: '#94C8D0', sunColor: '#FFD6BA', sunInt: 1.15, sunPos: [-15, 13, 11],
+        hemiSky: '#FFE8D9', hemiGround: '#89B0BA', hemiInt: 0.85,
+        emissiveWarm: 0.35, emissiveCool: 0.2, theme: 'day'
+      },
+      day: {
+        zenith: '#D6E6F2', horizon: '#F5EFE4', ground: '#A7D8DE',
+        water: '#A7D8DE', sunColor: '#FFF7E8', sunInt: 1.48, sunPos: [14, 22, 13],
+        hemiSky: '#FFFDF8', hemiGround: '#9EC5C9', hemiInt: 0.95,
+        emissiveWarm: 0.0, emissiveCool: 0.0, theme: 'day'
+      },
+      dusk: {
+        zenith: '#4A5D8A', horizon: '#F49B6C', ground: '#5F7F96',
+        water: '#5D889E', sunColor: '#FF8C5A', sunInt: 1.25, sunPos: [-16, 11, -10],
+        hemiSky: '#FFB794', hemiGround: '#435875', hemiInt: 0.72,
+        emissiveWarm: 0.95, emissiveCool: 0.65, theme: 'day'
+      },
+      night: {
+        zenith: '#0B1221', horizon: '#1C2B4A', ground: '#101D33',
+        water: '#13243D', sunColor: '#7EA8FF', sunInt: 0.55, sunPos: [-10, 18, 10],
+        hemiSky: '#3A5282', hemiGround: '#101829', hemiInt: 0.55,
+        emissiveWarm: 1.75, emissiveCool: 1.35, theme: 'night'
+      }
+    };
+
+    function setTimeOfDay(key) {
+      const p = TIME_PRESETS[key] || TIME_PRESETS.day;
+      skyUniforms.uZenith.value.set(p.zenith);
+      skyUniforms.uHorizon.value.set(p.horizon);
+      skyUniforms.uGround.value.set(p.ground);
+      waterMat.color.set(p.water);
+      sunLight.color.set(p.sunColor);
+      sunLight.intensity = p.sunInt;
+      sunLight.position.set(...p.sunPos);
+      hemiLight.color.set(p.hemiSky);
+      hemiLight.groundColor.set(p.hemiGround);
+      hemiLight.intensity = p.hemiInt;
+      winWarmMat.emissiveIntensity = p.emissiveWarm;
+      winCoolMat.emissiveIntensity = p.emissiveCool;
+      lampGlowMat.emissiveIntensity = key === 'night' ? 2.2 : (key === 'dusk' ? 1.2 : 0.15);
+      document.documentElement.setAttribute('data-theme', p.theme);
+    }
+
+    // =========================================================
+    // 4. AXIAL HEX GRID & 35 SIGNATURE PRODUCT 3D ICONS
+    // =========================================================
+    function axialToWorld(q, r) {
+      const x = HEX_SPACING * Math.sqrt(3) * (q + r / 2);
+      const z = HEX_SPACING * 1.5 * r;
+      return new THREE.Vector3(x, 0, z);
+    }
+
+    function hexDist(a, b) {
+      return (Math.abs(a.q - b.q) + Math.abs(a.q + a.r - b.q - b.r) + Math.abs(a.r - b.r)) / 2;
+    }
+
+    const islandMeshes = new Map();
+    const islandPositions = new Map();
+    const labelObjects = new Map();
+    const pickableTargets = [];
+    const adjacency = new Map();
+    const animatedProps = []; // spinning/bobbing signature icons
+
+    // Shared Miniature Toy Materials
+    const stoneTrimMat = new THREE.MeshStandardMaterial({ color: '#E3D7C3', roughness: 0.8 });
+    const bridgeOrangeMat = new THREE.MeshStandardMaterial({ color: '#E86F2C', roughness: 0.48 });
+    const bridgeDeckMat = new THREE.MeshStandardMaterial({ color: '#F7EFE2', roughness: 0.65 });
+    const treeFoliageMat = new THREE.MeshStandardMaterial({ color: '#589A58', roughness: 0.78 });
+    const treeFoliageAltMat = new THREE.MeshStandardMaterial({ color: '#6FB065', roughness: 0.78 });
+    const trunkMat = new THREE.MeshStandardMaterial({ color: '#7D5A44', roughness: 0.85 });
+    const whiteMat = new THREE.MeshStandardMaterial({ color: '#FBF8F3', roughness: 0.45 });
+    const creamMat = new THREE.MeshStandardMaterial({ color: '#F2E5CF', roughness: 0.55 });
+    const metalMat = new THREE.MeshStandardMaterial({ color: '#C5CED6', metalness: 0.45, roughness: 0.3 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: '#F4B942', metalness: 0.35, roughness: 0.35 });
+    const chocoMat = new THREE.MeshStandardMaterial({ color: '#4E2A1E', roughness: 0.45 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: '#DDF3FF', transparent: true, opacity: 0.72, roughness: 0.15 });
+    const strawMat = new THREE.MeshStandardMaterial({ color: '#241C15', roughness: 0.4 });
+
+    function addPineTree(parent, x, z, scale = 0.85, alt = false) {
+      const g = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.065, 0.22, 7), trunkMat);
+      trunk.position.y = 0.11;
+      trunk.castShadow = true;
+      g.add(trunk);
+
+      const mat = alt ? treeFoliageAltMat : treeFoliageMat;
+      const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.38, 7), mat);
+      c1.position.y = 0.35;
+      c1.castShadow = true;
+      g.add(c1);
+
+      const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.30, 7), mat);
+      c2.position.y = 0.57;
+      c2.castShadow = true;
+      g.add(c2);
+
+      g.position.set(x, 0.18, z);
+      g.scale.setScalar(scale);
+      parent.add(g);
+    }
+
+    function addStreetLamp(parent, x, z) {
+      const pole = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.02, 0.026, 0.44, 6),
+        new THREE.MeshStandardMaterial({ color: '#332C27', roughness: 0.5 })
+      );
+      pole.position.set(x, 0.40, z);
+      pole.castShadow = true;
+      parent.add(pole);
+
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), lampGlowMat);
+      bulb.position.set(x, 0.64, z);
+      parent.add(bulb);
+    }
+
+    function buildSignatureProductLandmark(group, item) {
+      const brandMat = new THREE.MeshStandardMaterial({ color: item.accentColor, roughness: 0.42 });
+      const greenStripeMat = new THREE.MeshStandardMaterial({ color: '#1B8A5A', roughness: 0.45 });
+      const redStripeMat = new THREE.MeshStandardMaterial({ color: '#D9383A', roughness: 0.45 });
+      const blueMat = new THREE.MeshStandardMaterial({ color: '#2B7BBB', roughness: 0.42 });
+      const teaMat = new THREE.MeshStandardMaterial({ color: '#B5651D', roughness: 0.35 });
+      const hero = new THREE.Group();
+      hero.position.y = 0.18;
+
+      switch (item.iconType) {
+        case 'seven_eleven': {
+          // 統一: 7-11 經典三色條紋門市 + 麥香紅茶鋁箔包塔
+          const shop = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.68, 0.85), whiteMat);
+          shop.position.set(-0.15, 0.34, 0.08);
+          shop.castShadow = true;
+          hero.add(shop);
+
+          const win = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.34, 0.88), winWarmMat);
+          win.position.set(-0.15, 0.28, 0.08);
+          hero.add(win);
+
+          // 7-11 Orange-Green-Red fascia stripes
+          const s1 = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.07, 0.91), brandMat);
+          s1.position.set(-0.15, 0.72, 0.08);
+          hero.add(s1);
+          const s2 = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.91), greenStripeMat);
+          s2.position.set(-0.15, 0.78, 0.08);
+          hero.add(s2);
+          const s3 = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.05, 0.91), redStripeMat);
+          s3.position.set(-0.15, 0.83, 0.08);
+          hero.add(s3);
+
+          // Giant Maixiang Tea carton next to shop
+          const teaBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.76, 0.32), redStripeMat);
+          teaBox.position.set(0.68, 0.38, -0.22);
+          teaBox.castShadow = true;
+          hero.add(teaBox);
+          const teaBand = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.24, 0.34), goldMat);
+          teaBand.position.set(0.68, 0.42, -0.22);
+          hero.add(teaBand);
+          addPineTree(group, -0.88, -0.55, 0.85);
+          break;
+        }
+
+        case 'milk_carton': {
+          // 味全: 巨型林鳳營屋頂型鮮乳紙盒 + 每日C果汁瓶
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.95, 0.76), whiteMat);
+          body.position.set(-0.12, 0.475, 0);
+          body.castShadow = true;
+          hero.add(body);
+
+          const labelBand = new THREE.Mesh(new THREE.BoxGeometry(0.79, 0.36, 0.79), redStripeMat);
+          labelBand.position.set(-0.12, 0.48, 0);
+          hero.add(labelBand);
+
+          // Gable roof top
+          const gable = new THREE.Mesh(new THREE.ConeGeometry(0.54, 0.34, 4), whiteMat);
+          gable.rotation.y = Math.PI / 4;
+          gable.position.set(-0.12, 1.12, 0);
+          gable.castShadow = true;
+          hero.add(gable);
+
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.12, 0.08), redStripeMat);
+          fin.position.set(-0.12, 1.30, 0);
+          hero.add(fin);
+
+          // Orange juice bottle sidekick
+          const juice = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 0.56, 14), brandMat);
+          juice.position.set(0.62, 0.28, 0.28);
+          juice.castShadow = true;
+          hero.add(juice);
+          addPineTree(group, -0.85, 0.55, 0.8);
+          break;
+        }
+
+        case 'soda_can': {
+          // 黑松: 經典棕色黑松沙士巨型易開罐
+          const can = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 1.15, 22), brandMat);
+          can.position.set(0, 0.62, 0);
+          can.castShadow = true;
+          hero.add(can);
+
+          const topRim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 0.09, 22), metalMat);
+          topRim.position.set(0, 1.23, 0);
+          hero.add(topRim);
+
+          const botRim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.42, 0.08, 22), metalMat);
+          botRim.position.set(0, 0.04, 0);
+          hero.add(botRim);
+
+          const sash = new THREE.Mesh(new THREE.CylinderGeometry(0.475, 0.475, 0.34, 22), whiteMat);
+          sash.position.set(0, 0.64, 0);
+          hero.add(sash);
+
+          const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.482, 0.482, 0.14, 22), redStripeMat);
+          badge.position.set(0, 0.64, 0);
+          hero.add(badge);
+          addPineTree(group, -0.82, -0.52, 0.85);
+          break;
+        }
+
+        case 'oat_bottle': {
+          // 愛之味: 純濃燕麥綠瓶＋牛奶花生罐
+          const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.88, 18), brandMat);
+          bottle.position.set(-0.18, 0.44, 0);
+          bottle.castShadow = true;
+          hero.add(bottle);
+
+          const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.30, 0.24, 18), brandMat);
+          neck.position.set(-0.18, 1.00, 0);
+          hero.add(neck);
+
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.12, 16), whiteMat);
+          cap.position.set(-0.18, 1.16, 0);
+          hero.add(cap);
+
+          const peanutCan = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.48, 18), goldMat);
+          peanutCan.position.set(0.54, 0.24, 0.24);
+          peanutCan.castShadow = true;
+          hero.add(peanutCan);
+          addPineTree(group, -0.84, 0.50, 0.8);
+          break;
+        }
+
+        case 'dessert_can': {
+          // 泰山: 紅色八寶粥點心罐＋金色湯匙
+          const can = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 0.82, 22), brandMat);
+          can.position.set(0, 0.41, 0);
+          can.castShadow = true;
+          hero.add(can);
+
+          const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.51, 0.51, 0.07, 22), goldMat);
+          lid.position.set(0, 0.84, 0);
+          hero.add(lid);
+
+          const label = new THREE.Mesh(new THREE.CylinderGeometry(0.51, 0.51, 0.32, 22), creamMat);
+          label.position.set(0, 0.42, 0);
+          hero.add(label);
+
+          // Spoon sticking out diagonally
+          const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.65, 0.04), metalMat);
+          spoon.position.set(0.22, 0.96, 0.12);
+          spoon.rotation.z = -0.35;
+          hero.add(spoon);
+          addPineTree(group, -0.85, -0.45, 0.8);
+          break;
+        }
+
+        case 'teapot': {
+          // 天仁: 經典紫砂茶壺＋913手搖茶杯
+          const pot = new THREE.Mesh(new THREE.SphereGeometry(0.45, 18, 14), new THREE.MeshStandardMaterial({ color: '#7B3F2A', roughness: 0.45 }));
+          pot.scale.set(1.1, 0.85, 1.1);
+          pot.position.set(-0.15, 0.38, 0);
+          pot.castShadow = true;
+          hero.add(pot);
+
+          const lid = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), brandMat);
+          lid.position.set(-0.15, 0.76, 0);
+          hero.add(lid);
+
+          const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.10, 0.42, 10), new THREE.MeshStandardMaterial({ color: '#7B3F2A', roughness: 0.45 }));
+          spout.position.set(0.35, 0.48, 0);
+          spout.rotation.z = -0.75;
+          hero.add(spout);
+
+          const teaCup = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.55, 14), greenStripeMat);
+          teaCup.position.set(0.55, 0.28, 0.35);
+          teaCup.castShadow = true;
+          hero.add(teaCup);
+          addPineTree(group, -0.85, 0.48, 0.85);
+          break;
+        }
+
+        case 'boba_cup': {
+          // 鮮活果汁-KY: 透明水果珍珠手搖飲巨杯＋吸管
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.31, 0.98, 20), glassMat);
+          cup.position.set(0, 0.49, 0);
+          hero.add(cup);
+
+          const drink = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.29, 0.78, 20), brandMat);
+          drink.position.set(0, 0.41, 0);
+          hero.add(drink);
+
+          // Pearls / fruit chunks at bottom
+          for (let i = 0; i < 6; i++) {
+            const ang = (i / 6) * Math.PI * 2;
+            const boba = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), chocoMat);
+            boba.position.set(Math.cos(ang) * 0.16, 0.12, Math.sin(ang) * 0.16);
+            hero.add(boba);
+          }
+
+          const dome = new THREE.Mesh(new THREE.SphereGeometry(0.44, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), glassMat);
+          dome.position.set(0, 0.98, 0);
+          hero.add(dome);
+
+          const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.85, 10), greenStripeMat);
+          straw.position.set(0.14, 1.25, 0.05);
+          straw.rotation.z = -0.22;
+          hero.add(straw);
+          addPineTree(group, -0.82, -0.50, 0.8);
+          break;
+        }
+
+        case 'apple_soda': {
+          // 大飲: 蘋果西打玻璃瓶＋大紅蘋果
+          const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.72, 16), teaMat);
+          bottle.position.set(-0.22, 0.36, 0);
+          bottle.castShadow = true;
+          hero.add(bottle);
+
+          const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.22, 0.38, 16), teaMat);
+          neck.position.set(-0.22, 0.90, 0);
+          hero.add(neck);
+
+          const apple = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 14), brandMat);
+          apple.position.set(0.45, 0.32, 0.18);
+          apple.castShadow = true;
+          hero.add(apple);
+
+          const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.09), greenStripeMat);
+          leaf.position.set(0.52, 0.66, 0.18);
+          leaf.rotation.z = 0.3;
+          hero.add(leaf);
+          break;
+        }
+
+        case 'croissant': {
+          // 德麥: 金黃可頌麵包＋法式烘焙工坊
+          const shop = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.56, 0.75), creamMat);
+          shop.position.set(0, 0.28, 0.05);
+          shop.castShadow = true;
+          hero.add(shop);
+
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(0.72, 0.45, 4), brandMat);
+          roof.rotation.y = Math.PI / 4;
+          roof.position.set(0, 0.78, 0.05);
+          hero.add(roof);
+
+          // Giant Croissant torus segment on roof
+          const croissant = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.12, 10, 18, Math.PI * 1.15), goldMat);
+          croissant.rotation.x = Math.PI / 2;
+          croissant.position.set(0, 1.12, 0.05);
+          croissant.castShadow = true;
+          hero.add(croissant);
+          animatedProps.push(croissant);
+          break;
+        }
+
+        case 'roast_chicken': {
+          // 大成: 黃金穀倉＋烤全雞拼盤
+          const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.15, 16), metalMat);
+          silo.position.set(-0.42, 0.58, -0.22);
+          silo.castShadow = true;
+          hero.add(silo);
+
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.28, 16), brandMat);
+          cap.position.set(-0.42, 1.29, -0.22);
+          hero.add(cap);
+
+          const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.42, 0.08, 18), whiteMat);
+          plate.position.set(0.32, 0.06, 0.22);
+          hero.add(plate);
+
+          const chicken = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), brandMat);
+          chicken.scale.set(1.25, 0.85, 0.95);
+          chicken.position.set(0.32, 0.28, 0.22);
+          chicken.castShadow = true;
+          hero.add(chicken);
+          break;
+        }
+
+        case 'chicken_breast': {
+          // 卜蜂: 舒肥即食雞胸餐盒＋飼料廠
+          const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 1.10, 16), metalMat);
+          silo.position.set(-0.45, 0.55, -0.20);
+          silo.castShadow = true;
+          hero.add(silo);
+
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.25, 16), brandMat);
+          cap.position.set(-0.45, 1.22, -0.20);
+          hero.add(cap);
+
+          const tray = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.14, 0.56), whiteMat);
+          tray.position.set(0.28, 0.08, 0.22);
+          hero.add(tray);
+
+          const breast = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), new THREE.MeshStandardMaterial({ color: '#F2B880', roughness: 0.45 }));
+          breast.scale.set(1.3, 0.55, 0.85);
+          breast.position.set(0.28, 0.22, 0.22);
+          breast.castShadow = true;
+          hero.add(breast);
+          break;
+        }
+
+        case 'oil_drum': {
+          // 大統益: 美食家金黃沙拉油桶＋晶亮油滴
+          const drum = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.96, 0.54), goldMat);
+          drum.position.set(-0.12, 0.48, 0);
+          drum.castShadow = true;
+          hero.add(drum);
+
+          const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.26, 0.56), redStripeMat);
+          stripe.position.set(-0.12, 0.52, 0);
+          hero.add(stripe);
+
+          const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 12), whiteMat);
+          spout.position.set(0.08, 1.02, 0.12);
+          hero.add(spout);
+
+          const drop = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.36, 14), goldMat);
+          drop.position.set(0.56, 0.45, 0.24);
+          hero.add(drop);
+          animatedProps.push(drop);
+          break;
+        }
+
+        case 'wheat_sheaf': {
+          // 福懋油: 食用油瓶＋金黃小麥糧倉
+          const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 0.88, 16), goldMat);
+          bottle.position.set(-0.22, 0.44, 0.08);
+          bottle.castShadow = true;
+          hero.add(bottle);
+
+          const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 1.05, 16), creamMat);
+          silo.position.set(0.42, 0.52, -0.18);
+          silo.castShadow = true;
+          hero.add(silo);
+
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.26, 16), brandMat);
+          roof.position.set(0.42, 1.18, -0.18);
+          hero.add(roof);
+          break;
+        }
+
+        case 'pet_bowl': {
+          // 福壽: 麻油玻璃瓶＋寵物飼料碗
+          const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.92, 16), chocoMat);
+          bottle.position.set(-0.24, 0.46, -0.08);
+          bottle.castShadow = true;
+          hero.add(bottle);
+
+          const label = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.32, 16), redStripeMat);
+          label.position.set(-0.24, 0.48, -0.08);
+          hero.add(label);
+
+          const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.22, 16), brandMat);
+          bowl.position.set(0.42, 0.11, 0.25);
+          bowl.castShadow = true;
+          hero.add(bowl);
+
+          const kibble = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), goldMat);
+          kibble.scale.set(1, 0.45, 1);
+          kibble.position.set(0.42, 0.22, 0.25);
+          hero.add(kibble);
+          break;
+        }
+
+        case 'honey_jar': {
+          // 台榮: 金黃果糖糖漿大罐
+          const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.46, 0.86, 18), brandMat);
+          jar.position.set(0, 0.43, 0);
+          jar.castShadow = true;
+          hero.add(jar);
+
+          const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.40, 0.14, 18), whiteMat);
+          lid.position.set(0, 0.92, 0);
+          hero.add(lid);
+
+          const band = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.28, 18), creamMat);
+          band.position.set(0, 0.44, 0);
+          hero.add(band);
+          addPineTree(group, -0.82, -0.45, 0.8);
+          break;
+        }
+
+        case 'flour_sack': {
+          // 聯華: 水手牌麵粉袋＋荷蘭風車磨坊
+          const mill = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.40, 1.05, 12), whiteMat);
+          mill.position.set(-0.26, 0.52, -0.12);
+          mill.castShadow = true;
+          hero.add(mill);
+
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.30, 12), brandMat);
+          roof.position.set(-0.26, 1.18, -0.12);
+          hero.add(roof);
+
+          const blades = new THREE.Group();
+          blades.position.set(-0.26, 0.92, 0.22);
+          const b1 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.03), brandMat);
+          const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.95, 0.03), brandMat);
+          blades.add(b1, b2);
+          hero.add(blades);
+          animatedProps.push(blades);
+
+          const sack = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.54, 0.34), creamMat);
+          sack.position.set(0.48, 0.27, 0.24);
+          sack.castShadow = true;
+          hero.add(sack);
+          break;
+        }
+
+        case 'barn_silo': {
+          // 興泰: 紅頂農牧飼料穀倉
+          const barn = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.58, 0.68), brandMat);
+          barn.position.set(0.16, 0.29, 0.10);
+          barn.castShadow = true;
+          hero.add(barn);
+
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(0.64, 0.40, 4), whiteMat);
+          roof.rotation.y = Math.PI / 4;
+          roof.position.set(0.16, 0.78, 0.10);
+          hero.add(roof);
+
+          const silo = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.05, 14), metalMat);
+          silo.position.set(-0.48, 0.52, -0.20);
+          silo.castShadow = true;
+          hero.add(silo);
+          break;
+        }
+
+        case 'chocolate_bar': {
+          // 宏亞: 77乳加巧克力磚＋紅色喜餅禮盒
+          const wrapper = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.26, 0.48), goldMat);
+          wrapper.position.set(-0.08, 0.18, 0.18);
+          wrapper.rotation.y = 0.25;
+          wrapper.castShadow = true;
+          hero.add(wrapper);
+
+          const choco = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.30, 0.42), chocoMat);
+          choco.position.set(0.06, 0.20, 0.14);
+          choco.rotation.y = 0.25;
+          hero.add(choco);
+
+          const giftBox = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.46, 0.52), redStripeMat);
+          giftBox.position.set(-0.22, 0.55, -0.24);
+          giftBox.castShadow = true;
+          hero.add(giftBox);
+          break;
+        }
+
+        case 'golden_egg': {
+          // 茂生農經: 巨型洗選機能金蛋＋蛋盒
+          const carton = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.20, 0.68), creamMat);
+          carton.position.set(0, 0.10, 0.08);
+          carton.castShadow = true;
+          hero.add(carton);
+
+          const bigEgg = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 16), goldMat);
+          bigEgg.scale.set(0.88, 1.25, 0.88);
+          bigEgg.position.set(0, 0.64, 0.05);
+          bigEgg.castShadow = true;
+          hero.add(bigEgg);
+          animatedProps.push(bigEgg);
+          break;
+        }
+
+        case 'noodle_pack': {
+          // 味王: 王子麵黃色包裝屋＋味精紅罐
+          const pack = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.88, 0.36), goldMat);
+          pack.position.set(-0.16, 0.44, 0);
+          pack.castShadow = true;
+          hero.add(pack);
+
+          const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.89, 0.28, 0.39), redStripeMat);
+          stripe.position.set(-0.16, 0.52, 0);
+          hero.add(stripe);
+
+          const msgCan = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.56, 16), redStripeMat);
+          msgCan.position.set(0.56, 0.28, 0.22);
+          msgCan.castShadow = true;
+          hero.add(msgCan);
+          break;
+        }
+
+        case 'oat_bowl': {
+          // 佳格: 桂格大燕麥片紅罐＋保健人蔘飲
+          const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.88, 20), brandMat);
+          tin.position.set(-0.15, 0.44, 0);
+          tin.castShadow = true;
+          hero.add(tin);
+
+          const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.10, 20), whiteMat);
+          lid.position.set(-0.15, 0.92, 0);
+          hero.add(lid);
+
+          const ginseng = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.52, 14), goldMat);
+          ginseng.position.set(0.56, 0.26, 0.24);
+          ginseng.castShadow = true;
+          hero.add(ginseng);
+          break;
+        }
+
+        case 'snack_bag': {
+          // 聯華食: 可樂果零食包＋萬歲牌堅果罐
+          const bag = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.92, 0.34), redStripeMat);
+          bag.position.set(-0.20, 0.46, -0.05);
+          bag.castShadow = true;
+          hero.add(bag);
+
+          const band = new THREE.Mesh(new THREE.BoxGeometry(0.79, 0.32, 0.37), goldMat);
+          band.position.set(-0.20, 0.48, -0.05);
+          hero.add(band);
+
+          const nutJar = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.58, 16), greenStripeMat);
+          nutJar.position.set(0.52, 0.29, 0.24);
+          nutJar.castShadow = true;
+          hero.add(nutJar);
+          break;
+        }
+
+        case 'ice_cream': {
+          // 南僑: 巨型杜老爺甜筒冰淇淋
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.78, 16), goldMat);
+          cone.rotation.x = Math.PI;
+          cone.position.set(0, 0.39, 0);
+          cone.castShadow = true;
+          hero.add(cone);
+
+          const scoop1 = new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 14), whiteMat);
+          scoop1.position.set(0, 0.84, 0);
+          scoop1.castShadow = true;
+          hero.add(scoop1);
+
+          const scoop2 = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 14), brandMat);
+          scoop2.position.set(0, 1.16, 0);
+          scoop2.castShadow = true;
+          hero.add(scoop2);
+          break;
+        }
+
+        case 'water_bottle': {
+          // 臺鹽: 海洋鹼性離子水藍色寶特瓶＋結晶鹽山
+          const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.32, 0.86, 18), glassMat);
+          bottle.position.set(-0.18, 0.43, 0);
+          hero.add(bottle);
+
+          const label = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.32, 18), brandMat);
+          label.position.set(-0.18, 0.45, 0);
+          hero.add(label);
+
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.14, 14), redStripeMat);
+          cap.position.set(-0.18, 1.02, 0);
+          hero.add(cap);
+
+          const saltHill = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.45, 6), whiteMat);
+          saltHill.position.set(0.50, 0.22, 0.24);
+          saltHill.castShadow = true;
+          hero.add(saltHill);
+          break;
+        }
+
+        case 'tofu_box': {
+          // 中華食: 嫩白中華豆腐盒＋豆花碗
+          const box = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.36, 0.64), whiteMat);
+          box.position.set(-0.12, 0.18, 0.05);
+          box.castShadow = true;
+          hero.add(box);
+
+          const film = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.05, 0.68), brandMat);
+          film.position.set(-0.12, 0.38, 0.05);
+          hero.add(film);
+
+          const tofuCube = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.34, 0.44), whiteMat);
+          tofuCube.position.set(-0.12, 0.58, 0.05);
+          tofuCube.castShadow = true;
+          hero.add(tofuCube);
+          addPineTree(group, 0.78, -0.45, 0.8);
+          break;
+        }
+
+        case 'pouch_drink': {
+          // 漢田生技: 機能軟袋隨身飲＋營養晶凍
+          const pouch = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.94, 0.22), brandMat);
+          pouch.position.set(0, 0.47, 0);
+          pouch.castShadow = true;
+          hero.add(pouch);
+
+          const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.18, 12), whiteMat);
+          nozzle.position.set(0, 1.02, 0);
+          hero.add(nozzle);
+
+          const strip = new THREE.Mesh(new THREE.BoxGeometry(0.70, 0.28, 0.24), whiteMat);
+          strip.position.set(0, 0.52, 0);
+          hero.add(strip);
+          addPineTree(group, -0.80, 0.45, 0.8);
+          break;
+        }
+
+        case 'probiotic_capsule': {
+          // 生合: 專利 TWK10 益生菌膠囊＋發酵罐
+          const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.95, 16), metalMat);
+          tank.position.set(-0.28, 0.48, -0.10);
+          tank.castShadow = true;
+          hero.add(tank);
+
+          const capTop = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), brandMat);
+          capTop.position.set(0.45, 0.58, 0.20);
+          capTop.castShadow = true;
+          hero.add(capTop);
+
+          const capBot = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), whiteMat);
+          capBot.position.set(0.45, 0.32, 0.20);
+          hero.add(capBot);
+          animatedProps.push(capTop);
+          break;
+        }
+
+        case 'city_cafe': {
+          // 統一超: 巨型 CITY CAFE 咖啡杯＋7-11 旗艦店
+          const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.30, 0.92, 18), whiteMat);
+          cup.position.set(-0.18, 0.46, 0);
+          cup.castShadow = true;
+          hero.add(cup);
+
+          const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.34, 0.36, 18), brandMat);
+          sleeve.position.set(-0.18, 0.48, 0);
+          hero.add(sleeve);
+
+          const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.45, 0.12, 18), chocoMat);
+          lid.position.set(-0.18, 0.96, 0);
+          hero.add(lid);
+
+          const miniStore = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.48, 0.54), creamMat);
+          miniStore.position.set(0.55, 0.24, 0.25);
+          miniStore.castShadow = true;
+          hero.add(miniStore);
+          break;
+        }
+
+        case 'soft_serve': {
+          // 全家: Fami!ce 雙色霜淇淋＋藍綠門市
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.65, 16), goldMat);
+          cone.rotation.x = Math.PI;
+          cone.position.set(-0.16, 0.325, 0.05);
+          cone.castShadow = true;
+          hero.add(cone);
+
+          const swirl1 = new THREE.Mesh(new THREE.SphereGeometry(0.30, 14, 12), brandMat);
+          swirl1.position.set(-0.16, 0.72, 0.05);
+          hero.add(swirl1);
+
+          const swirl2 = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.42, 14), whiteMat);
+          swirl2.position.set(-0.16, 1.02, 0.05);
+          hero.add(swirl2);
+
+          const famiBox = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.48, 0.56), whiteMat);
+          famiBox.position.set(0.52, 0.24, -0.18);
+          famiBox.castShadow = true;
+          hero.add(famiBox);
+          const famiTop = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.10, 0.60), blueMat);
+          famiTop.position.set(0.52, 0.52, -0.18);
+          hero.add(famiTop);
+          break;
+        }
+
+        case 'rice_burger': {
+          // 安心: 摩斯漢堡經典米漢堡
+          const riceBot = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.46, 0.20, 18), creamMat);
+          riceBot.position.set(0, 0.10, 0);
+          riceBot.castShadow = true;
+          hero.add(riceBot);
+
+          const patty = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 0.14, 18), chocoMat);
+          patty.position.set(0, 0.27, 0);
+          hero.add(patty);
+
+          const lettuce = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.08, 18), greenStripeMat);
+          lettuce.position.set(0, 0.38, 0);
+          hero.add(lettuce);
+
+          const riceTop = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.48, 0.22, 18), creamMat);
+          riceTop.position.set(0, 0.53, 0);
+          riceTop.castShadow = true;
+          hero.add(riceTop);
+          addPineTree(group, -0.82, -0.45, 0.8);
+          break;
+        }
+
+        case 'buffet_crown': {
+          // 漢來美食: 海港自助餐皇冠＋雙層旗艦宴會廳
+          const hall = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.62, 0.82), whiteMat);
+          hall.position.set(0, 0.31, 0);
+          hall.castShadow = true;
+          hero.add(hall);
+
+          const trim = new THREE.Mesh(new THREE.BoxGeometry(1.10, 0.12, 0.87), brandMat);
+          trim.position.set(0, 0.66, 0);
+          hero.add(trim);
+
+          const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.26, 0.32, 8), goldMat);
+          crown.position.set(0, 0.92, 0);
+          crown.castShadow = true;
+          hero.add(crown);
+          animatedProps.push(crown);
+          break;
+        }
+
+        case 'whopper_burger': {
+          // 皇家美食: 漢堡王雙層火烤華堡塔
+          const bunBot = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.44, 0.18, 18), goldMat);
+          bunBot.position.set(0, 0.09, 0);
+          bunBot.castShadow = true;
+          hero.add(bunBot);
+
+          const meat1 = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 0.12, 18), chocoMat);
+          meat1.position.set(0, 0.24, 0);
+          hero.add(meat1);
+
+          const tomato = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.07, 18), redStripeMat);
+          tomato.position.set(0, 0.34, 0);
+          hero.add(tomato);
+
+          const lettuce = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 0.07, 18), greenStripeMat);
+          lettuce.position.set(0, 0.41, 0);
+          hero.add(lettuce);
+
+          const bunTop = new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), goldMat);
+          bunTop.position.set(0, 0.45, 0);
+          bunTop.castShadow = true;
+          hero.add(bunTop);
+          break;
+        }
+
+        case 'smart_sensor': {
+          // 金山電通: 冷鏈數位電子標籤＋智慧訊號塔
+          const base = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.46, 0.66), whiteMat);
+          base.position.set(0, 0.23, 0);
+          base.castShadow = true;
+          hero.add(base);
+
+          const screen = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.30, 0.06), winCoolMat);
+          screen.position.set(0, 0.24, 0.34);
+          hero.add(screen);
+
+          const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 0.65, 8), metalMat);
+          mast.position.set(0, 0.78, 0);
+          hero.add(mast);
+
+          const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), brandMat);
+          beacon.position.set(0, 1.15, 0);
+          hero.add(beacon);
+          animatedProps.push(beacon);
+          break;
+        }
+
+        case 'fish_oil': {
+          // 大研生醫: 德國頂級金黃魚油膠囊＋能量瓶
+          const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.85, 18), chocoMat);
+          bottle.position.set(-0.18, 0.425, 0);
+          bottle.castShadow = true;
+          hero.add(bottle);
+
+          const goldBand = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.34, 18), goldMat);
+          goldBand.position.set(-0.18, 0.44, 0);
+          hero.add(goldBand);
+
+          const capsule = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.32, 8, 14), goldMat);
+          capsule.position.set(0.52, 0.42, 0.24);
+          capsule.rotation.z = 0.6;
+          capsule.castShadow = true;
+          hero.add(capsule);
+          animatedProps.push(capsule);
+          break;
+        }
+
+        case 'choco_bar_ice': {
+          // 皇家可口: 曠世奇派脆皮巧克力雪糕＋甜筒
+          const stick = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.36, 0.04), creamMat);
+          stick.position.set(-0.16, 0.18, 0.05);
+          hero.add(stick);
+
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.68, 0.22), chocoMat);
+          bar.position.set(-0.16, 0.68, 0.05);
+          bar.castShadow = true;
+          hero.add(bar);
+
+          const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.16, 0.24), brandMat);
+          stripe.position.set(-0.16, 0.65, 0.05);
+          hero.add(stripe);
+
+          const cone = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.56, 14), goldMat);
+          cone.rotation.x = Math.PI;
+          cone.position.set(0.48, 0.28, 0.22);
+          hero.add(cone);
+
+          const scoop = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), whiteMat);
+          scoop.position.set(0.48, 0.62, 0.22);
+          hero.add(scoop);
+          break;
+        }
+
+        default: {
+          const box = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.8, 0.8), brandMat);
+          box.position.y = 0.4;
+          hero.add(box);
+        }
+      }
+
+      group.add(hero);
+      addStreetLamp(group, 0.74, 0.74);
+    }
+
+    // Build all 35 Hex Islands
+    ISLANDS.forEach(item => {
+      const pos = axialToWorld(item.q, item.r);
+      islandPositions.set(item.id, pos);
+      adjacency.set(item.id, []);
+
+      const group = new THREE.Group();
+      group.position.copy(pos);
+
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(HEX_R, HEX_R * 1.03, 0.22, 6), stoneTrimMat);
+      rim.position.y = 0.03;
+      rim.receiveShadow = true;
+      rim.castShadow = true;
+      group.add(rim);
+
+      const deckMat = new THREE.MeshStandardMaterial({ color: item.deckColor, roughness: 0.75 });
+      const deck = new THREE.Mesh(new THREE.CylinderGeometry(HEX_R * 0.93, HEX_R * 0.93, 0.24, 6), deckMat);
+      deck.position.y = 0.06;
+      deck.receiveShadow = true;
+      group.add(deck);
+
+      const ringGeo = new THREE.RingGeometry(HEX_R * 0.87, HEX_R * 0.92, 6);
+      const ringMesh = new THREE.Mesh(ringGeo, bridgeOrangeMat);
+      ringMesh.rotation.x = -Math.PI / 2;
+      ringMesh.rotation.z = Math.PI / 6;
+      ringMesh.position.y = 0.185;
+      group.add(ringMesh);
+
+      buildSignatureProductLandmark(group, item);
+
+      group.traverse(child => {
+        if (child.isMesh) {
+          child.userData.islandId = item.id;
+          pickableTargets.push(child);
+        }
+      });
+
+      scene.add(group);
+      islandMeshes.set(item.id, group);
+
+      const ripple = new THREE.Mesh(
+        new THREE.RingGeometry(HEX_R * 1.06, HEX_R * 1.11, 6),
+        new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+      );
+      ripple.rotation.x = -Math.PI / 2;
+      ripple.position.set(pos.x, -0.20, pos.z);
+      rippleGroup.add(ripple);
+
+      const box = new THREE.Box3().setFromObject(group);
+      const pill = document.createElement('div');
+      pill.className = 'island-pill';
+      pill.dataset.id = item.id;
+      pill.innerHTML = `
+        <span class="num">${item.num}</span>
+        <span>${item.name}</span>
+        <span class="ticker">${item.code}</span>
+        <span class="chg chg-flat" id="pill-chg-${item.id}">--</span>
+      `;
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectIsland(item.id);
+      });
+
+      const labelObj = new CSS2DObject(pill);
+      labelObj.position.set(0, box.max.y + 0.34, 0);
+      group.add(labelObj);
+      labelObjects.set(item.id, { obj: labelObj, el: pill });
+    });
+
+    // =========================================================
+    // 5. NEIGHBOR BRIDGES & ADJACENCY GRAPH
+    // =========================================================
+    const bridgeGroup = new THREE.Group();
+    scene.add(bridgeGroup);
+
+    for (let i = 0; i < ISLANDS.length; i++) {
+      for (let j = i + 1; j < ISLANDS.length; j++) {
+        const a = ISLANDS[i];
+        const b = ISLANDS[j];
+        if (hexDist(a, b) === 1) {
+          adjacency.get(a.id).push(b.id);
+          adjacency.get(b.id).push(a.id);
+
+          const pA = islandPositions.get(a.id);
+          const pB = islandPositions.get(b.id);
+          const mid = new THREE.Vector3().addVectors(pA, pB).multiplyScalar(0.5);
+          const dist = pA.distanceTo(pB);
+          const bridgeLen = dist - HEX_R * 1.62;
+          const angle = Math.atan2(pB.x - pA.x, pB.z - pA.z);
+
+          const bUnit = new THREE.Group();
+          bUnit.position.set(mid.x, 0.17, mid.z);
+          bUnit.rotation.y = angle;
+
+          const deck = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.08, bridgeLen), bridgeDeckMat);
+          deck.castShadow = true;
+          deck.receiveShadow = true;
+          bUnit.add(deck);
+
+          [-0.20, 0.20].forEach(rx => {
+            const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.13, bridgeLen + 0.08), bridgeOrangeMat);
+            rail.position.set(rx, 0.065, 0);
+            rail.castShadow = true;
+            bUnit.add(rail);
+          });
+
+          bridgeGroup.add(bUnit);
+        }
+      }
+    }
+
+    // =========================================================
+    // 6. 3D SUPPLY CHAIN FLOW ARCS & ANIMATED PACKETS
+    // =========================================================
+    const flowGroup = new THREE.Group();
+    scene.add(flowGroup);
+    const flowVisuals = new Map();
+
+    FLOWS.forEach((f, idx) => {
+      const p1 = islandPositions.get(f.from);
+      const p2 = islandPositions.get(f.to);
+      if (!p1 || !p2) return;
+
+      const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+      const dist = p1.distanceTo(p2);
+      mid.y = 1.65 + dist * 0.24 + (idx % 3) * 0.20;
+
+      const start = p1.clone().setY(0.95);
+      const end = p2.clone().setY(0.95);
+      const curve = new THREE.CatmullRomCurve3([start, mid, end]);
+
+      const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.04, 8, false);
+      const tubeMat = new THREE.MeshStandardMaterial({
+        color: f.color,
+        emissive: f.color,
+        emissiveIntensity: 0.22,
+        roughness: 0.35,
+        transparent: true,
+        opacity: 0.85
+      });
+      const tube = new THREE.Mesh(tubeGeo, tubeMat);
+      flowGroup.add(tube);
+
+      const bead = new THREE.Mesh(
+        new THREE.SphereGeometry(0.09, 10, 10),
+        new THREE.MeshBasicMaterial({ color: '#FFFFFF' })
+      );
+      flowGroup.add(bead);
+
+      flowVisuals.set(f.id, { flow: f, curve, tube, tubeMat, bead, phase: idx * 0.14 });
+    });
+
+    // =========================================================
+    // 7. CUTE CHIBI WALKERS ROAMING ACROSS BRIDGES
+    // =========================================================
+    const walkerGroup = new THREE.Group();
+    scene.add(walkerGroup);
+    const walkers = [];
+
+    const HAT_COLORS = ['#E86F2C', '#2A9D8F', '#3A86FF', '#E63946', '#F4A261', '#7209B7'];
+    const SHIRT_COLORS = ['#FFFFFF', '#FFF3D6', '#E3F2FD', '#FCE4EC', '#E8F5E9'];
+
+    function createChibiWalker(idx) {
+      const root = new THREE.Group();
+
+      const shadow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.17, 12),
+        new THREE.MeshBasicMaterial({ color: '#241C15', transparent: true, opacity: 0.18 })
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.y = 0.01;
+      root.add(shadow);
+
+      const bodyPivot = new THREE.Group();
+      root.add(bodyPivot);
+
+      const shirtMat = new THREE.MeshStandardMaterial({ color: SHIRT_COLORS[idx % SHIRT_COLORS.length], roughness: 0.6 });
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.115, 0.21, 10), shirtMat);
+      torso.position.y = 0.19;
+      torso.castShadow = true;
+      bodyPivot.add(torso);
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: '#FFE2C8', roughness: 0.55 });
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.148, 14, 12), skinMat);
+      head.position.y = 0.41;
+      head.castShadow = true;
+      bodyPivot.add(head);
+
+      const hatMat = new THREE.MeshStandardMaterial({ color: HAT_COLORS[idx % HAT_COLORS.length], roughness: 0.45 });
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.03, 14), hatMat);
+      brim.position.y = 0.51;
+      bodyPivot.add(brim);
+
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.14, 0.095, 14), hatMat);
+      crown.position.y = 0.56;
+      bodyPivot.add(crown);
+
+      const eyeMat = new THREE.MeshBasicMaterial({ color: '#241C15' });
+      [-0.048, 0.048].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.017, 6, 6), eyeMat);
+        eye.position.set(ex, 0.41, 0.135);
+        bodyPivot.add(eye);
+      });
+
+      const bag = new THREE.Mesh(
+        new THREE.BoxGeometry(0.095, 0.095, 0.075),
+        new THREE.MeshStandardMaterial({ color: '#E86F2C', roughness: 0.4 })
+      );
+      bag.position.set(0.14, 0.17, 0.04);
+      bodyPivot.add(bag);
+
+      walkerGroup.add(root);
+
+      const startIsland = ISLANDS[(idx * 2) % ISLANDS.length].id;
+      const neighbors = adjacency.get(startIsland);
+      const nextIsland = neighbors[0] || startIsland;
+
+      return {
+        root, bodyPivot, bag,
+        fromId: startIsland,
+        toId: nextIsland,
+        progress: (idx * 0.19) % 1,
+        speed: 0.22 + (idx % 4) * 0.035
+      };
+    }
+
+    for (let i = 0; i < 16; i++) {
+      walkers.push(createChibiWalker(i));
+    }
+
+    // =========================================================
+    // 8. REAL-TIME STOCK DATA (CNYES / 鉅亨網 35 檔同步) + 20s AUTO-REFRESH
+    // =========================================================
+    const liveQuotes = new Map();
+    ISLANDS.forEach(item => {
+      liveQuotes.set(item.id, {
+        price: item.fallbackPrice,
+        chgPct: 0.0,
+        high: (item.fallbackPrice * 1.01).toFixed(2),
+        low: (item.fallbackPrice * 0.99).toFixed(2),
+        vol: '--',
+        isLive: false
+      });
+    });
+
+    function appendLog(msg) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      document.getElementById('log-text').textContent = `[${ts}] ${msg}`;
+    }
+
+    async function fetchLiveQuotes() {
+      const symbols = ISLANDS.map(i => `TWS:${i.code}:STOCK`).join(',');
+      const url = `https://ws.api.cnyes.com/ws/api/v1/quote/quotes/${symbols}?t=${Date.now()}`;
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const rows = json?.data || [];
+        let updatedCount = 0;
+
+        rows.forEach(row => {
+          const codeMatch = (row['200010'] || (row['0'] || '').split(':')[1]);
+          const island = ISLANDS.find(i => i.code === codeMatch);
+          if (!island) return;
+
+          const price = Number(row['6'] ?? row['21']);
+          const prevClose = Number(row['21']);
+          const high = Number(row['12']);
+          const low = Number(row['13']);
+          const vol = Number(row['800001'] || row['200013'] || 0);
+
+          if (!Number.isNaN(price) && price > 0) {
+            const chgPct = row['56'] !== undefined && row['56'] !== null
+              ? Number(row['56'])
+              : (prevClose > 0 ? ((price - prevClose) / prevClose) * 100 : 0);
+
+            liveQuotes.set(island.id, {
+              price,
+              chgPct,
+              high: high > 0 ? high.toFixed(2) : price.toFixed(2),
+              low: low > 0 ? low.toFixed(2) : price.toFixed(2),
+              vol: vol > 0 ? `${Math.round(vol).toLocaleString()} 張` : '--',
+              isLive: true
+            });
+            updatedCount++;
+          }
+        });
+
+        if (updatedCount > 0) {
+          const timeStr = new Date().toTimeString().slice(0, 8);
+          document.getElementById('live-status-text').textContent = `鉅亨網 35 檔即時 · ${timeStr}`;
+          refreshAllQuoteUI();
+          const topMover = [...ISLANDS].sort((a, b) => Math.abs(liveQuotes.get(b.id).chgPct) - Math.abs(liveQuotes.get(a.id).chgPct))[0];
+          const mq = liveQuotes.get(topMover.id);
+          const sign = mq.chgPct > 0 ? '+' : '';
+          appendLog(`35 檔即時報價已同步 (${updatedCount} 檔) ｜ 焦點波動：${topMover.name}(${topMover.code}) ${mq.price.toFixed(2)} (${sign}${mq.chgPct.toFixed(2)}%)`);
+        } else {
+          throw new Error('Empty payload');
+        }
+      } catch (err) {
+        document.getElementById('live-status-text').textContent = '35 檔收盤基準 · 每20秒重試';
+        appendLog('目前顯示基準報價資料（非盤中或跨網域受限時自動維持最新收盤基準）。');
+      }
+    }
+
+    function refreshAllQuoteUI() {
+      ISLANDS.forEach(item => {
+        const q = liveQuotes.get(item.id);
+        const pillChg = document.getElementById(`pill-chg-${item.id}`);
+        if (pillChg && q) {
+          const sign = q.chgPct > 0 ? '+' : '';
+          pillChg.textContent = `${sign}${q.chgPct.toFixed(2)}%`;
+          pillChg.className = 'chg ' + (q.chgPct > 0 ? 'chg-up' : (q.chgPct < 0 ? 'chg-down' : 'chg-flat'));
+        }
+      });
+      renderSidebarList();
+      if (selectedIslandId) {
+        updateDetailDrawer(selectedIslandId);
+      }
+    }
+
+    // =========================================================
+    // 9. UI STATE, CAMERA FLY-TO & INTERACTIONS
+    // =========================================================
+    let selectedIslandId = 's1216';
+    let activeFlowId = null;
+    let activeCategory = 'all';
+    let searchKeyword = '';
+    let activeTab = 'islands';
+
+    let camGoalPos = null;
+    let camGoalTarget = null;
+
+    function flyToPoint(worldPos, offset = new THREE.Vector3(0.4, 5.8, 6.8)) {
+      camGoalTarget = worldPos.clone().add(new THREE.Vector3(0, 0.5, 0));
+      camGoalPos = worldPos.clone().add(offset);
+    }
+
+    function resetCamera() {
+      camGoalPos = defaultCamPos.clone();
+      camGoalTarget = defaultTarget.clone();
+    }
+
+    function updateDetailDrawer(id) {
+      const item = ISLANDS.find(i => i.id === id);
+      if (!item) return;
+      const q = liveQuotes.get(id);
+
+      document.getElementById('drawer-kicker').textContent = `NO. ${item.num} · ${item.category}`;
+      document.getElementById('drawer-title').textContent = `${item.name} (${item.code})`;
+      document.getElementById('drawer-product').textContent = `🏷️ 招牌代表：${item.signature}`;
+
+      const priceEl = document.getElementById('q-price');
+      const chgEl = document.getElementById('q-change');
+      const sign = q.chgPct > 0 ? '+' : '';
+      const color = q.chgPct > 0 ? 'var(--up)' : (q.chgPct < 0 ? 'var(--down)' : 'var(--text-sub)');
+
+      priceEl.textContent = q.price.toFixed(2);
+      priceEl.style.color = color;
+      chgEl.textContent = `${sign}${q.chgPct.toFixed(2)}%`;
+      chgEl.style.color = color;
+
+      document.getElementById('q-range').textContent = `${q.low} - ${q.high}`;
+      document.getElementById('q-vol').textContent = `量 ${q.vol}`;
+      document.getElementById('q-icon-name').textContent = item.iconLabel;
+      document.getElementById('q-cat-short').textContent = item.category;
+
+      document.getElementById('drawer-summary').textContent = item.summary;
+      document.getElementById('drawer-supply').innerHTML = `<strong>🌉 價值鏈傳導機制：</strong>${item.supplyNote}`;
+
+      const moatsEl = document.getElementById('drawer-moats');
+      moatsEl.innerHTML = item.moats.map(m => `
+        <div class="moat-card">
+          <div class="moat-top">
+            <span class="moat-title">${m.title}</span>
+            <span class="moat-tag">${m.tag}</span>
+          </div>
+          <div class="moat-desc">${m.desc}</div>
+        </div>
+      `).join('');
+
+      const relatedFlows = FLOWS.filter(f => f.from === id || f.to === id);
+      const flowsEl = document.getElementById('drawer-flows');
+      if (relatedFlows.length === 0) {
+        flowsEl.innerHTML = `<div style="font-size:11.5px; color:var(--text-muted);">透過相鄰六角空橋連接周邊食品聚落。</div>`;
+      } else {
+        flowsEl.innerHTML = relatedFlows.map(f => {
+          const fromName = ISLANDS.find(i => i.id === f.from)?.name;
+          const toName = ISLANDS.find(i => i.id === f.to)?.name;
+          return `
+            <button class="flow-chip-btn" data-flow="${f.id}">
+              <span>● ${f.id} ${fromName} → ${toName}</span>
+              <span style="color:var(--accent); font-size:10.5px;">${f.resource} ↗</span>
+            </button>
+          `;
+        }).join('');
+
+        flowsEl.querySelectorAll('.flow-chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => highlightFlow(btn.dataset.flow));
+        });
+      }
+    }
+
+    function selectIsland(id, fly = true) {
+      selectedIslandId = id;
+      activeFlowId = null;
+      const item = ISLANDS.find(i => i.id === id);
+      if (!item) return;
+
+      labelObjects.forEach((val, key) => {
+        val.el.classList.toggle('active', key === id);
+      });
+
+      flowVisuals.forEach(v => {
+        v.tubeMat.opacity = 0.82;
+        v.tubeMat.emissiveIntensity = 0.22;
+      });
+
+      updateDetailDrawer(id);
+      document.getElementById('detail-drawer').classList.remove('hidden');
+      renderSidebarList();
+
+      if (fly) {
+        const pos = islandPositions.get(id);
+        if (pos) flyToPoint(pos);
+      }
+
+      const q = liveQuotes.get(id);
+      appendLog(`聚焦浮島：${item.name}(${item.code}) ｜ 現價 ${q.price.toFixed(2)} ｜ 招牌：${item.signature}`);
+    }
+
+    function highlightFlow(flowId) {
+      activeFlowId = flowId;
+      const f = FLOWS.find(x => x.id === flowId);
+      if (!f) return;
+
+      flowVisuals.forEach((v, key) => {
+        const isTarget = key === flowId;
+        v.tubeMat.opacity = isTarget ? 1.0 : 0.14;
+        v.tubeMat.emissiveIntensity = isTarget ? 0.85 : 0.04;
+      });
+
+      labelObjects.forEach((val, key) => {
+        val.el.classList.toggle('active', key === f.from || key === f.to);
+      });
+
+      const p1 = islandPositions.get(f.from);
+      const p2 = islandPositions.get(f.to);
+      if (p1 && p2) {
+        const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+        flyToPoint(mid, new THREE.Vector3(0.5, 9.5, 11.2));
+      }
+
+      const fromName = ISLANDS.find(i => i.id === f.from)?.name;
+      const toName = ISLANDS.find(i => i.id === f.to)?.name;
+      appendLog(`價值鏈動線 [${f.id}] ${fromName} → ${toName}（${f.resource}）：${f.desc}`);
+      renderSidebarList();
+    }
+
+    function renderSidebarList() {
+      const listEl = document.getElementById('sidebar-list');
+      const kw = searchKeyword.trim().toLowerCase();
+
+      if (activeTab === 'islands') {
+        const filtered = ISLANDS.filter(item => {
+          const catOk = activeCategory === 'all' || item.category === activeCategory;
+          const kwOk = !kw ||
+            item.name.toLowerCase().includes(kw) ||
+            item.code.includes(kw) ||
+            item.signature.toLowerCase().includes(kw) ||
+            item.iconLabel.toLowerCase().includes(kw) ||
+            item.summary.toLowerCase().includes(kw);
+          return catOk && kwOk;
+        });
+
+        listEl.innerHTML = filtered.map(item => {
+          const q = liveQuotes.get(item.id);
+          const sign = q.chgPct > 0 ? '+' : '';
+          const chgColor = q.chgPct > 0 ? 'var(--up)' : (q.chgPct < 0 ? 'var(--down)' : 'var(--text-muted)');
+          return `
+            <div class="list-item ${selectedIslandId === item.id ? 'active' : ''}" data-id="${item.id}">
+              <div class="item-left">
+                <span class="item-num">${item.num}</span>
+                <div style="min-width:0;">
+                  <div class="item-name">${item.name} <span style="font-size:10.5px; color:var(--text-muted); font-weight:700;">${item.code}</span></div>
+                  <div class="item-meta">${item.signature}</div>
+                </div>
+              </div>
+              <div class="item-right">
+                <div class="item-price" style="color:${chgColor}">${q.price.toFixed(2)}</div>
+                <div class="item-chg" style="color:${chgColor}">${sign}${q.chgPct.toFixed(2)}%</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.list-item').forEach(el => {
+          el.addEventListener('click', () => selectIsland(el.dataset.id));
+        });
+      } else {
+        const filteredFlows = FLOWS.filter(f => {
+          if (!kw) return true;
+          const fromName = ISLANDS.find(i => i.id === f.from)?.name || '';
+          const toName = ISLANDS.find(i => i.id === f.to)?.name || '';
+          return f.title.toLowerCase().includes(kw) ||
+            f.resource.toLowerCase().includes(kw) ||
+            fromName.includes(kw) || toName.includes(kw);
+        });
+
+        listEl.innerHTML = filteredFlows.map(f => {
+          const fromName = ISLANDS.find(i => i.id === f.from)?.name;
+          const toName = ISLANDS.find(i => i.id === f.to)?.name;
+          return `
+            <div class="list-item ${activeFlowId === f.id ? 'active' : ''}" data-flow="${f.id}">
+              <div class="item-left">
+                <span class="item-num" style="color:${f.color}">${f.id}</span>
+                <div style="min-width:0;">
+                  <div class="item-name">${fromName} → ${toName}</div>
+                  <div class="item-meta">${f.resource}</div>
+                </div>
+              </div>
+              <div class="item-right">
+                <span style="font-size:11px; font-weight:800; color:var(--accent);">檢視 ↗</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.list-item').forEach(el => {
+          el.addEventListener('click', () => highlightFlow(el.dataset.flow));
+        });
+      }
+    }
+
+    // Raycast click on 3D islands
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      downPos = { x: e.clientX, y: e.clientY };
+      camGoalPos = null;
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (dist > 5) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(pickableTargets, false);
+      if (hits.length > 0) {
+        const hitId = hits[0].object.userData.islandId;
+        if (hitId) selectIsland(hitId);
+      }
+    });
+
+    // HUD Event Bindings
+    document.querySelectorAll('#time-controls .tool-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#time-controls .tool-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setTimeOfDay(btn.dataset.time);
+      });
+    });
+
+    document.getElementById('toggle-labels').addEventListener('click', (e) => {
+      e.currentTarget.classList.toggle('dark-active');
+      labelContainer.style.display = e.currentTarget.classList.contains('dark-active') ? 'block' : 'none';
+    });
+
+    document.getElementById('toggle-flows').addEventListener('click', (e) => {
+      e.currentTarget.classList.toggle('dark-active');
+      flowGroup.visible = e.currentTarget.classList.contains('dark-active');
+    });
+
+    document.getElementById('toggle-walkers').addEventListener('click', (e) => {
+      e.currentTarget.classList.toggle('dark-active');
+      walkerGroup.visible = e.currentTarget.classList.contains('dark-active');
+    });
+
+    document.getElementById('btn-reset-cam').addEventListener('click', resetCamera);
+    document.getElementById('drawer-close').addEventListener('click', () => {
+      document.getElementById('detail-drawer').classList.add('hidden');
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchKeyword = e.target.value;
+      renderSidebarList();
+    });
+
+    document.querySelectorAll('#cat-pills .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cat-pills .cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderSidebarList();
+      });
+    });
+
+    document.getElementById('tab-islands').addEventListener('click', () => {
+      activeTab = 'islands';
+      document.getElementById('tab-islands').classList.add('active');
+      document.getElementById('tab-flows').classList.remove('active');
+      renderSidebarList();
+    });
+
+    document.getElementById('tab-flows').addEventListener('click', () => {
+      activeTab = 'flows';
+      document.getElementById('tab-flows').classList.add('active');
+      document.getElementById('tab-islands').classList.remove('active');
+      renderSidebarList();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') resetCamera();
+    });
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      labelRenderer.setSize(w, h);
+    });
+
+    // =========================================================
+    // 10. ANIMATION LOOP & INIT
+    // =========================================================
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      if (camGoalPos && camGoalTarget) {
+        camera.position.lerp(camGoalPos, 0.075);
+        controls.target.lerp(camGoalTarget, 0.085);
+        if (camera.position.distanceTo(camGoalPos) < 0.05) {
+          camGoalPos = null;
+          camGoalTarget = null;
+        }
+      }
+
+      islandMeshes.forEach((grp, id) => {
+        const targetY = (id === selectedIslandId) ? Math.sin(elapsed * 3.0) * 0.05 + 0.06 : 0;
+        grp.position.y += (targetY - grp.position.y) * 0.1;
+      });
+
+      // Gentle rotation on special hero props (windmill blades, crowns, capsules)
+      animatedProps.forEach((obj, idx) => {
+        obj.rotation.y += dt * (idx % 2 === 0 ? 0.65 : -0.55);
+      });
+
+      flowVisuals.forEach(v => {
+        v.phase = (v.phase + dt * 0.28) % 1;
+        const pt = v.curve.getPointAt(v.phase);
+        v.bead.position.copy(pt);
+      });
+
+      walkers.forEach((w, idx) => {
+        w.progress += dt * w.speed;
+        if (w.progress >= 1) {
+          w.progress = 0;
+          const prev = w.fromId;
+          w.fromId = w.toId;
+          const opts = adjacency.get(w.fromId) || [];
+          const filtered = opts.filter(id => id !== prev);
+          const pool = filtered.length > 0 ? filtered : opts;
+          w.toId = pool[Math.floor(Math.random() * pool.length)] || w.fromId;
+        }
+
+        const pStart = islandPositions.get(w.fromId);
+        const pEnd = islandPositions.get(w.toId);
+        if (pStart && pEnd) {
+          const pos = new THREE.Vector3().lerpVectors(pStart, pEnd, w.progress);
+          w.root.position.set(pos.x, 0.21, pos.z);
+          const dir = new THREE.Vector3().subVectors(pEnd, pStart);
+          if (dir.lengthSq() > 0.001) {
+            w.root.rotation.y = Math.atan2(dir.x, dir.z);
+          }
+          w.bodyPivot.position.y = Math.abs(Math.sin(elapsed * 9 + idx)) * 0.035;
+          w.bodyPivot.rotation.z = Math.sin(elapsed * 9 + idx) * 0.06;
+          w.bag.rotation.x = Math.sin(elapsed * 9 + idx) * 0.25;
+        }
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+    }
+
+    setTimeOfDay('day');
+    selectIsland('s1216', false);
+    animate();
+    fetchLiveQuotes();
+    setInterval(fetchLiveQuotes, 20000);
+  </script>
+</body>
+</html>
