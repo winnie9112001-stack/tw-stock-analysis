@@ -2901,20 +2901,26 @@
     window.toggleRightSidebar = function() {
       const sb = document.getElementById('right-sidebar');
       const btn = document.getElementById('sidebar-toggle-btn');
+      const cc = document.getElementById('canvas-container');
+      const lbl = document.getElementById('labels');
       if (!sb || !btn) return;
       const isCollapsed = sb.dataset.collapsed === '1';
       if (isCollapsed) {
         sb.style.display = '';
         sb.dataset.collapsed = '0';
+        if (cc) cc.style.right = '332px';
+        if (lbl) lbl.style.right = '332px';
         btn.style.right = sb.offsetWidth + 'px';
         btn.innerText = '▶';
       } else {
         sb.style.display = 'none';
         sb.dataset.collapsed = '1';
+        if (cc) cc.style.right = '0px';
+        if (lbl) lbl.style.right = '0px';
         btn.style.right = '0px';
         btn.innerText = '◀';
       }
-      setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
     };
 
     window.runShockSim = function(type) {
