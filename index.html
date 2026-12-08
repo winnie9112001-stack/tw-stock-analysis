@@ -164,65 +164,98 @@
   <!-- 主內容區 -->
   <main class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-6 flex-1 flex flex-col gap-4 sm:gap-6 w-full overflow-x-hidden">
 
-    <!-- 快捷分類膠囊分頁選單 (手機端單排橫向滑動不佔螢幕；電腦端 6x2 格整齊排列) -->
-    <nav id="quick-section-nav" class="sticky top-1 sm:top-2 z-40 bg-sky-50/95 backdrop-blur-md border border-sky-200/90 rounded-2xl p-1.5 sm:p-2.5 shadow-md">
-      <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2 text-xs">
-        <button onclick="jumpToSection('sec-chart', this)" class="nav-pill-btn shrink-0 whitespace-nowrap sm:col-span-2 lg:col-span-2 flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white">
+    <!-- 頂部大分類下拉選單導覽列 (類似大學官網橫幅風格) -->
+    <nav id="quick-section-nav" class="sticky top-1 sm:top-2 z-40 bg-gradient-to-r from-sky-700 via-blue-700 to-sky-700 text-white rounded-2xl shadow-md border border-sky-600/60">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start px-2 sm:px-4 text-xs sm:text-sm font-semibold">
+
+        <!-- 1. 即時看盤 (直接切換) -->
+        <button onclick="jumpToSection('sec-chart', this)" data-nav-group="sec-chart" class="nav-pill-btn nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1.5 cursor-pointer bg-amber-400 text-slate-900 font-bold">
           <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i>
-          <span>即時走勢與投資診斷</span>
+          <span>即時看盤</span>
         </button>
-        <button onclick="jumpToSection('sec-supplychain', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="workflow" class="w-4 h-4 shrink-0 text-blue-600"></i>
-          <span>五環產業鏈透視</span>
+
+        <!-- 2. 產業與供應鏈 (下拉) -->
+        <div class="relative group">
+          <button type="button" data-nav-group="chain" class="nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1 cursor-pointer">
+            <span>產業與供應鏈</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full w-56 bg-white text-slate-700 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
+            <button onclick="jumpToSection('sec-supplychain', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="workflow" class="w-4 h-4 text-blue-600"></i> 五環產業鏈透視
+            </button>
+            <button onclick="jumpToSection('sec-island-map', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="hexagon" class="w-4 h-4 text-orange-500"></i> 3D 浮島供應鏈
+            </button>
+            <button onclick="jumpToSection('sec-market-layout', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="globe-2" class="w-4 h-4 text-cyan-600"></i> 內外銷與海外布局
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 財務與估值 (下拉) -->
+        <div class="relative group">
+          <button type="button" data-nav-group="finance" class="nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1 cursor-pointer">
+            <span>財務與估值</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full w-56 bg-white text-slate-700 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
+            <button onclick="jumpToSection('sec-financials', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="table-2" class="w-4 h-4 text-emerald-600"></i> 35 檔財務速查
+            </button>
+            <button onclick="jumpToSection('sec-peers', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="radar" class="w-4 h-4 text-indigo-600"></i> 同業比較矩陣
+            </button>
+            <button onclick="jumpToSection('sec-eps', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="calculator" class="w-4 h-4 text-violet-600"></i> EPS 組成與對比
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. 營運與護城河 (下拉) -->
+        <div class="relative group">
+          <button type="button" data-nav-group="moat" class="nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1 cursor-pointer">
+            <span>營運與護城河</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full w-56 bg-white text-slate-700 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
+            <button onclick="jumpToSection('sec-dimensions', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="scissors" class="w-4 h-4 text-amber-600"></i> 剪刀差與匯率 KPI
+            </button>
+            <button onclick="jumpToSection('sec-pillars', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="shield-check" class="w-4 h-4 text-teal-600"></i> 三大護城河指標
+            </button>
+            <button onclick="jumpToSection('sec-factors', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="cloud-lightning" class="w-4 h-4 text-orange-500"></i> 股價變動影響因子
+            </button>
+            <button onclick="jumpToSection('sec-quality', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="award" class="w-4 h-4 text-teal-600"></i> 轉嫁·存貨·填息
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. 新聞與研究 (下拉) -->
+        <div class="relative group">
+          <button type="button" data-nav-group="research" class="nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1 cursor-pointer">
+            <span>新聞與研究</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+          </button>
+          <div class="hidden group-hover:block absolute left-0 top-full w-52 bg-white text-slate-700 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
+            <button onclick="jumpToSection('sec-news', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="newspaper" class="w-4 h-4 text-slate-600"></i> 食品焦點新聞
+            </button>
+            <button onclick="jumpToSection('sec-papers', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-fuchsia-600"></i> 學術論文參考
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. 全部總覽 (直接切換) -->
+        <button onclick="jumpToSection('ALL', this)" data-nav-group="ALL" class="nav-pill-btn nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1.5 cursor-pointer ml-auto">
+          <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+          <span>全部總覽</span>
         </button>
-        <button onclick="jumpToSection('sec-island-map', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="hexagon" class="w-4 h-4 shrink-0 text-orange-500"></i>
-          <span>3D 浮島供應鏈</span>
-        </button>
-        <button onclick="jumpToSection('sec-financials', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="table-2" class="w-4 h-4 shrink-0 text-emerald-600"></i>
-          <span>35 檔財務速查</span>
-        </button>
-        <button onclick="jumpToSection('sec-peers', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="radar" class="w-4 h-4 shrink-0 text-indigo-600"></i>
-          <span>同業比較矩陣</span>
-        </button>
-        <button onclick="jumpToSection('sec-dimensions', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="scissors" class="w-4 h-4 shrink-0 text-amber-600"></i>
-          <span>剪刀差與匯率 KPI</span>
-        </button>
-        <button onclick="jumpToSection('sec-pillars', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-teal-600"></i>
-          <span>三大護城河指標</span>
-        </button>
-        <button onclick="jumpToSection('sec-factors', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="cloud-lightning" class="w-4 h-4 shrink-0 text-orange-500"></i>
-          <span>股價變動影響因子</span>
-        </button>
-        <button onclick="jumpToSection('sec-eps', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="calculator" class="w-4 h-4 shrink-0 text-violet-600"></i>
-          <span>EPS 組成與對比</span>
-        </button>
-        <button onclick="jumpToSection('sec-market-layout', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="globe-2" class="w-4 h-4 shrink-0 text-cyan-600"></i>
-          <span>內外銷與海外布局</span>
-        </button>
-        <button onclick="jumpToSection('sec-quality', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="award" class="w-4 h-4 shrink-0 text-teal-600"></i>
-          <span>轉嫁·存貨·填息</span>
-        </button>
-        <button onclick="jumpToSection('sec-papers', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0 text-fuchsia-600"></i>
-          <span>學術論文參考</span>
-        </button>
-        <button onclick="jumpToSection('sec-news', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer">
-          <i data-lucide="newspaper" class="w-4 h-4 shrink-0 text-slate-600"></i>
-          <span>食品焦點新聞</span>
-        </button>
-        <button onclick="jumpToSection('ALL', this)" class="nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-600 bg-white/70 border border-slate-200 hover:bg-white transition-all cursor-pointer">
-          <i data-lucide="layout-grid" class="w-4 h-4 shrink-0 text-slate-500"></i>
-          <span>全部展開總覽</span>
-        </button>
+
       </div>
     </nav>
 
@@ -13078,18 +13111,16 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (!btnEl) return;
-      document.querySelectorAll('.nav-pill-btn').forEach(btn => {
-        const isHome = btn.getAttribute('onclick')?.includes("'sec-chart'");
-        const isAll = btn.getAttribute('onclick')?.includes("'ALL'");
-        const spanCls = isHome ? 'col-span-2 sm:col-span-2 lg:col-span-2 ' : '';
-        if (isAll) {
-          btn.className = 'nav-pill-btn shrink-0 whitespace-nowrap flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl font-semibold text-slate-600 bg-white/70 border border-slate-200 hover:bg-white transition-all cursor-pointer';
-        } else {
-          btn.className = `nav-pill-btn ${spanCls}flex items-center justify-center sm:justify-start gap-2 px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-white hover:shadow-2xs transition-all cursor-pointer`;
-        }
+      document.querySelectorAll('.nav-top-item').forEach(el => {
+        el.classList.remove('bg-amber-400', 'text-slate-900', 'font-bold');
       });
-      const activeSpan = secId === 'sec-chart' ? 'col-span-2 sm:col-span-2 lg:col-span-2 ' : '';
-      btnEl.className = `nav-pill-btn ${activeSpan}flex items-center justify-center ${secId === 'sec-chart' ? '' : 'sm:justify-start '}gap-2 px-3 py-2 rounded-xl font-bold bg-sky-600 text-white shadow-sm transition-all cursor-pointer [&>svg]:text-white`;
+      const groupWrap = btnEl.closest('.group');
+      if (groupWrap) {
+        const topBtn = groupWrap.querySelector('.nav-top-item');
+        if (topBtn) topBtn.classList.add('bg-amber-400', 'text-slate-900', 'font-bold');
+      } else if (btnEl.classList.contains('nav-top-item')) {
+        btnEl.classList.add('bg-amber-400', 'text-slate-900', 'font-bold');
+      }
     }
 
     // 雙重保險保證在網頁加載時即刻繪製，絕不等待手動觸發
