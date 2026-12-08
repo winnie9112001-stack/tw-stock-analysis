@@ -585,8 +585,16 @@
     </div>
   </div>
 
-  <!-- Top-Right Overview Reset -->
-  <div class="canvas-top-right">
+  <!-- Top-Right Overview Reset & Shock Simulator -->
+  <div class="canvas-top-right" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; justify-content:flex-end; max-width:540px;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:4px; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); padding:4px 6px; border-radius:12px; border:1px solid #cbd5e1; box-shadow:0 4px 12px rgba(15,23,42,0.08); font-size:11px;">
+      <span style="font-weight:800; color:#b45309; margin-right:2px;">⚡ 供應鏈衝擊模擬:</span>
+      <button onclick="runShockSim('grain')" style="padding:3px 7px; border-radius:7px; border:1px solid #fde68a; background:#fef3c7; color:#92400e; font-weight:700; cursor:pointer;">🌾 黃小玉大漲</button>
+      <button onclick="runShockSim('freight')" style="padding:3px 7px; border-radius:7px; border:1px solid #bae6fd; background:#e0f2fe; color:#075985; font-weight:700; cursor:pointer;">🚢 海運飆漲</button>
+      <button onclick="runShockSim('meat')" style="padding:3px 7px; border-radius:7px; border:1px solid #fecdd3; background:#ffe4e6; color:#9f1239; font-weight:700; cursor:pointer;">🐔 肉價大漲</button>
+      <button onclick="runShockSim('summer')" style="padding:3px 7px; border-radius:7px; border:1px solid #bbf7d0; background:#dcfce7; color:#166534; font-weight:700; cursor:pointer;">☀️ 酷暑旺季</button>
+      <button onclick="runShockSim('reset')" style="padding:3px 7px; border-radius:7px; border:1px solid #e2e8f0; background:#f8fafc; color:#475569; font-weight:700; cursor:pointer;">↺ 恢復</button>
+    </div>
     <button class="reset-cam-btn" id="btn-reset-cam">↗ 全景鳥瞰 (Esc)</button>
   </div>
 
@@ -2866,6 +2874,53 @@
     animate();
     fetchLiveQuotes();
     setInterval(fetchLiveQuotes, 20000);
+  </script>
+  <script>
+    window.runShockSim = function(type) {
+      const scenarios = {
+        grain: {
+          msg: '🌾【黃小玉大漲 +15% 模擬】🔴 成本承壓：1232 大統益、1225 福懋油、1229 聯華、1210 大成、1215 卜蜂 ｜ 🟢 轉嫁較強：1216 統一、2912 統一超',
+          pressured: ['1232', '1225', '1229', '1210', '1215', '1218', '1220'],
+          benefited: ['1216', '2912', '5903']
+        },
+        freight: {
+          msg: '🚢【海運運費飆漲模擬】🔴 進口/外銷承壓：1264 德麥、1702 南僑、1256 鮮活果汁-KY、1232 大統益 ｜ 🟢 內需為主受影響小：1231 聯華食、2912 統一超',
+          pressured: ['1264', '1702', '1256', '1232', '1229', '1225'],
+          benefited: ['1231', '2912', '5903', '1259']
+        },
+        meat: {
+          msg: '🐔【禽流感/國內肉價大漲模擬】🟢 肉品報價受惠：1210 大成、1215 卜蜂 ｜ 🔴 餐飲/鮮食成本上升：1259 安心、2723 美食-KY、1231 聯華食',
+          pressured: ['1259', '2723', '1231', '1268'],
+          benefited: ['1210', '1215']
+        },
+        summer: {
+          msg: '☀️【極端酷暑飲料旺季模擬】🟢 銷量爆發受惠：1216 統一、1234 黑松、1213 大飲、1217 愛之味、1218 泰山、1256 鮮活果汁-KY、2912 統一超、5903 全家',
+          pressured: [],
+          benefited: ['1216', '1234', '1213', '1217', '1218', '1256', '2912', '5903']
+        },
+        reset: {
+          msg: '✅ 已恢復即時盤面模式（點擊任一浮島可查看即時報價與供應鏈連動）',
+          pressured: [],
+          benefited: []
+        }
+      };
+      const sc = scenarios[type] || scenarios.reset;
+      const logEl = document.getElementById('log-text');
+      if (logEl) logEl.innerText = sc.msg;
+
+      document.querySelectorAll('[data-code]').forEach(el => {
+        const c = el.getAttribute('data-code');
+        el.style.outline = '';
+        el.style.backgroundColor = '';
+        if (sc.benefited.includes(c)) {
+          el.style.outline = '2px solid #16a34a';
+          el.style.backgroundColor = '#f0fdf4';
+        } else if (sc.pressured.includes(c)) {
+          el.style.outline = '2px solid #dc2626';
+          el.style.backgroundColor = '#fef2f2';
+        }
+      });
+    };
   </script>
 </body>
 </html>
