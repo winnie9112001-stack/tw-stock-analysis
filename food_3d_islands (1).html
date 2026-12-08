@@ -543,12 +543,17 @@
       #canvas-container, #labels { right: 0 !important; }
       #right-sidebar { top: 0 !important; bottom: 0 !important; height: 100vh !important; width: 82vw !important; max-width: 320px !important; z-index: 60 !important; }
       #sidebar-toggle-btn { top: 50% !important; right: 0 !important; transform: translateY(-50%) !important; z-index: 65 !important; }
-      .canvas-top-left { top: 6px !important; left: 6px !important; transform: scale(0.72) !important; transform-origin: top left !important; max-width: 94vw !important; }
-      .canvas-top-right { top: auto !important; bottom: 52px !important; left: 6px !important; right: 6px !important; max-width: 96vw !important; flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; gap: 4px !important; }
-      .canvas-top-right > div { flex-wrap: nowrap !important; white-space: nowrap !important; padding: 3px 6px !important; }
-      .canvas-top-right button { padding: 3px 7px !important; font-size: 11px !important; white-space: nowrap !important; }
+      .canvas-top-left { top: 6px !important; left: 6px !important; right: 6px !important; width: calc(100vw - 12px) !important; max-width: calc(100vw - 12px) !important; transform: none !important; display: flex !important; flex-wrap: wrap !important; gap: 5px !important; align-items: center !important; }
+      .canvas-top-left > *:nth-child(1) { flex: 1 1 56% !important; min-width: 0 !important; padding: 6px 8px !important; }
+      .canvas-top-left > *:nth-child(2) { order: 3 !important; font-size: 10px !important; padding: 3px 8px !important; }
+      .canvas-top-left > *:nth-child(3) { order: 2 !important; display: grid !important; grid-template-columns: repeat(2, auto) !important; gap: 3px !important; padding: 4px !important; }
+      .canvas-top-left > *:nth-child(4) { order: 4 !important; display: flex !important; gap: 3px !important; padding: 3px 5px !important; }
+      .canvas-top-left button { font-size: 10px !important; padding: 3px 6px !important; }
+      .canvas-top-right { top: auto !important; bottom: 44px !important; left: 6px !important; right: 6px !important; max-width: calc(100vw - 12px) !important; flex-wrap: wrap !important; overflow-x: visible !important; justify-content: center !important; gap: 4px !important; }
+      .canvas-top-right > div { flex-wrap: wrap !important; justify-content: center !important; white-space: normal !important; padding: 4px 6px !important; gap: 4px !important; }
+      .canvas-top-right button { padding: 3px 7px !important; font-size: 10.5px !important; white-space: nowrap !important; }
       .market-log { bottom: 6px !important; font-size: 10px !important; padding: 5px 10px !important; max-width: 94vw !important; }
-      .detail-drawer { width: 92vw !important; max-width: 360px !important; left: 4vw !important; bottom: 96px !important; max-height: 50vh !important; }
+      .detail-drawer { width: 92vw !important; max-width: 360px !important; left: 4vw !important; bottom: 112px !important; max-height: 46vh !important; }
     }
   </style>
   <script type="importmap">
