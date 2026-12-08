@@ -555,18 +555,6 @@
         "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
       }
     }
-    // 手機版預設收合右側清單，讓 3D 畫面完整呈現
-    if (window.innerWidth <= 768) {
-      window.addEventListener('DOMContentLoaded', () => {
-        const sb = document.getElementById('right-sidebar');
-        const btn = document.getElementById('sidebar-toggle-btn');
-        if (sb && btn) {
-          sb.style.display = 'none';
-          sb.dataset.collapsed = '1';
-          btn.innerText = '◀';
-        }
-      });
-    }
   </script>
 </head>
 <body>
@@ -2943,18 +2931,6 @@
     animate();
     fetchLiveQuotes();
     setInterval(fetchLiveQuotes, 20000);
-    // 手機版預設收合右側清單，讓 3D 畫面完整呈現
-    if (window.innerWidth <= 768) {
-      window.addEventListener('DOMContentLoaded', () => {
-        const sb = document.getElementById('right-sidebar');
-        const btn = document.getElementById('sidebar-toggle-btn');
-        if (sb && btn) {
-          sb.style.display = 'none';
-          sb.dataset.collapsed = '1';
-          btn.innerText = '◀';
-        }
-      });
-    }
   </script>
   <script>
     window.toggleRightSidebar = function() {
