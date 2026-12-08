@@ -10431,6 +10431,12 @@
       // 預設只顯示「即時走勢與預測」分頁，避免畫面過長
       const firstPill = document.querySelector('#quick-section-nav .nav-pill-btn');
       jumpToSection('sec-chart', firstPill);
+
+      // 若從 3D 立體浮島視窗帶 ?code=XXXX 跳轉過來，自動切換至該個股
+      const urlCode = new URLSearchParams(window.location.search).get('code');
+      if (urlCode && FULL_FOOD_DATABASE[urlCode]) {
+        changeCompany(urlCode);
+      }
       setTimeout(() => {
         if (chartInstance) {
           chartInstance.resize();
