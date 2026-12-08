@@ -2826,6 +2826,20 @@
         grp.position.y += (targetY - grp.position.y) * 0.1;
       });
 
+      if (window._shockWeatherItems) {
+        window._shockWeatherItems.forEach(item => {
+          if (item.type === 'sun') {
+            item.halo.rotation.z += dt * 1.4;
+            item.mesh.position.y = 5.6 + Math.sin(elapsed * 2.5) * 0.18;
+          } else if (item.type === 'rain') {
+            item.drops.forEach(d => {
+              d.position.y -= dt * 5.2;
+              if (d.position.y < 1.0) d.position.y = 5.0 + Math.random() * 0.8;
+            });
+          }
+        });
+      }
+
       // Gentle rotation on special hero props (windmill blades, crowns, capsules)
       animatedProps.forEach((obj, idx) => {
         obj.rotation.y += dt * (idx % 2 === 0 ? 0.65 : -0.55);
@@ -2920,6 +2934,56 @@
           el.style.backgroundColor = '#fef2f2';
         }
       });
+
+      // 3D 浮島天氣特效：受惠股出太陽、承壓股下烏雲暴雨
+      window._shockWeatherItems = [];
+      if (typeof islandMeshes !== 'undefined' && typeof THREE !== 'undefined') {
+        islandMeshes.forEach((grp, id) => {
+          const oldW = grp.getObjectByName('shockWeatherGroup');
+          if (oldW) grp.remove(oldW);
+
+          const isSun = sc.benefited.includes(id);
+          const isRain = sc.pressured.includes(id);
+          if (!isSun && !isRain) return;
+
+          const wGrp = new THREE.Group();
+          wGrp.name = 'shockWeatherGroup';
+
+          if (isSun) {
+            const sunGrp = new THREE.Group();
+            sunGrp.position.set(0, 5.6, 0);
+            const core = new THREE.Mesh(
+              new THREE.SphereGeometry(0.75, 16, 16),
+              new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+            );
+            const halo = new THREE.Mesh(
+              new THREE.TorusGeometry(1.15, 0.11, 8, 24),
+              new THREE.MeshBasicMaterial({ color: 0xf59e0b })
+            );
+            sunGrp.add(core, halo);
+            wGrp.add(sunGrp);
+            window._shockWeatherItems.push({ type: 'sun', mesh: sunGrp, halo });
+          } else if (isRain) {
+            const cloudMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 });
+            [[-0.7, 5.5, 0, 0.72], [0.1, 5.75, 0.1, 0.9], [0.85, 5.45, -0.1, 0.68]].forEach(([x, y, z, r]) => {
+              const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), cloudMat);
+              puff.position.set(x, y, z);
+              wGrp.add(puff);
+            });
+            const dropMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+            const dropGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.48, 6);
+            const drops = [];
+            for (let i = 0; i < 16; i++) {
+              const drop = new THREE.Mesh(dropGeo, dropMat);
+              drop.position.set((Math.random() - 0.5) * 2.2, 1.2 + Math.random() * 4.0, (Math.random() - 0.5) * 1.6);
+              wGrp.add(drop);
+              drops.push(drop);
+            }
+            window._shockWeatherItems.push({ type: 'rain', drops });
+          }
+          grp.add(wGrp);
+        });
+      }
     };
   </script>
 </body>
