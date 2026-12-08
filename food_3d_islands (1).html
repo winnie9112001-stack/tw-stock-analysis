@@ -539,13 +539,15 @@
       .detail-drawer { width: calc(100vw - 32px); bottom: calc(42vh + 10px); max-height: 45vh; }
       .market-log { display: none; }
     }
-    @media (max-width: 768px) {
+    @media (max-width: 960px), (max-height: 520px) {
       #canvas-container, #labels { right: 0 !important; }
       #right-sidebar { width: 85vw !important; max-width: 332px !important; z-index: 50 !important; }
-      #sidebar-toggle-btn { top: auto !important; bottom: 86px !important; right: 0 !important; transform: none !important; z-index: 55 !important; }
-      .canvas-top-right { max-width: 94vw !important; top: auto !important; bottom: 72px !important; right: 8px !important; left: 8px !important; justify-content: center !important; }
-      .market-log { bottom: 8px !important; font-size: 11px !important; padding: 8px 12px !important; max-width: 94vw !important; }
-      .detail-drawer { width: 92vw !important; max-width: 360px !important; left: 4vw !important; bottom: 76px !important; max-height: 62vh !important; }
+      #sidebar-toggle-btn { top: 50% !important; right: 0 !important; transform: translateY(-50%) !important; z-index: 55 !important; }
+      .canvas-top-left { transform: scale(0.78); transform-origin: top left; max-width: 62vw !important; }
+      .canvas-top-right { top: 8px !important; right: 8px !important; left: auto !important; bottom: auto !important; max-width: 48vw !important; flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; }
+      .canvas-top-right > div { flex-wrap: nowrap !important; white-space: nowrap !important; }
+      .market-log { bottom: 6px !important; font-size: 10.5px !important; padding: 6px 10px !important; max-width: 92vw !important; }
+      .detail-drawer { width: 92vw !important; max-width: 360px !important; left: 4vw !important; bottom: 56px !important; max-height: 55vh !important; }
     }
   </style>
   <script type="importmap">
