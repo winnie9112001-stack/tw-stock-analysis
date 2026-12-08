@@ -628,6 +628,11 @@
 
       <div class="section-caption">上下游價值鏈連動</div>
       <div id="drawer-flows" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+      <a id="drawer-dashboard-link" href="./taiwan_food_realtime_dashboard_4.html?code=1216" target="_blank" rel="noopener noreferrer"
+         style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:12px; padding:10px 14px; border-radius:12px; background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#ffffff; font-size:12.5px; font-weight:800; text-decoration:none; box-shadow:0 4px 12px rgba(37,99,235,0.28);">
+        📊 前往此股完整戰情分析 ➔
+      </a>
     </div>
   </aside>
 
@@ -675,7 +680,7 @@
     //    Each island gets a signature 3D landmark icon!
     // =========================================================
     const HEX_R = 1.96;
-    const HEX_SPACING = 2.28;
+    const HEX_SPACING = 3.15;
 
     const ISLANDS = [
       // --- CENTER HUB & BEVERAGE / DAIRY (中游飲料乳品加工) ---
@@ -1130,7 +1135,7 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 200);
-    const defaultCamPos = new THREE.Vector3(0.5, 17.5, 19.5);
+    const defaultCamPos = new THREE.Vector3(0.5, 22.0, 25.0);
     const defaultTarget = new THREE.Vector3(0.5, 0.2, 0.2);
     camera.position.copy(defaultCamPos);
 
@@ -1152,7 +1157,7 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.minDistance = 5.0;
-    controls.maxDistance = 36;
+    controls.maxDistance = 50;
     controls.maxPolarAngle = Math.PI * 0.44;
     controls.minPolarAngle = 0.22;
 
@@ -2576,6 +2581,8 @@
       });
 
       updateDetailDrawer(id);
+      const dashLink = document.getElementById('drawer-dashboard-link');
+      if (dashLink) dashLink.href = `./taiwan_food_realtime_dashboard_4.html?code=${item.code}`;
       document.getElementById('detail-drawer').classList.remove('hidden');
       renderSidebarList();
 
