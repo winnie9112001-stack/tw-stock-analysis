@@ -1434,6 +1434,8 @@
         </span>
       </div>
 
+      <div id="factors-stock-custom-box" class="mb-4 bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-xl p-4 text-xs"></div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="factors-cards-grid">
         <!-- 1. 天災與極端氣候 -->
         <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col justify-between">
@@ -12417,6 +12419,29 @@
           brand: '核心敏感因子：進出口價差 · 冷鏈運輸 · 終端定價政策'
         };
         fBadge.innerText = focusMap[arrItem.category] || focusMap.brand;
+      }
+      const fCustomBox = document.getElementById('factors-stock-custom-box');
+      if (fCustomBox) {
+        const cs = dbItem.chartSeries || {};
+        const catLabelMap = { upstream: '上游原料/油脂麵粉', midstream: '中游肉品/加工', retail: '下游超商通路', special: '利基/飲料乳品', brand: '綜合食品品牌' };
+        const sensMap = {
+          upstream: '極高（直接受 CBOT 期貨與美元匯率牽動）',
+          midstream: '高（受飼料玉米黃豆成本與國內肉價波動影響）',
+          retail: '中（受電價、基本工資與天氣來客數影響較大）',
+          special: '中高（受進口原料關稅與季節氣溫需求影響）',
+          brand: '中（具備品牌定價權，可部分轉嫁原物料波動）'
+        };
+        fCustomBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="font-bold text-orange-900 text-[13px]">🎯 ${stockLabel} 專屬股價驅動與風險解析</span>
+            <span class="px-2 py-0.5 rounded-full bg-orange-200/70 text-orange-900 font-bold text-[11px]">產業定位：${catLabelMap[arrItem.category] || '食品股'}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-slate-700 leading-relaxed">
+            <div><span class="font-bold text-emerald-700">📈 核心上漲動能：</span>${cs.driver || arrItem.moat || '穩健內需與通路優勢'}</div>
+            <div><span class="font-bold text-rose-700">⚠️ 主要潛在風險：</span>${cs.risk || '原物料價格劇烈波動與匯率風險'}</div>
+            <div><span class="font-bold text-amber-800">🌡️ 外部因子敏感度：</span>${sensMap[arrItem.category] || sensMap.brand}</div>
+          </div>
+        `;
       }
 
       // 2. 更新 EPS 拆解卡片
