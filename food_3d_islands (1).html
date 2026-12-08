@@ -2212,12 +2212,9 @@
       npCanvas.width = 512; npCanvas.height = 128;
       const npCtx = npCanvas.getContext('2d');
       npCtx.clearRect(0, 0, 512, 128);
-      npCtx.font = 'bold 54px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      npCtx.font = '900 56px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
       npCtx.textAlign = 'center';
       npCtx.textBaseline = 'middle';
-      npCtx.lineWidth = 10;
-      npCtx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
-      npCtx.strokeText(`${item.code} ${item.name}`, 256, 64);
       npCtx.fillStyle = '#0f172a';
       npCtx.fillText(`${item.code} ${item.name}`, 256, 64);
       const npTex = new THREE.CanvasTexture(npCanvas);
