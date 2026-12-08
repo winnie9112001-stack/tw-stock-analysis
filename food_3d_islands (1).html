@@ -2222,11 +2222,11 @@
       npCtx.fillText(`${item.code} ${item.name}`, 256, 64);
       const npTex = new THREE.CanvasTexture(npCanvas);
       const npMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(3.2, 0.8),
-        new THREE.MeshBasicMaterial({ map: npTex, transparent: true, depthWrite: false })
+        new THREE.PlaneGeometry(3.0, 0.75),
+        new THREE.MeshBasicMaterial({ map: npTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })
       );
       npMesh.rotation.x = -Math.PI / 2;
-      npMesh.position.set(0, 0.03, 1.95);
+      npMesh.position.set(0, 0.50, 1.25);
       group.add(npMesh);
 
       group.traverse(child => {
