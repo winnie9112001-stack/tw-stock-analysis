@@ -645,13 +645,19 @@
   </aside>
 
   <!-- Bottom-Center Live Market Ticker Log -->
-  <div class="market-log">
-    <span class="log-tag">FOOD CHAIN LOG</span>
-    <span class="log-text" id="log-text">初始化 35 檔台股食品企業 3D 招牌商品浮島與鉅亨網即時報價串接…</span>
+  <div class="market-log" style="white-space:normal; max-width:min(760px, 90vw); border-radius:16px; padding:10px 16px; line-height:1.55; align-items:flex-start;">
+    <span class="log-tag" style="flex-shrink:0; margin-top:2px;">FOOD CHAIN LOG</span>
+    <span class="log-text" id="log-text" style="white-space:normal; overflow:visible; text-overflow:clip;">初始化 35 檔台股食品企業 3D 招牌商品浮島與鉅亨網即時報價串接…</span>
   </div>
 
+  <!-- Right Sidebar Collapse/Expand Toggle -->
+  <button id="sidebar-toggle-btn" onclick="toggleRightSidebar()" title="收合/展開右側清單"
+          style="position:fixed; top:50%; right:340px; transform:translateY(-50%); z-index:45; background:rgba(255,255,255,0.95); border:1px solid #cbd5e1; border-right:none; border-radius:10px 0 0 10px; padding:10px 6px; font-size:12px; font-weight:800; color:#334155; cursor:pointer; box-shadow:-2px 2px 10px rgba(15,23,42,0.1); transition:right 0.25s ease;">
+    ▶
+  </button>
+
   <!-- Right Editorial Index Sidebar -->
-  <aside class="sidebar">
+  <aside class="sidebar" id="right-sidebar" style="transition:transform 0.25s ease;">
     <div class="sidebar-head">
       <div class="sidebar-eyebrow">TW FOOD 35 ISLANDS INDEX</div>
       <h1 class="sidebar-headline">把 35 檔食品招牌，連起來。</h1>
@@ -2892,30 +2898,48 @@
     setInterval(fetchLiveQuotes, 20000);
   </script>
   <script>
+    window.toggleRightSidebar = function() {
+      const sb = document.getElementById('right-sidebar');
+      const btn = document.getElementById('sidebar-toggle-btn');
+      if (!sb || !btn) return;
+      const isCollapsed = sb.dataset.collapsed === '1';
+      if (isCollapsed) {
+        sb.style.transform = 'translateX(0)';
+        sb.dataset.collapsed = '0';
+        btn.style.right = sb.offsetWidth + 'px';
+        btn.innerText = '▶';
+      } else {
+        sb.style.transform = 'translateX(100%)';
+        sb.dataset.collapsed = '1';
+        btn.style.right = '0px';
+        btn.innerText = '◀';
+      }
+    };
+
     window.runShockSim = function(type) {
       const scenarios = {
         grain: {
-          msg: '🌾【黃小玉大漲 +15% 模擬】🔴 成本承壓：1232 大統益、1225 福懋油、1229 聯華、1210 大成、1215 卜蜂 ｜ 🟢 轉嫁較強：1216 統一、2912 統一超',
+          msg: '🌾【黃小玉大漲 +15% 模擬】🌧️ 下雨（成本大增）：大統益、福懋油、聯華、大成、卜蜂等上游油脂與飼料廠，因直接進口黃豆玉米小麥，原料成本暴增壓縮毛利。☀️ 出太陽（相對抗跌）：統一、統一超、全家等具品牌定價權與終端通路優勢，較能轉嫁成本。',
           pressured: ['1232', '1225', '1229', '1210', '1215', '1218', '1220'],
           benefited: ['1216', '2912', '5903']
         },
         freight: {
-          msg: '🚢【海運運費飆漲模擬】🔴 進口/外銷承壓：1264 德麥、1702 南僑、1256 鮮活果汁-KY、1232 大統益 ｜ 🟢 內需為主受影響小：1231 聯華食、2912 統一超',
+          msg: '🚢【海運運費飆漲模擬】🌧️ 下雨（運費承壓）：德麥、南僑、鮮活果汁-KY、大統益、聯華等高度依賴海運進口原料或外銷歐美東南亞的廠商，到港成本與滯期費墊高。☀️ 出太陽（內需護體）：聯華食、統一超、全家、安心等以台灣內需消費為主，受海運波動影響極小。',
           pressured: ['1264', '1702', '1256', '1232', '1229', '1225'],
           benefited: ['1231', '2912', '5903', '1259']
         },
         meat: {
-          msg: '🐔【禽流感/國內肉價大漲模擬】🟢 肉品報價受惠：1210 大成、1215 卜蜂 ｜ 🔴 餐飲/鮮食成本上升：1259 安心、2723 美食-KY、1231 聯華食',
+          msg: '🐔【禽流感/國內肉價大漲模擬】☀️ 出太陽（報價受惠）：大成、卜蜂等上游白肉雞與電宰肉品龍頭，受惠國內雞肉/雞蛋/豬肉報價上揚帶動營收。🌧️ 下雨（採購成本升）：安心(摩斯)、美食-KY、聯華食等餐飲與鮮食廠，肉品採購成本上升壓縮毛利。',
           pressured: ['1259', '2723', '1231', '1268'],
           benefited: ['1210', '1215']
         },
         summer: {
-          msg: '☀️【極端酷暑飲料旺季模擬】🟢 銷量爆發受惠：1216 統一、1234 黑松、1213 大飲、1217 愛之味、1218 泰山、1256 鮮活果汁-KY、2912 統一超、5903 全家',
+          msg: '☀️【極端酷暑飲料旺季模擬】☀️ 集體出太陽（銷量爆發）：高溫帶動包裝茶飲、汽水、冰品與超商現煮飲品需求大增！統一、黑松、大飲、愛之味、泰山、鮮活果汁-KY、統一超、全家全面受惠。',
           pressured: [],
           benefited: ['1216', '1234', '1213', '1217', '1218', '1256', '2912', '5903']
         },
         reset: {
-          msg: '✅ 已恢復即時盤面模式（點擊任一浮島可查看即時報價與供應鏈連動）',
+          msg: '✅ 已恢復即時盤面模式（點擊任一浮島可查看即時報價與供應鏈連動，或點擊上方情境模擬查看 3D 天氣變化）',
           pressured: [],
           benefited: []
         }
