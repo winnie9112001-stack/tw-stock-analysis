@@ -182,10 +182,7 @@
           </button>
           <div class="hidden group-hover:block absolute left-0 top-full w-56 bg-white text-slate-700 rounded-b-xl shadow-xl border border-slate-200 py-1.5 z-50">
             <button onclick="jumpToSection('sec-supplychain', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <i data-lucide="workflow" class="w-4 h-4 text-blue-600"></i> 五環產業鏈透視
-            </button>
-            <button onclick="jumpToSection('sec-island-map', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <i data-lucide="hexagon" class="w-4 h-4 text-orange-500"></i> 3D 浮島供應鏈
+              <i data-lucide="hexagon" class="w-4 h-4 text-orange-500"></i> 產業鏈與 3D 浮島
             </button>
             <button onclick="jumpToSection('sec-market-layout', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <i data-lucide="globe-2" class="w-4 h-4 text-cyan-600"></i> 內外銷與海外布局
@@ -13091,7 +13088,8 @@
         const el = document.getElementById(id);
         if (!el) return;
         const showCombinedHome = (secId === 'sec-chart' && (id === 'sec-chart' || id === 'sec-diagnosis'));
-        if (secId === 'ALL' || id === secId || showCombinedHome) {
+        const showCombinedChain = (secId === 'sec-supplychain' && (id === 'sec-supplychain' || id === 'sec-island-map'));
+        if (secId === 'ALL' || id === secId || showCombinedHome || showCombinedChain) {
           el.classList.remove('hidden');
         } else {
           el.classList.add('hidden');
