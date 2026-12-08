@@ -2967,6 +2967,12 @@
             );
             sunGrp.add(core, halo);
             wGrp.add(sunGrp);
+            const beam = new _T.Mesh(
+              new _T.CylinderGeometry(0.45, 2.2, 5.0, 24, 1, true),
+              new _T.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.24, side: _T.DoubleSide, depthWrite: false })
+            );
+            beam.position.set(0, 3.1, 0);
+            wGrp.add(beam);
             window._shockWeatherItems.push({ type: 'sun', mesh: sunGrp, halo });
           } else if (isRain) {
             const cloudMat = new _T.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 });
