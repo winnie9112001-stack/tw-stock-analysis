@@ -206,6 +206,9 @@
             <button onclick="jumpToSection('sec-eps', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <i data-lucide="calculator" class="w-4 h-4 text-violet-600"></i> EPS 組成與對比
             </button>
+            <button onclick="jumpToSection('sec-simulator', this)" class="nav-pill-btn w-full text-left px-4 py-2.5 hover:bg-sky-50 hover:text-sky-700 flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <i data-lucide="sliders" class="w-4 h-4 text-amber-600"></i> 投資試算與情境模擬
+            </button>
           </div>
         </div>
 
@@ -263,6 +266,111 @@
 
       </div>
     </nav>
+
+    <!-- 互動投資試算與情境模擬頁面 -->
+    <section id="sec-simulator" class="hidden scroll-mt-20 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-5">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <span>💰 互動投資試算與情境模擬</span>
+            <span id="sim-stock-badge" class="text-xs bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full font-bold">1216 統一</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">自由調整投入本金、買進股價、預期目標價與殖利率，即時試算可買股數、價差損益與領息總報酬。</p>
+        </div>
+        <button onclick="syncSimulatorDefaults(currentStockCode)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+          ↺ 重設為目前股價
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側：互動參數調整滑桿 -->
+        <div class="lg:col-span-5 space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>1. 投入本金（萬元）</span>
+              <span id="sim-capital-val" class="text-blue-700 font-mono">10 萬元</span>
+            </div>
+            <input type="range" id="sim-capital" min="1" max="500" step="1" value="10" oninput="updateSimulatorCalc()" class="w-full accent-blue-600 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>2. 模擬買進股價（元）</span>
+              <span id="sim-buy-val" class="text-blue-700 font-mono">77.8 元</span>
+            </div>
+            <input type="range" id="sim-buy" min="10" max="500" step="0.5" value="77.8" oninput="updateSimulatorCalc()" class="w-full accent-blue-600 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>3. 預期目標股價（元）</span>
+              <span id="sim-target-val" class="text-emerald-700 font-mono">89.5 元</span>
+            </div>
+            <input type="range" id="sim-target" min="10" max="600" step="0.5" value="89.5" oninput="updateSimulatorCalc()" class="w-full accent-emerald-600 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>4. 預估現金殖利率（%）</span>
+              <span id="sim-yield-val" class="text-amber-700 font-mono">4.2 %</span>
+            </div>
+            <input type="range" id="sim-yield" min="0" max="12" step="0.1" value="4.2" oninput="updateSimulatorCalc()" class="w-full accent-amber-500 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+              <span>5. 預計持有年數（年）</span>
+              <span id="sim-years-val" class="text-violet-700 font-mono">3 年</span>
+            </div>
+            <input type="range" id="sim-years" min="1" max="10" step="1" value="3" oninput="updateSimulatorCalc()" class="w-full accent-violet-600 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- 右側：即時試算結果與三種情境 -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+              <div class="text-[11px] text-blue-700 font-bold">可買進股數</div>
+              <div id="sim-res-shares" class="text-lg font-extrabold text-slate-900 font-mono mt-1">--</div>
+              <div id="sim-res-lots" class="text-[11px] text-slate-500 mt-0.5">--</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <div class="text-[11px] text-emerald-700 font-bold">預估價差損益</div>
+              <div id="sim-res-capgain" class="text-lg font-extrabold text-emerald-700 font-mono mt-1">--</div>
+              <div id="sim-res-capgain-pct" class="text-[11px] text-slate-500 mt-0.5">--</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <div class="text-[11px] text-amber-700 font-bold">預估累積領息</div>
+              <div id="sim-res-div" class="text-lg font-extrabold text-amber-700 font-mono mt-1">--</div>
+              <div id="sim-res-div-yr" class="text-[11px] text-slate-500 mt-0.5">--</div>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+              <div class="text-[11px] text-indigo-700 font-bold">期末預估總資產</div>
+              <div id="sim-res-total" class="text-lg font-extrabold text-indigo-800 font-mono mt-1">--</div>
+              <div id="sim-res-total-pct" class="text-[11px] text-slate-500 mt-0.5">--</div>
+            </div>
+          </div>
+
+          <!-- 三種情境比較表 -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="text-xs font-bold text-slate-700 mb-2.5">📊 情境模擬對照（含持有期間累積股息）</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-500">
+                    <th class="py-1.5">情境假設</th>
+                    <th class="py-1.5">賣出股價</th>
+                    <th class="py-1.5">總損益 (含息)</th>
+                    <th class="py-1.5">總報酬率</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-scenario-tbody" class="divide-y divide-slate-200/70"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 0. 【Yahoo 股市同款走勢圖 + 未來預測分析】 -->
     <section id="sec-chart" class="scroll-mt-20 sm:scroll-mt-28 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
@@ -10517,6 +10625,7 @@
       renderDeepEvaluation("1216");
       renderThreePillars("1216");
       renderChartWithFilter("1216");
+      syncSimulatorDefaults("1216");
       
       // 自動構建全台股 35 檔食品業財務大表
       renderFinancialTable(getNormalizedFinancialList());
@@ -10704,6 +10813,7 @@
       renderThreePillars(code);
       renderChartWithFilter(code);
       renderPeerSubgroupComparison(code);
+      syncSimulatorDefaults(code);
       if (activePeerTab === "matrix") renderPeerScatterMatrix();
 
       const sel1 = document.getElementById('company-select');
@@ -13085,10 +13195,81 @@
     }
 
     const ALL_SECTION_IDS = [
-      'sec-chart', 'sec-diagnosis', 'sec-supplychain', 'sec-island-map', 'sec-financials',
+      'sec-chart', 'sec-diagnosis', 'sec-simulator', 'sec-supplychain', 'sec-island-map', 'sec-financials',
       'sec-peers', 'sec-dimensions', 'sec-pillars', 'sec-factors',
       'sec-eps', 'sec-market-layout', 'sec-quality', 'sec-papers', 'sec-news'
     ];
+
+    function syncSimulatorDefaults(code) {
+      const dbItem = FULL_FOOD_DATABASE[code] || FULL_FOOD_DATABASE['1216'];
+      const realItem = REALTIME_MARKET_DATA[code];
+      const curPrice = (realItem && realItem.currentPrice) || (dbItem && dbItem.price) || 75;
+      const yld = parseFloat(String(dbItem?.yield || '4.0').replace('%', '')) || 4.0;
+      const badge = document.getElementById('sim-stock-badge');
+      if (badge) badge.innerText = `${code} ${dbItem ? dbItem.name.split(' ')[0] : ''}`;
+      const buyEl = document.getElementById('sim-buy');
+      const targetEl = document.getElementById('sim-target');
+      const yieldEl = document.getElementById('sim-yield');
+      if (buyEl) buyEl.value = curPrice.toFixed(1);
+      if (targetEl) targetEl.value = (curPrice * 1.15).toFixed(1);
+      if (yieldEl) yieldEl.value = yld.toFixed(1);
+      updateSimulatorCalc();
+    }
+
+    function updateSimulatorCalc() {
+      const capWan = parseFloat(document.getElementById('sim-capital')?.value || 10);
+      const buyP = parseFloat(document.getElementById('sim-buy')?.value || 75);
+      const targetP = parseFloat(document.getElementById('sim-target')?.value || 85);
+      const yldPct = parseFloat(document.getElementById('sim-yield')?.value || 4.0);
+      const years = parseInt(document.getElementById('sim-years')?.value || 3, 10);
+
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+      setTxt('sim-capital-val', `${capWan} 萬元`);
+      setTxt('sim-buy-val', `${buyP.toFixed(1)} 元`);
+      setTxt('sim-target-val', `${targetP.toFixed(1)} 元`);
+      setTxt('sim-yield-val', `${yldPct.toFixed(1)} %`);
+      setTxt('sim-years-val', `${years} 年`);
+
+      const capNtd = capWan * 10000;
+      const shares = buyP > 0 ? Math.floor(capNtd / buyP) : 0;
+      const actualCost = shares * buyP;
+      const capGain = (targetP - buyP) * shares;
+      const capGainPct = actualCost > 0 ? (capGain / actualCost) * 100 : 0;
+      const annualDiv = actualCost * (yldPct / 100);
+      const totalDiv = annualDiv * years;
+      const totalProfit = capGain + totalDiv;
+      const totalAsset = actualCost + totalProfit;
+      const totalPct = actualCost > 0 ? (totalProfit / actualCost) * 100 : 0;
+
+      setTxt('sim-res-shares', `${shares.toLocaleString()} 股`);
+      setTxt('sim-res-lots', `約 ${(shares / 1000).toFixed(2)} 張`);
+      setTxt('sim-res-capgain', `${capGain >= 0 ? '+' : ''}${Math.round(capGain).toLocaleString()} 元`);
+      setTxt('sim-res-capgain-pct', `價差報酬 ${capGainPct >= 0 ? '+' : ''}${capGainPct.toFixed(1)}%`);
+      setTxt('sim-res-div', `+${Math.round(totalDiv).toLocaleString()} 元`);
+      setTxt('sim-res-div-yr', `年領約 ${Math.round(annualDiv).toLocaleString()} 元`);
+      setTxt('sim-res-total', `${Math.round(totalAsset).toLocaleString()} 元`);
+      setTxt('sim-res-total-pct', `總報酬 ${totalPct >= 0 ? '+' : ''}${totalPct.toFixed(1)}%`);
+
+      const tbody = document.getElementById('sim-scenario-tbody');
+      if (tbody) {
+        const scenarios = [
+          { name: '🚀 樂觀情境 (+20%)', price: buyP * 1.20 },
+          { name: '🎯 目標情境 (自訂)', price: targetP },
+          { name: '🛡️ 保守情境 (-10%)', price: buyP * 0.90 }
+        ];
+        tbody.innerHTML = scenarios.map(sc => {
+          const prof = (sc.price - buyP) * shares + totalDiv;
+          const pct = actualCost > 0 ? (prof / actualCost) * 100 : 0;
+          const cls = prof >= 0 ? 'text-red-600 font-bold' : 'text-emerald-600 font-bold';
+          return `<tr>
+            <td class="py-2 font-semibold text-slate-700">${sc.name}</td>
+            <td class="py-2 font-mono">${sc.price.toFixed(1)} 元</td>
+            <td class="py-2 font-mono ${cls}">${prof >= 0 ? '+' : ''}${Math.round(prof).toLocaleString()} 元</td>
+            <td class="py-2 font-mono ${cls}">${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%</td>
+          </tr>`;
+        }).join('');
+      }
+    }
 
     function searchNutcPrimo() {
       const input = document.getElementById('primo-custom-query');
