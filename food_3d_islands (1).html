@@ -543,15 +543,15 @@
       #canvas-container, #labels { right: 0 !important; }
       #right-sidebar { top: 0 !important; bottom: 0 !important; height: 100vh !important; width: 82vw !important; max-width: 320px !important; z-index: 60 !important; }
       #sidebar-toggle-btn { top: 50% !important; right: 0 !important; transform: translateY(-50%) !important; z-index: 65 !important; }
-      .hud-top-left { top: 6px !important; left: 6px !important; right: 6px !important; width: calc(100vw - 12px) !important; max-width: calc(100vw - 12px) !important; gap: 4px !important; }
-      .brand-row { flex-wrap: nowrap !important; gap: 4px !important; align-items: center !important; }
-      .brand-card { padding: 5px 8px !important; flex: 1 !important; min-width: 0 !important; }
+      .hud-top-left { top: 6px !important; left: 6px !important; right: 6px !important; width: calc(100vw - 12px) !important; max-width: calc(100vw - 12px) !important; display: flex !important; flex-wrap: wrap !important; gap: 4px !important; align-items: center !important; }
+      .brand-row, .toolbar-row { display: contents !important; }
+      .brand-card { order: 1 !important; padding: 5px 8px !important; flex: 1 1 55% !important; min-width: 0 !important; }
       .brand-en { font-size: 9px !important; }
       .brand-zh-title { font-size: 11px !important; }
       .brand-zh-sub { display: none !important; }
-      .live-badge { font-size: 10px !important; padding: 4px 7px !important; white-space: nowrap !important; }
-      .toolbar-row { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; align-items: center !important; }
-      #time-controls { display: grid !important; grid-template-columns: repeat(2, auto) !important; gap: 3px !important; padding: 3px !important; }
+      #time-controls { order: 2 !important; display: grid !important; grid-template-columns: repeat(2, auto) !important; gap: 3px !important; padding: 3px !important; }
+      .live-badge { order: 3 !important; font-size: 10px !important; padding: 4px 7px !important; white-space: nowrap !important; }
+      .toolbar-row > .pill-group:last-child { order: 4 !important; display: flex !important; gap: 3px !important; padding: 3px 5px !important; }
       .hud-top-left .tool-btn { font-size: 10px !important; padding: 3px 6px !important; }
       .canvas-top-right { top: auto !important; bottom: 44px !important; left: 6px !important; right: 6px !important; max-width: calc(100vw - 12px) !important; flex-wrap: wrap !important; overflow-x: visible !important; justify-content: center !important; gap: 4px !important; }
       .canvas-top-right > div { flex-wrap: wrap !important; justify-content: center !important; white-space: normal !important; padding: 4px 6px !important; gap: 4px !important; }
