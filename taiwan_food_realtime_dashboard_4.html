@@ -10962,36 +10962,59 @@
         const lUp = lastNonNull(boll.upper), lLow = lastNonNull(boll.lower);
 
         let score = 0;
-        const signals = [];
+        const lessons = [];
         if (lMa5 !== null && lMa20 !== null) {
-          if (lMa5 > lMa20) { score += 1; signals.push(`均線呈多頭排列 (MA5 ${lMa5} > MA20 ${lMa20})`); }
-          else { score -= 1; signals.push(`均線偏空整理 (MA5 ${lMa5} < MA20 ${lMa20})`); }
+          if (lMa5 > lMa20) {
+            score += 1;
+            lessons.push(`<div><span class="font-bold text-orange-700">① 均線趨勢（多頭排列）：</span>MA5 (${lMa5}) 在 MA20 (${lMa20}) 之上，代表近 5 天買進的人平均成本高於近 20 天，短線買盤願意用較高價格承接，趨勢偏多。</div>`);
+          } else {
+            score -= 1;
+            lessons.push(`<div><span class="font-bold text-slate-700">① 均線趨勢（偏空整理）：</span>MA5 (${lMa5}) 低於 MA20 (${lMa20})，代表短線價格弱於月線平均成本，上方可能存在解套賣壓，建議先等站回月線再動作。</div>`);
+          }
         }
         if (lK !== null && lD !== null) {
-          if (lK > lD && lK < 80) { score += 1; signals.push(`KD 黃金交叉偏多 (K=${lK}, D=${lD})`); }
-          else if (lK >= 80) { signals.push(`KD 進入高檔超買區 (K=${lK})，留意追高風險`); }
-          else if (lK <= 20) { score += 1; signals.push(`KD 落入低檔超賣區 (K=${lK})，具反彈契機`); }
-          else { score -= 1; signals.push(`KD 死亡交叉偏弱 (K=${lK}, D=${lD})`); }
+          if (lK > lD && lK < 80) {
+            score += 1;
+            lessons.push(`<div><span class="font-bold text-violet-700">② KD 動能（黃金交叉）：</span>目前 K=${lK} 大於 D=${lD}，就像短跑選手剛超車，代表短期上漲動能轉強，是常見的偏多訊號。</div>`);
+          } else if (lK >= 80) {
+            lessons.push(`<div><span class="font-bold text-rose-700">② KD 動能（高檔超買）：</span>K=${lK} 已進入 80 以上超買區，代表短線漲幅較大、隨時可能拉回休息，不建議此時追高。</div>`);
+          } else if (lK <= 20) {
+            score += 1;
+            lessons.push(`<div><span class="font-bold text-emerald-700">② KD 動能（低檔超賣）：</span>K=${lK} 落入 20 以下超賣區，代表短線跌深、賣壓接近尾聲，可留意止跌反彈契機。</div>`);
+          } else {
+            score -= 1;
+            lessons.push(`<div><span class="font-bold text-violet-700">② KD 動能（死亡交叉）：</span>目前 K=${lK} 小於 D=${lD}，代表短線買盤力道轉弱、正在修正中，建議先觀察 K 值何時止跌回升。</div>`);
+          }
         }
         if (lRsi !== null) {
-          if (lRsi > 70) signals.push(`RSI(14)=${lRsi} 偏熱`);
-          else if (lRsi < 30) { score += 1; signals.push(`RSI(14)=${lRsi} 超賣`); }
-          else signals.push(`RSI(14)=${lRsi} 動能中性穩健`);
+          if (lRsi > 70) lessons.push(`<div><span class="font-bold text-rose-700">③ RSI 強弱（${lRsi} 偏熱）：</span>RSI 以 50 為多空分水嶺、超過 70 代表市場情緒過熱，短線容易震盪換手。</div>`);
+          else if (lRsi < 30) { score += 1; lessons.push(`<div><span class="font-bold text-emerald-700">③ RSI 強弱（${lRsi} 超賣）：</span>RSI 低於 30 代表市場過度悲觀，往往容易出現技術性反彈。</div>`); }
+          else lessons.push(`<div><span class="font-bold text-sky-700">③ RSI 強弱（${lRsi} 中性穩健）：</span>RSI 落在 30~70 之間，代表目前買賣雙方力道均衡，沒有過熱或過度恐慌的情況。</div>`);
         }
         if (lUp !== null && lLow !== null) {
-          if (curPrice >= lUp) signals.push(`股價觸及布林上軌 (${lUp})，短線乖離偏大`);
-          else if (curPrice <= lLow) signals.push(`股價回測布林下軌 (${lLow})，具支撐力道`);
-          else signals.push(`股價位於布林通道內 (${lLow} ~ ${lUp})`);
+          if (curPrice >= lUp) lessons.push(`<div><span class="font-bold text-cyan-700">④ 布林通道（觸及上軌 ${lUp}）：</span>股價來到通道上緣壓力區，短線乖離偏大，留意獲利了結賣壓。</div>`);
+          else if (curPrice <= lLow) lessons.push(`<div><span class="font-bold text-cyan-700">④ 布林通道（回測下軌 ${lLow}）：</span>股價靠近通道下緣支撐區，通常會有逢低買盤進場承接。</div>`);
+          else lessons.push(`<div><span class="font-bold text-cyan-700">④ 布林通道（區間 ${lLow} ~ ${lUp}）：</span>目前股價 (${curPrice}) 穩穩待在通道內部，屬於正常波動範圍，下軌為支撐、上軌為壓力。</div>`);
         }
 
         const verdict = score >= 2 ? '偏多操作（適合分批布局）' : (score <= -1 ? '偏空觀望（建議等待止穩）' : '區間震盪（建議高出低進或觀望）');
+        const teacherSummary = score >= 2
+          ? '老師總結：多數指標站在買方，若成交量能配合放大，可考慮沿著 5 日線分批布局，並以月線 (MA20) 作為防守點。'
+          : (score <= -1
+            ? '老師總結：短線動能偏弱，現在進場容易接到修正段，建議先耐心等待 KD 出現低檔黃金交叉或股價站回均線再進場。'
+            : '老師總結：目前處於「均線與動能互相拉鋸」的整理格局，適合在布林下軌附近觀察支撐、不追高，或等方向明確後再出手。');
         const badgeCls = score >= 2 ? 'bg-red-100 text-red-700' : (score <= -1 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800');
         aiBox.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <span class="font-bold text-slate-800">🤖 AI 技術指標綜合診斷 (${code})</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${verdict}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pb-1.5 border-b border-indigo-200/70">
+            <span class="font-bold text-slate-800 text-[13px]">🎓 AI 技術分析小教室 (${code})</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${verdict}</span>
           </div>
-          <p class="text-slate-600 leading-relaxed">${signals.join('；')}。</p>
+          <div class="space-y-1.5 text-slate-700 leading-relaxed text-[12px]">
+            ${lessons.join('')}
+          </div>
+          <div class="mt-2 pt-2 border-t border-indigo-200/70 font-bold text-indigo-900 text-[12px]">
+            💡 ${teacherSummary}
+          </div>
         `;
       }
     }
