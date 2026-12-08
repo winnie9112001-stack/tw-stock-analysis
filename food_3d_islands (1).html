@@ -2943,12 +2943,12 @@
       const _T = window._THREE;
       if (_im && _T) {
         _im.forEach((grp, id) => {
-          const idStr = String(id);
+          const codeStr = String(id).replace(/^s/, '');
           const oldW = grp.getObjectByName('shockWeatherGroup');
           if (oldW) grp.remove(oldW);
 
-          const isSun = sc.benefited.includes(idStr);
-          const isRain = sc.pressured.includes(idStr);
+          const isSun = sc.benefited.includes(codeStr);
+          const isRain = sc.pressured.includes(codeStr);
           if (!isSun && !isRain) return;
 
           const wGrp = new _T.Group();
