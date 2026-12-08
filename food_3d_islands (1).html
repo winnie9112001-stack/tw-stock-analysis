@@ -2904,16 +2904,17 @@
       if (!sb || !btn) return;
       const isCollapsed = sb.dataset.collapsed === '1';
       if (isCollapsed) {
-        sb.style.transform = 'translateX(0)';
+        sb.style.display = '';
         sb.dataset.collapsed = '0';
         btn.style.right = sb.offsetWidth + 'px';
         btn.innerText = '▶';
       } else {
-        sb.style.transform = 'translateX(100%)';
+        sb.style.display = 'none';
         sb.dataset.collapsed = '1';
         btn.style.right = '0px';
         btn.innerText = '◀';
       }
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
     };
 
     window.runShockSim = function(type) {
