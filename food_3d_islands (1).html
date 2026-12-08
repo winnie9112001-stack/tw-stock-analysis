@@ -539,6 +539,14 @@
       .detail-drawer { width: calc(100vw - 32px); bottom: calc(42vh + 10px); max-height: 45vh; }
       .market-log { display: none; }
     }
+    @media (max-width: 768px) {
+      #canvas-container, #labels { right: 0 !important; }
+      #right-sidebar { width: 85vw !important; max-width: 332px !important; z-index: 50 !important; }
+      #sidebar-toggle-btn { top: auto !important; bottom: 86px !important; right: 0 !important; transform: none !important; z-index: 55 !important; }
+      .canvas-top-right { max-width: 94vw !important; top: auto !important; bottom: 72px !important; right: 8px !important; left: 8px !important; justify-content: center !important; }
+      .market-log { bottom: 8px !important; font-size: 11px !important; padding: 8px 12px !important; max-width: 94vw !important; }
+      .detail-drawer { width: 92vw !important; max-width: 360px !important; left: 4vw !important; bottom: 76px !important; max-height: 62vh !important; }
+    }
   </style>
   <script type="importmap">
     {
@@ -546,6 +554,18 @@
         "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
         "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
       }
+    }
+    // 手機版預設收合右側清單，讓 3D 畫面完整呈現
+    if (window.innerWidth <= 768) {
+      window.addEventListener('DOMContentLoaded', () => {
+        const sb = document.getElementById('right-sidebar');
+        const btn = document.getElementById('sidebar-toggle-btn');
+        if (sb && btn) {
+          sb.style.display = 'none';
+          sb.dataset.collapsed = '1';
+          btn.innerText = '◀';
+        }
+      });
     }
   </script>
 </head>
@@ -2923,6 +2943,18 @@
     animate();
     fetchLiveQuotes();
     setInterval(fetchLiveQuotes, 20000);
+    // 手機版預設收合右側清單，讓 3D 畫面完整呈現
+    if (window.innerWidth <= 768) {
+      window.addEventListener('DOMContentLoaded', () => {
+        const sb = document.getElementById('right-sidebar');
+        const btn = document.getElementById('sidebar-toggle-btn');
+        if (sb && btn) {
+          sb.style.display = 'none';
+          sb.dataset.collapsed = '1';
+          btn.innerText = '◀';
+        }
+      });
+    }
   </script>
   <script>
     window.toggleRightSidebar = function() {
@@ -3065,6 +3097,18 @@
         });
       }
     };
+    // 手機版預設收合右側清單，讓 3D 畫面完整呈現
+    if (window.innerWidth <= 768) {
+      window.addEventListener('DOMContentLoaded', () => {
+        const sb = document.getElementById('right-sidebar');
+        const btn = document.getElementById('sidebar-toggle-btn');
+        if (sb && btn) {
+          sb.style.display = 'none';
+          sb.dataset.collapsed = '1';
+          btn.innerText = '◀';
+        }
+      });
+    }
   </script>
 </body>
 </html>
