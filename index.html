@@ -247,8 +247,16 @@
           </div>
         </div>
 
+        <!-- 全域切換個股下拉選單 (任何分頁皆可直接切換) -->
+        <div class="flex items-center gap-1.5 ml-auto mr-2 my-1">
+          <span class="text-[11px] font-bold text-sky-900 hidden md:inline">切換個股：</span>
+          <select id="global-stock-selector" onchange="changeCompany(this.value)" class="bg-white/95 text-slate-800 border border-sky-300 rounded-lg px-2 py-1 text-xs font-bold shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+            <option value="1216">1216 統一</option>
+          </select>
+        </div>
+
         <!-- 6. 全部總覽 (直接切換) -->
-        <button onclick="jumpToSection('ALL', this)" data-nav-group="ALL" class="nav-pill-btn nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1.5 cursor-pointer ml-auto">
+        <button onclick="jumpToSection('ALL', this)" data-nav-group="ALL" class="nav-pill-btn nav-top-item px-3.5 py-3 hover:bg-amber-400 hover:text-slate-900 transition-colors flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
           <span>全部總覽</span>
         </button>
@@ -10500,6 +10508,11 @@
       customEndDate = toYmd(todayDate).replace(/-/g, '/');
 
       lucide.createIcons();
+      const globalSel = document.getElementById('global-stock-selector');
+      if (globalSel && Array.isArray(ALL_FOOD_STOCKS)) {
+        globalSel.innerHTML = ALL_FOOD_STOCKS.map(s => `<option value="${s.code}">${s.code} ${s.name}</option>`).join('');
+        globalSel.value = currentStockCode || "1216";
+      }
       renderCompanyProfile("1216");
       renderDeepEvaluation("1216");
       renderThreePillars("1216");
@@ -10695,8 +10708,10 @@
 
       const sel1 = document.getElementById('company-select');
       const sel2 = document.getElementById('stock-chart-select');
+      const sel3 = document.getElementById('global-stock-selector');
       if (sel1) sel1.value = code;
       if (sel2) sel2.value = code;
+      if (sel3) sel3.value = code;
 
       const isTpex = TPEX_CODE_SET.has(code);
       const yBtn = document.getElementById('yahoo-chart-btn');
