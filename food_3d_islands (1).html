@@ -1309,6 +1309,8 @@
     }
 
     const islandMeshes = new Map();
+    window._islandMeshes = islandMeshes;
+    window._THREE = THREE;
     const islandPositions = new Map();
     const labelObjects = new Map();
     const pickableTargets = [];
@@ -2937,44 +2939,47 @@
 
       // 3D 浮島天氣特效：受惠股出太陽、承壓股下烏雲暴雨
       window._shockWeatherItems = [];
-      if (typeof islandMeshes !== 'undefined' && typeof THREE !== 'undefined') {
-        islandMeshes.forEach((grp, id) => {
+      const _im = window._islandMeshes;
+      const _T = window._THREE;
+      if (_im && _T) {
+        _im.forEach((grp, id) => {
+          const idStr = String(id);
           const oldW = grp.getObjectByName('shockWeatherGroup');
           if (oldW) grp.remove(oldW);
 
-          const isSun = sc.benefited.includes(id);
-          const isRain = sc.pressured.includes(id);
+          const isSun = sc.benefited.includes(idStr);
+          const isRain = sc.pressured.includes(idStr);
           if (!isSun && !isRain) return;
 
-          const wGrp = new THREE.Group();
+          const wGrp = new _T.Group();
           wGrp.name = 'shockWeatherGroup';
 
           if (isSun) {
-            const sunGrp = new THREE.Group();
+            const sunGrp = new _T.Group();
             sunGrp.position.set(0, 5.6, 0);
-            const core = new THREE.Mesh(
-              new THREE.SphereGeometry(0.75, 16, 16),
-              new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+            const core = new _T.Mesh(
+              new _T.SphereGeometry(0.75, 16, 16),
+              new _T.MeshBasicMaterial({ color: 0xfacc15 })
             );
-            const halo = new THREE.Mesh(
-              new THREE.TorusGeometry(1.15, 0.11, 8, 24),
-              new THREE.MeshBasicMaterial({ color: 0xf59e0b })
+            const halo = new _T.Mesh(
+              new _T.TorusGeometry(1.15, 0.11, 8, 24),
+              new _T.MeshBasicMaterial({ color: 0xf59e0b })
             );
             sunGrp.add(core, halo);
             wGrp.add(sunGrp);
             window._shockWeatherItems.push({ type: 'sun', mesh: sunGrp, halo });
           } else if (isRain) {
-            const cloudMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 });
+            const cloudMat = new _T.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 });
             [[-0.7, 5.5, 0, 0.72], [0.1, 5.75, 0.1, 0.9], [0.85, 5.45, -0.1, 0.68]].forEach(([x, y, z, r]) => {
-              const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), cloudMat);
+              const puff = new _T.Mesh(new _T.SphereGeometry(r, 12, 12), cloudMat);
               puff.position.set(x, y, z);
               wGrp.add(puff);
             });
-            const dropMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-            const dropGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.48, 6);
+            const dropMat = new _T.MeshBasicMaterial({ color: 0x38bdf8 });
+            const dropGeo = new _T.CylinderGeometry(0.04, 0.04, 0.48, 6);
             const drops = [];
             for (let i = 0; i < 16; i++) {
-              const drop = new THREE.Mesh(dropGeo, dropMat);
+              const drop = new _T.Mesh(dropGeo, dropMat);
               drop.position.set((Math.random() - 0.5) * 2.2, 1.2 + Math.random() * 4.0, (Math.random() - 0.5) * 1.6);
               wGrp.add(drop);
               drops.push(drop);
