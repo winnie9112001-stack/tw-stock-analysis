@@ -12207,8 +12207,42 @@
       const ctx = document.getElementById('peerScatterChart');
       if (ctx) {
         if (peerScatterChartInstance) peerScatterChartInstance.destroy();
+        const quadrantBgPlugin = {
+          id: 'quadrantBg',
+          beforeDraw(chart) {
+            const { ctx: c, chartArea, scales } = chart;
+            if (!chartArea || !scales.x || !scales.y) return;
+            const { left, right, top, bottom } = chartArea;
+            const midX = Math.min(Math.max(scales.x.getPixelForValue(15), left), right);
+            const midYVal = matrixYMetric === 'yield' ? 4.5 : (matrixYMetric === 'roe' ? 12 : 25);
+            const midY = Math.min(Math.max(scales.y.getPixelForValue(midYVal), top), bottom);
+            c.save();
+            // 左上：價值低估黃金區 (淡綠)
+            c.fillStyle = 'rgba(16, 185, 129, 0.12)';
+            c.fillRect(left, top, midX - left, midY - top);
+            // 右上：高溢價龍頭成長區 (淡藍)
+            c.fillStyle = 'rgba(59, 130, 246, 0.12)';
+            c.fillRect(midX, top, right - midX, midY - top);
+            // 左下：低基期轉機觀察區 (淡黃)
+            c.fillStyle = 'rgba(245, 158, 11, 0.12)';
+            c.fillRect(left, midY, midX - left, bottom - midY);
+            // 右下：高估值低息區 (淡紅)
+            c.fillStyle = 'rgba(239, 68, 68, 0.10)';
+            c.fillRect(midX, midY, right - midX, bottom - midY);
+            // 象限分隔虛線
+            c.strokeStyle = 'rgba(100, 116, 139, 0.45)';
+            c.lineWidth = 1.2;
+            c.setLineDash([5, 4]);
+            c.beginPath();
+            c.moveTo(midX, top); c.lineTo(midX, bottom);
+            c.moveTo(left, midY); c.lineTo(right, midY);
+            c.stroke();
+            c.restore();
+          }
+        };
         peerScatterChartInstance = new Chart(ctx.getContext('2d'), {
           type: 'scatter',
+          plugins: [quadrantBgPlugin],
           data: {
             datasets: [
               {
