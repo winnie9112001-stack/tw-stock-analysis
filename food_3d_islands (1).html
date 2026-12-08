@@ -2237,21 +2237,21 @@
 
       // 在島嶼前方地板印上固定公司名稱銘牌 (即使關閉浮動股價標籤也能看清公司)
       const npCanvas = document.createElement('canvas');
-      npCanvas.width = 512; npCanvas.height = 128;
+      npCanvas.width = 1024; npCanvas.height = 256;
       const npCtx = npCanvas.getContext('2d');
-      npCtx.clearRect(0, 0, 512, 128);
-      npCtx.font = '900 56px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      npCtx.clearRect(0, 0, 1024, 256);
+      npCtx.font = '900 104px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
       npCtx.textAlign = 'center';
       npCtx.textBaseline = 'middle';
       npCtx.fillStyle = '#0f172a';
-      npCtx.fillText(`${item.code} ${item.name}`, 256, 64);
+      npCtx.fillText(`${item.code} ${item.name}`, 512, 128);
       const npTex = new THREE.CanvasTexture(npCanvas);
       const npMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(3.0, 0.75),
+        new THREE.PlaneGeometry(2.7, 0.68),
         new THREE.MeshBasicMaterial({ map: npTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 })
       );
       npMesh.rotation.x = -Math.PI / 2;
-      npMesh.position.set(0, 0.50, 1.25);
+      npMesh.position.set(-0.25, 0.50, 1.45);
       group.add(npMesh);
 
       group.traverse(child => {
