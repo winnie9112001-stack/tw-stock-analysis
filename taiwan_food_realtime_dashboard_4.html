@@ -429,6 +429,10 @@
           <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-bold text-slate-600">技術指標：</span>
+              <label class="inline-flex items-center gap-1 bg-slate-100 text-slate-800 border border-slate-300 px-2 py-0.5 rounded-lg cursor-pointer font-semibold">
+                <input type="checkbox" id="ind-vol" checked onchange="renderChartWithFilter(currentStockCode)" class="accent-slate-700" />
+                成交量 (張)
+              </label>
               <label class="inline-flex items-center gap-1 bg-orange-50 text-orange-800 border border-orange-200 px-2 py-0.5 rounded-lg cursor-pointer font-semibold">
                 <input type="checkbox" id="ind-ma" checked onchange="renderChartWithFilter(currentStockCode)" class="accent-orange-500" />
                 標準均線 (MA5/20)
@@ -448,9 +452,23 @@
             </div>
           </div>
 
+          <!-- 獨立成交量副圖 -->
+          <div id="vol-subchart-wrap" class="mt-3 relative w-full border-t border-slate-100 pt-2">
+            <div class="text-[11px] font-bold text-slate-500 mb-1 flex items-center justify-between">
+              <span>📊 成交量 (張)</span>
+              <span id="vol-latest-badge" class="font-mono text-slate-700"></span>
+            </div>
+            <div class="relative h-20 w-full">
+              <canvas id="volumeSubChart"></canvas>
+            </div>
+          </div>
+
           <!-- KD / RSI 技術副圖 -->
-          <div id="tech-subchart-wrap" class="mt-2 relative h-32 w-full border-t border-slate-100 pt-2">
-            <canvas id="techSubChart"></canvas>
+          <div id="tech-subchart-wrap" class="mt-3 relative w-full border-t border-slate-100 pt-2">
+            <div class="text-[11px] font-bold text-slate-500 mb-1">📈 動能指標 (KD / RSI)</div>
+            <div class="relative h-28 w-full">
+              <canvas id="techSubChart"></canvas>
+            </div>
           </div>
 
           <!-- AI 技術指標綜合投資診斷 -->
@@ -10840,11 +10858,47 @@
       return rsi;
     }
 
-    function renderTechIndicatorsAndAI(code, labels, prices, datasets, curPrice) {
+    function renderTechIndicatorsAndAI(code, labels, prices, volumes, datasets, curPrice) {
+      const volChecked = document.getElementById('ind-vol')?.checked;
       const maChecked = document.getElementById('ind-ma')?.checked;
       const bollChecked = document.getElementById('ind-boll')?.checked;
       const kdChecked = document.getElementById('ind-kd')?.checked;
       const rsiChecked = document.getElementById('ind-rsi')?.checked;
+
+      // 獨立成交量副圖
+      const volWrap = document.getElementById('vol-subchart-wrap');
+      const volCanvas = document.getElementById('volumeSubChart');
+      const volBadge = document.getElementById('vol-latest-badge');
+      if (volWrap && volCanvas) {
+        if (volChecked && Array.isArray(volumes) && volumes.length > 0) {
+          volWrap.classList.remove('hidden');
+          const lastVol = [...volumes].reverse().find(v => v !== null && v !== undefined) || 0;
+          if (volBadge) volBadge.innerText = `最新: ${Number(lastVol).toLocaleString()} 張`;
+          const barColors = volumes.map((_, i) => {
+            const cur = prices[i], prev = i > 0 ? prices[i - 1] : cur;
+            return (cur !== null && prev !== null && cur >= prev) ? 'rgba(239, 68, 68, 0.75)' : 'rgba(16, 185, 129, 0.75)';
+          });
+          if (window.volSubChartInstance) window.volSubChartInstance.destroy();
+          window.volSubChartInstance = new Chart(volCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [{ label: '成交量 (張)', data: volumes, backgroundColor: barColors, barThickness: 'flex', maxBarThickness: 8 }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { display: false },
+                y: { ticks: { font: { size: 10 }, maxTicksLimit: 3 }, grid: { color: 'rgba(148,163,184,0.12)' } }
+              }
+            }
+          });
+        } else {
+          volWrap.classList.add('hidden');
+        }
+      }
 
       const ma5 = calcMA(prices, 5);
       const ma20 = calcMA(prices, 20);
@@ -11160,16 +11214,6 @@
           pointRadius: 0,
           fill: false,
           yAxisID: 'y'
-        },
-        {
-          type: 'bar',
-          label: '成交量 (張)',
-          data: slicedVolumes,
-          backgroundColor: 'rgba(239, 68, 68, 0.8)',
-          hoverBackgroundColor: 'rgba(220, 38, 38, 0.95)',
-          barThickness: 'flex',
-          maxBarThickness: 6,
-          yAxisID: 'yVolume'
         }
       ];
 
@@ -11213,7 +11257,7 @@
         );
       }
       
-      renderTechIndicatorsAndAI(code, slicedDates, slicedPrices, datasets, curPrice);
+      renderTechIndicatorsAndAI(code, slicedDates, slicedPrices, slicedVolumes, datasets, curPrice);
 
       const ctx = document.getElementById('stockTrendChart').getContext('2d');
       if (chartInstance) {
