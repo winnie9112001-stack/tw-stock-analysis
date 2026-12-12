@@ -569,6 +569,7 @@
 
           <div class="relative h-80 w-full z-10">
             <canvas id="stockTrendChart"></canvas>
+            <canvas id="kline-magnifier-lens" width="180" height="180" class="hidden pointer-events-none absolute z-30 rounded-full border-4 border-amber-400 shadow-2xl bg-white"></canvas>
           </div>
 
           <!-- 技術指標疊加控制列 -->
@@ -582,6 +583,10 @@
               <label class="inline-flex items-center gap-1 bg-red-50 text-red-800 border border-red-200 px-2 py-0.5 rounded-lg cursor-pointer font-semibold">
                 <input type="checkbox" id="ind-kline" checked onchange="renderChartWithFilter(currentStockCode)" class="accent-red-600" />
                 K棒 (K線)
+              </label>
+              <label class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-lg cursor-pointer font-semibold" title="開啟後滑鼠移到圖表上可局部放大 K 棒">
+                <input type="checkbox" id="ind-magnifier" onchange="toggleKlineMagnifier(this.checked)" class="accent-amber-600" />
+                🔍 K棒放大鏡
               </label>
               <label class="inline-flex items-center gap-1 bg-orange-50 text-orange-800 border border-orange-200 px-2 py-0.5 rounded-lg cursor-pointer font-semibold">
                 <input type="checkbox" id="ind-ma" checked onchange="renderChartWithFilter(currentStockCode)" class="accent-orange-500" />
@@ -10984,6 +10989,35 @@
       renderChartWithFilter(currentStockCode);
     }
 
+    function toggleKlineMagnifier(enabled) {
+      const lens = document.getElementById('kline-magnifier-lens');
+      const chartCanvas = document.getElementById('stockTrendChart');
+      if (!lens || !chartCanvas) return;
+      if (!enabled) {
+        lens.classList.add('hidden');
+        chartCanvas.onmousemove = null;
+        chartCanvas.onmouseleave = null;
+        return;
+      }
+      chartCanvas.onmousemove = (e) => {
+        const rect = chartCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        lens.classList.remove('hidden');
+        lens.style.left = Math.max(0, Math.min(rect.width - 180, x - 90)) + 'px';
+        lens.style.top = Math.max(0, Math.min(rect.height - 180, y - 190)) + 'px';
+        const lctx = lens.getContext('2d');
+        lctx.clearRect(0, 0, 180, 180);
+        lctx.fillStyle = '#ffffff';
+        lctx.fillRect(0, 0, 180, 180);
+        const scaleX = chartCanvas.width / rect.width;
+        const scaleY = chartCanvas.height / rect.height;
+        const srcW = 80 * scaleX, srcH = 80 * scaleY;
+        lctx.drawImage(chartCanvas, x * scaleX - srcW / 2, y * scaleY - srcH / 2, srcW, srcH, 0, 0, 180, 180);
+      };
+      chartCanvas.onmouseleave = () => lens.classList.add('hidden');
+    }
+
     function calcMA(arr, period) {
       return arr.map((_, i) => {
         if (i < period - 1) return null;
@@ -11493,7 +11527,7 @@
           const oArr = srcItem?.opens, hArr = srcItem?.highs, lArr = srcItem?.lows;
           if (!oArr || !hArr || !lArr) return;
           const offset = isIntradayMode ? 0 : Math.max(0, (realItem?.prices?.length || 0) - slicedPrices.length);
-          const barW = Math.max(2, Math.min(10, (x.width / Math.max(1, slicedPrices.length)) * 0.6));
+          const barW = Math.max(3, Math.min(14, (x.width / Math.max(1, slicedPrices.length)) * 0.68));
           c.save();
           for (let i = 0; i < slicedPrices.length; i++) {
             const close = slicedPrices[i];
@@ -11511,13 +11545,13 @@
             const color = isUp ? '#dc2626' : '#16a34a';
             c.strokeStyle = color;
             c.fillStyle = color;
-            c.lineWidth = 1.2;
+            c.lineWidth = 1.6;
             c.beginPath();
             c.moveTo(px, pyHigh);
             c.lineTo(px, pyLow);
             c.stroke();
             const topY = Math.min(pyOpen, pyClose);
-            const bodyH = Math.max(1.5, Math.abs(pyClose - pyOpen));
+            const bodyH = Math.max(2, Math.abs(pyClose - pyOpen));
             c.fillRect(px - barW / 2, topY, barW, bodyH);
           }
           c.restore();
