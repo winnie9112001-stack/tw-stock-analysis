@@ -579,6 +579,10 @@
                 <input type="checkbox" id="ind-vol" checked onchange="renderChartWithFilter(currentStockCode)" class="accent-slate-700" />
                 成交量 (張)
               </label>
+              <label class="inline-flex items-center gap-1 bg-red-50 text-red-800 border border-red-200 px-2 py-0.5 rounded-lg cursor-pointer font-semibold">
+                <input type="checkbox" id="ind-kline" checked onchange="renderChartWithFilter(currentStockCode)" class="accent-red-600" />
+                K棒 (K線)
+              </label>
               <label class="inline-flex items-center gap-1 bg-orange-50 text-orange-800 border border-orange-200 px-2 py-0.5 rounded-lg cursor-pointer font-semibold">
                 <input type="checkbox" id="ind-ma" checked onchange="renderChartWithFilter(currentStockCode)" class="accent-orange-500" />
                 標準均線 (MA5/20)
@@ -7584,13 +7588,16 @@
 
         // 鉅亨網回傳由新到舊，反轉為由舊到新
         const tArr = [...cd.t].reverse();
+        const oArr = Array.isArray(cd.o) ? [...cd.o].reverse() : [...cd.c].reverse();
+        const hArr = Array.isArray(cd.h) ? [...cd.h].reverse() : [...cd.c].reverse();
+        const lArr = Array.isArray(cd.l) ? [...cd.l].reverse() : [...cd.c].reverse();
         const cArr = [...cd.c].reverse();
         const vArr = [...cd.v].reverse();
         const quote = cd.quote || {};
 
         if (isIntradayRes) {
           const latestDateStr = formatTaipeiDate(tArr[tArr.length - 1]);
-          const times = [], prices = [], volumes = [];
+          const times = [], opens = [], highs = [], lows = [], prices = [], volumes = [];
           for (let i = 0; i < tArr.length; i++) {
             if (cArr[i] === null || cArr[i] === undefined) continue;
             if (resolution === '1' && formatTaipeiDate(tArr[i]) !== latestDateStr) continue;
@@ -7598,7 +7605,11 @@
               ? formatTaipeiTime(tArr[i])
               : `${formatTaipeiDate(tArr[i]).slice(5)} ${formatTaipeiTime(tArr[i])}`;
             times.push(label);
-            prices.push(parseFloat(Number(cArr[i]).toFixed(2)));
+            const cVal = parseFloat(Number(cArr[i]).toFixed(2));
+            opens.push(oArr[i] != null ? parseFloat(Number(oArr[i]).toFixed(2)) : cVal);
+            highs.push(hArr[i] != null ? parseFloat(Number(hArr[i]).toFixed(2)) : cVal);
+            lows.push(lArr[i] != null ? parseFloat(Number(lArr[i]).toFixed(2)) : cVal);
+            prices.push(cVal);
             volumes.push(Math.round(Number(vArr[i] || 0)));
           }
           const prevClose = parseFloat(quote['21']) || (REALTIME_MARKET_DATA[code]?.prevClose) || prices[0];
@@ -7607,6 +7618,9 @@
             fetchedAt: Date.now(),
             dateStr: latestDateStr,
             labels: times,
+            opens,
+            highs,
+            lows,
             prices,
             volumes,
             prevClose,
@@ -7616,11 +7630,15 @@
           if (resolution === '1') INTRADAY_CACHE[code] = result;
           return result;
         } else {
-          const dates = [], prices = [], volumes = [];
+          const dates = [], opens = [], highs = [], lows = [], prices = [], volumes = [];
           for (let i = 0; i < tArr.length; i++) {
             if (cArr[i] === null || cArr[i] === undefined) continue;
             dates.push(formatTaipeiDate(tArr[i]));
-            prices.push(parseFloat(Number(cArr[i]).toFixed(2)));
+            const cVal = parseFloat(Number(cArr[i]).toFixed(2));
+            opens.push(oArr[i] != null ? parseFloat(Number(oArr[i]).toFixed(2)) : cVal);
+            highs.push(hArr[i] != null ? parseFloat(Number(hArr[i]).toFixed(2)) : cVal);
+            lows.push(lArr[i] != null ? parseFloat(Number(lArr[i]).toFixed(2)) : cVal);
+            prices.push(cVal);
             volumes.push(Math.round(Number(vArr[i] || 0)));
           }
           const liveQuote = REALTIME_MARKET_DATA[code] || {};
@@ -7638,6 +7656,9 @@
             name: liveQuote.name || FULL_FOOD_DATABASE[code]?.name.split(' ')[0] || code,
             market: TPEX_CODE_SET.has(code) ? 'TPEX' : 'TWSE',
             dates,
+            opens,
+            highs,
+            lows,
             prices,
             volumes,
             currentPrice: curPrice,
@@ -10975,18 +10996,19 @@
     }
 
     function calcBollinger(arr, period = 20, mult = 2) {
-      const upper = [], lower = [];
+      const upper = [], mid = [], lower = [];
       for (let i = 0; i < arr.length; i++) {
-        if (i < period - 1) { upper.push(null); lower.push(null); continue; }
+        if (i < period - 1) { upper.push(null); mid.push(null); lower.push(null); continue; }
         const slice = arr.slice(i - period + 1, i + 1).filter(v => v !== null && v !== undefined);
-        if (slice.length < period) { upper.push(null); lower.push(null); continue; }
+        if (slice.length < period) { upper.push(null); mid.push(null); lower.push(null); continue; }
         const mean = slice.reduce((a, b) => a + b, 0) / period;
         const variance = slice.reduce((a, b) => a + (b - mean) ** 2, 0) / period;
         const std = Math.sqrt(variance);
         upper.push(parseFloat((mean + mult * std).toFixed(2)));
+        mid.push(parseFloat(mean.toFixed(2)));
         lower.push(parseFloat((mean - mult * std).toFixed(2)));
       }
-      return { upper, lower };
+      return { upper, mid, lower };
     }
 
     function calcKD(arr, period = 9) {
@@ -11087,6 +11109,7 @@
       if (bollChecked) {
         datasets.push(
           { type: 'line', label: '布林上軌', data: boll.upper, borderColor: '#06b6d4', borderWidth: 1.2, borderDash: [4, 3], pointRadius: 0, fill: false, tension: 0.15, yAxisID: 'y' },
+          { type: 'line', label: '布林中軌 (MA20)', data: boll.mid, borderColor: '#0284c7', borderWidth: 1.4, pointRadius: 0, fill: false, tension: 0.15, yAxisID: 'y' },
           { type: 'line', label: '布林下軌', data: boll.lower, borderColor: '#06b6d4', borderWidth: 1.2, borderDash: [4, 3], pointRadius: 0, fill: false, tension: 0.15, yAxisID: 'y' }
         );
       }
@@ -11459,7 +11482,50 @@
         chartInstance.destroy();
       }
 
+      const klineChecked = document.getElementById('ind-kline')?.checked;
+      const klinePlugin = {
+        id: 'klineOverlay',
+        afterDatasetsDraw(chart) {
+          if (!klineChecked) return;
+          const { ctx: c, scales: { x, y } } = chart;
+          if (!x || !y) return;
+          const srcItem = isIntradayMode ? intradayItem : realItem;
+          const oArr = srcItem?.opens, hArr = srcItem?.highs, lArr = srcItem?.lows;
+          if (!oArr || !hArr || !lArr) return;
+          const offset = isIntradayMode ? 0 : Math.max(0, (realItem?.prices?.length || 0) - slicedPrices.length);
+          const barW = Math.max(2, Math.min(10, (x.width / Math.max(1, slicedPrices.length)) * 0.6));
+          c.save();
+          for (let i = 0; i < slicedPrices.length; i++) {
+            const close = slicedPrices[i];
+            if (close === null || close === undefined) continue;
+            const idx = offset + i;
+            const open = oArr[idx] ?? close;
+            const high = hArr[idx] ?? Math.max(open, close);
+            const low = lArr[idx] ?? Math.min(open, close);
+            const px = x.getPixelForValue(i);
+            const pyOpen = y.getPixelForValue(open);
+            const pyClose = y.getPixelForValue(close);
+            const pyHigh = y.getPixelForValue(high);
+            const pyLow = y.getPixelForValue(low);
+            const isUp = close >= open;
+            const color = isUp ? '#dc2626' : '#16a34a';
+            c.strokeStyle = color;
+            c.fillStyle = color;
+            c.lineWidth = 1.2;
+            c.beginPath();
+            c.moveTo(px, pyHigh);
+            c.lineTo(px, pyLow);
+            c.stroke();
+            const topY = Math.min(pyOpen, pyClose);
+            const bodyH = Math.max(1.5, Math.abs(pyClose - pyOpen));
+            c.fillRect(px - barW / 2, topY, barW, bodyH);
+          }
+          c.restore();
+        }
+      };
+
       chartInstance = new Chart(ctx, {
+        plugins: [klinePlugin],
         data: {
           labels: slicedDates,
           datasets: datasets
