@@ -569,7 +569,7 @@
 
           <div class="relative h-80 w-full z-10">
             <canvas id="stockTrendChart"></canvas>
-            <canvas id="kline-magnifier-lens" width="180" height="180" class="hidden pointer-events-none absolute z-30 rounded-full border-4 border-amber-400 shadow-2xl bg-white"></canvas>
+            <canvas id="kline-magnifier-lens" width="240" height="200" class="hidden pointer-events-none absolute z-30 rounded-2xl border-4 border-amber-400 shadow-2xl bg-white"></canvas>
           </div>
 
           <!-- 技術指標疊加控制列 -->
@@ -10993,6 +10993,10 @@
       const lens = document.getElementById('kline-magnifier-lens');
       const chartCanvas = document.getElementById('stockTrendChart');
       if (!lens || !chartCanvas) return;
+      if (chartInstance && chartInstance.options?.plugins?.tooltip) {
+        chartInstance.options.plugins.tooltip.enabled = !enabled;
+        chartInstance.update('none');
+      }
       if (!enabled) {
         lens.classList.add('hidden');
         chartCanvas.onmousemove = null;
@@ -11004,16 +11008,16 @@
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
         lens.classList.remove('hidden');
-        lens.style.left = Math.max(0, Math.min(rect.width - 180, x - 90)) + 'px';
-        lens.style.top = Math.max(0, Math.min(rect.height - 180, y - 190)) + 'px';
+        lens.style.left = Math.max(0, Math.min(rect.width - 240, x - 120)) + 'px';
+        lens.style.top = Math.max(0, Math.min(rect.height - 200, y - 210)) + 'px';
         const lctx = lens.getContext('2d');
-        lctx.clearRect(0, 0, 180, 180);
+        lctx.clearRect(0, 0, 240, 200);
         lctx.fillStyle = '#ffffff';
-        lctx.fillRect(0, 0, 180, 180);
+        lctx.fillRect(0, 0, 240, 200);
         const scaleX = chartCanvas.width / rect.width;
         const scaleY = chartCanvas.height / rect.height;
-        const srcW = 80 * scaleX, srcH = 80 * scaleY;
-        lctx.drawImage(chartCanvas, x * scaleX - srcW / 2, y * scaleY - srcH / 2, srcW, srcH, 0, 0, 180, 180);
+        const srcW = 105 * scaleX, srcH = 70 * scaleY;
+        lctx.drawImage(chartCanvas, x * scaleX - srcW / 2, y * scaleY - srcH / 2, srcW, srcH, 0, 0, 240, 154);
 
         // 同步在放大鏡底部顯示該根 K 棒的開高低收資訊
         if (chartInstance && chartInstance.scales?.x) {
@@ -11029,15 +11033,15 @@
             const oVal = src?.opens?.[rawIdx] ?? cVal;
             const hVal = src?.highs?.[rawIdx] ?? cVal;
             const lVal = src?.lows?.[rawIdx] ?? cVal;
-            lctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-            lctx.fillRect(0, 134, 180, 46);
+            lctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+            lctx.fillRect(0, 154, 240, 46);
             lctx.fillStyle = '#fde047';
-            lctx.font = 'bold 10px sans-serif';
+            lctx.font = 'bold 11px sans-serif';
             lctx.textAlign = 'center';
-            lctx.fillText(String(lbl), 90, 148);
+            lctx.fillText(String(lbl), 120, 170);
             lctx.fillStyle = '#ffffff';
-            lctx.font = 'bold 10px monospace';
-            lctx.fillText(`開${oVal} 高${hVal} 低${lVal} 收${cVal}`, 90, 165);
+            lctx.font = 'bold 11px monospace';
+            lctx.fillText(`開${oVal} 高${hVal} 低${lVal} 收${cVal}`, 120, 188);
           }
         }
       };
