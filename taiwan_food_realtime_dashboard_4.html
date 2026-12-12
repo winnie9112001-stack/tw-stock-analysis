@@ -12627,6 +12627,45 @@
       if (eQual) eQual.innerText = epsInfo.badge;
       if (ePe) ePe.innerText = `即時股價 ${priceNum.toFixed(2)} ÷ PE ${peNum.toFixed(1)} 倍`;
       if (eDesc) eDesc.innerHTML = epsInfo.desc;
+      const eImpact = document.getElementById('eps-invest-impact-box');
+      if (eImpact) {
+        const investMap = {
+          '1216': {
+            industries: '便利商店零售 (統一超 7-11)、藥妝 (康是美)、咖啡餐飲 (星巴克)、包材製造 (統一實)、中國與東南亞飲料食品',
+            risk: '低～中（多數為持股控股之自家子公司，無單一斷約問題；但若國際品牌如星巴克授權到期不續約，將影響部分零售認列獲利，不過本業與 7-11 現金流仍極穩健）。'
+          },
+          '1229': {
+            industries: '工業氣體與半導體特氣 (聯華氣體)、資通訊與系統整合 (神通電腦)、租賃與不動產開發',
+            risk: '高（業外轉投資貢獻比重極高！若工業氣體大客戶或關鍵技術/氣體合約不再續約，將直接衝擊業外認列 EPS 與股價評價，投資人需高度追蹤半導體景氣與長約續簽狀況）。'
+          },
+          '1702': {
+            industries: '東南亞食品製造 (泰南僑)、冷凍麵糰與冰品通路 (皇家可口)、兩岸餐飲事業 (寶萊納/點水樓)',
+            risk: '中（多屬集團內部垂直控股子公司，較無外部斷約風險；主要風險在於海外代工大客戶若轉單不續約，會影響泰國廠產能利用率與業外匯回獲利）。'
+          },
+          '1210': {
+            industries: '中國與東南亞飼料養殖、肉品加工通路、餐飲連鎖食材供應',
+            risk: '低～中（多為海外養殖與加工子公司，若大型連鎖餐飲客戶不續約，短期會影響部分肉品出貨量，但可轉往其他通路消化）。'
+          },
+          '1215': {
+            industries: '泰國正大集團資源整合、台灣飼料與鮮食超商代工合作',
+            risk: '中（若超商鮮食或大型量販通路的即食雞胸肉代工合約未續約，將影響高毛利加工品營收，但母集團原料採購優勢仍在）。'
+          }
+        };
+        const info = investMap[code] || (epsInfo.invest >= 25
+          ? {
+              industries: '海外食品通路、轉投資控股與金融資產／不動產租賃',
+              risk: '中（業外佔比較高，若主要合作夥伴或租賃/代理合約不再續約，業外 EPS 將出現波動，需留意本業獲利是否足以支撐股價）。'
+            }
+          : {
+              industries: '以台灣食品本業銷售為主，無重大單一業外產業依賴（僅少量金融利息或例行性投資）',
+              risk: '極低（公司獲利高度集中於自身食品本業，即使外部少數合作案不續約，對整體 EPS 與股價衝擊非常有限）。'
+            });
+        eImpact.innerHTML = `
+          <div class="font-bold text-amber-900 mb-1">🔍 業外轉投資產業與「不續約」風險評估</div>
+          <div><span class="font-bold text-slate-800">• 投資產業明細：</span>${info.industries}</div>
+          <div class="mt-1"><span class="font-bold text-rose-700">• 若合作對象不續約的影響：</span>${info.risk}</div>
+        `;
+      }
 
       const setBar = (pctId, barId, val) => {
         const pEl = document.getElementById(pctId);
