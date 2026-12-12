@@ -11014,6 +11014,32 @@
         const scaleY = chartCanvas.height / rect.height;
         const srcW = 80 * scaleX, srcH = 80 * scaleY;
         lctx.drawImage(chartCanvas, x * scaleX - srcW / 2, y * scaleY - srcH / 2, srcW, srcH, 0, 0, 180, 180);
+
+        // 同步在放大鏡底部顯示該根 K 棒的開高低收資訊
+        if (chartInstance && chartInstance.scales?.x) {
+          const barIdx = Math.round(chartInstance.scales.x.getValueForPixel(x));
+          const lbl = chartInstance.data.labels?.[barIdx];
+          const cVal = chartInstance.data.datasets?.[0]?.data?.[barIdx];
+          if (lbl && cVal != null) {
+            const isIntra = (currentRangeMode === '1D' || currentRangeMode === '5M' || currentRangeMode === '15M');
+            const intraRes = currentRangeMode === '5M' ? '5' : (currentRangeMode === '15M' ? '15' : '1');
+            const src = isIntra ? (INTRADAY_CACHE[`${currentStockCode}_${intraRes}`] || INTRADAY_CACHE[currentStockCode]) : REALTIME_MARKET_DATA[currentStockCode];
+            const offset = isIntra ? 0 : Math.max(0, (src?.prices?.length || 0) - (chartInstance.data.labels?.length || 0));
+            const rawIdx = offset + barIdx;
+            const oVal = src?.opens?.[rawIdx] ?? cVal;
+            const hVal = src?.highs?.[rawIdx] ?? cVal;
+            const lVal = src?.lows?.[rawIdx] ?? cVal;
+            lctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+            lctx.fillRect(0, 134, 180, 46);
+            lctx.fillStyle = '#fde047';
+            lctx.font = 'bold 10px sans-serif';
+            lctx.textAlign = 'center';
+            lctx.fillText(String(lbl), 90, 148);
+            lctx.fillStyle = '#ffffff';
+            lctx.font = 'bold 10px monospace';
+            lctx.fillText(`開${oVal} 高${hVal} 低${lVal} 收${cVal}`, 90, 165);
+          }
+        }
       };
       chartCanvas.onmouseleave = () => lens.classList.add('hidden');
     }
