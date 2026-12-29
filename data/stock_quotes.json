@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T07:53:19.750Z",
+  "updated_at": "2026-12-29T15:22:51.329Z",
   "stocks": {
     "1201": {
       "code": "1201",
@@ -234,12 +234,12 @@
       "name": "茂生農經",
       "market": "TPEX",
       "price": 52,
-      "change": -0.1,
-      "volume": 9000,
+      "change": 0,
+      "volume": 3000,
       "pe": 11.3,
       "yield": 0.96,
       "pb": 1.59,
-      "date": "1151228"
+      "date": "1151229"
     },
     "1256": {
       "code": "1256",
@@ -257,61 +257,61 @@
       "code": "1259",
       "name": "安心",
       "market": "TPEX",
-      "price": 71.2,
-      "change": -3.6,
-      "volume": 2000,
-      "pe": 17.37,
-      "yield": 1.69,
-      "pb": 0.83,
-      "date": "1151228"
+      "price": 77,
+      "change": 5.8,
+      "volume": 107000,
+      "pe": 18.78,
+      "yield": 1.56,
+      "pb": 0.89,
+      "date": "1151229"
     },
     "1264": {
       "code": "1264",
       "name": "德麥",
       "market": "TPEX",
       "price": 255,
-      "change": -1.5,
-      "volume": 7000,
+      "change": 0,
+      "volume": 6000,
       "pe": 11.56,
       "yield": 5.88,
       "pb": 2.49,
-      "date": "1151228"
+      "date": "1151229"
     },
     "1268": {
       "code": "1268",
       "name": "漢來美食",
       "market": "TPEX",
-      "price": 172,
-      "change": 1,
-      "volume": 32000,
-      "pe": 12.63,
-      "yield": 4.65,
-      "pb": 2.88,
-      "date": "1151228"
+      "price": 172.5,
+      "change": 0.5,
+      "volume": 9000,
+      "pe": 12.67,
+      "yield": 4.64,
+      "pb": 2.89,
+      "date": "1151229"
     },
     "1294": {
       "code": "1294",
       "name": "漢田生技",
       "market": "TPEX",
       "price": 51.2,
-      "change": -1.1,
-      "volume": 12000,
+      "change": 0,
+      "volume": 20000,
       "pe": 13.37,
       "yield": 9.77,
       "pb": 2.21,
-      "date": "1151228"
+      "date": "1151229"
     },
     "1295": {
       "code": "1295",
       "name": "生合",
       "market": "TPEX",
-      "price": 38,
-      "change": -0.4,
-      "volume": 13000,
-      "pe": 11.08,
-      "yield": 7.89,
-      "pb": 0.97,
-      "date": "1151228"
+      "price": 38.55,
+      "change": 0.55,
+      "volume": 12000,
+      "pe": 11.24,
+      "yield": 7.78,
+      "pb": 0.98,
+      "date": "1151229"
     },
     "1702": {
       "code": "1702",
@@ -353,49 +353,49 @@
       "code": "4205",
       "name": "中華食",
       "market": "TPEX",
-      "price": 64,
-      "change": 0.2,
-      "volume": 16000,
-      "pe": 15.17,
-      "yield": 5.47,
-      "pb": 2.74,
-      "date": "1151228"
+      "price": 64.5,
+      "change": 0.5,
+      "volume": 10000,
+      "pe": 15.28,
+      "yield": 5.43,
+      "pb": 2.76,
+      "date": "1151229"
     },
     "4419": {
       "code": "4419",
       "name": "皇家美食",
       "market": "TPEX",
-      "price": 49,
-      "change": 0.95,
-      "volume": 10000,
+      "price": 49.4,
+      "change": 0.4,
+      "volume": 8000,
       "pe": null,
       "yield": null,
-      "pb": 8.69,
-      "date": "1151228"
+      "pb": 8.76,
+      "date": "1151229"
     },
     "5903": {
       "code": "5903",
       "name": "全家",
       "market": "TPEX",
       "price": 190.5,
-      "change": -0.5,
-      "volume": 128000,
+      "change": 0,
+      "volume": 10000,
       "pe": 23.37,
       "yield": 3.41,
       "pb": 4.57,
-      "date": "1151228"
+      "date": "1151229"
     },
     "7743": {
       "code": "7743",
       "name": "金利食安",
       "market": "TPEX",
-      "price": 19.5,
-      "change": 0.2,
-      "volume": 3000,
-      "pe": 23.49,
-      "yield": 2.56,
-      "pb": 1.07,
-      "date": "1151228"
+      "price": 19.8,
+      "change": 0.3,
+      "volume": 2000,
+      "pe": 23.86,
+      "yield": 2.53,
+      "pb": 1.08,
+      "date": "1151229"
     },
     "7780": {
       "code": "7780",
