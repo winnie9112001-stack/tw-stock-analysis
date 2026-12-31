@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T14:51:44.386Z",
+  "updated_at": "2026-12-31T15:35:37.789Z",
   "stocks": {
     "1201": {
       "code": "1201",
@@ -236,9 +236,9 @@
       "price": 52.4,
       "change": 0.5,
       "volume": 8000,
-      "pe": 11.39,
-      "yield": 0.95,
-      "pb": 1.6,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "1256": {
@@ -260,9 +260,9 @@
       "price": 76.2,
       "change": 1.7,
       "volume": 98000,
-      "pe": 18.59,
-      "yield": 1.57,
-      "pb": 0.88,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "1264": {
@@ -272,9 +272,9 @@
       "price": 257,
       "change": 0,
       "volume": 20000,
-      "pe": 11.66,
-      "yield": 5.84,
-      "pb": 2.51,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "1268": {
@@ -284,9 +284,9 @@
       "price": 174,
       "change": 0,
       "volume": 5000,
-      "pe": 12.78,
-      "yield": 4.6,
-      "pb": 2.92,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "1294": {
@@ -296,9 +296,9 @@
       "price": 53,
       "change": 1,
       "volume": 78000,
-      "pe": 13.84,
-      "yield": 9.43,
-      "pb": 2.29,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "1295": {
@@ -308,9 +308,9 @@
       "price": 38.4,
       "change": 0.15,
       "volume": 10000,
-      "pe": 11.2,
-      "yield": 7.81,
-      "pb": 0.98,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "1702": {
@@ -356,9 +356,9 @@
       "price": 64.6,
       "change": 0.1,
       "volume": 6000,
-      "pe": 15.31,
-      "yield": 5.42,
-      "pb": 2.76,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "4419": {
@@ -370,7 +370,7 @@
       "volume": 419000,
       "pe": null,
       "yield": null,
-      "pb": 9.18,
+      "pb": null,
       "date": "1151231"
     },
     "5903": {
@@ -380,9 +380,9 @@
       "price": 191,
       "change": 1,
       "volume": 28000,
-      "pe": 23.44,
-      "yield": 3.4,
-      "pb": 4.58,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "7743": {
@@ -392,9 +392,9 @@
       "price": null,
       "change": 0,
       "volume": 0,
-      "pe": 23.86,
-      "yield": 2.53,
-      "pb": 1.08,
+      "pe": null,
+      "yield": null,
+      "pb": null,
       "date": "1151231"
     },
     "7780": {
